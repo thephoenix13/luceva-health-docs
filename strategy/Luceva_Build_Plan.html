@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dr. D — Product Build Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --ink:      #0d2b1a;
+  --forest:   #0d2b1a;
+  --green:    #1b5e3b;
+  --mid:      #2e7d52;
+  --accent:   #4caf7d;
+  --gold:     #c8952a;
+  --gold-mid: #e8b84b;
+  --gold-l:   #fdf3dc;
+  --amber:    #c8952a;
+  --amber-l:  #fdf3dc;
+  --emerald:  #059669;
+  --emerald-l:#ecfdf5;
+  --red:      #dc2626;
+  --red-l:    #fef2f2;
+  --muted:    #6b7280;
+  --border:   #e5e7eb;
+  --surface:  #f9fafb;
+  --white:    #ffffff;
+  --f-serif:  'DM Serif Display', Georgia, serif;
+  --f-sans:   'Inter', system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--f-sans); background: var(--white); color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+.page { max-width: 960px; margin: 0 auto; padding: 72px 48px 120px; }
+
+/* Cover */
+.cover { border-bottom: 2px solid var(--ink); padding-bottom: 48px; margin-bottom: 64px; }
+.cover__label { font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); margin-bottom: 20px; display: block; }
+.cover__title { font-family: var(--f-serif); font-size: clamp(2.4rem, 4vw, 3.8rem); line-height: 1.08; color: var(--ink); margin-bottom: 12px; }
+.cover__title em { font-style: italic; color: var(--gold); }
+.cover__sub { font-size: 17px; color: var(--muted); line-height: 1.75; max-width: 64ch; margin-bottom: 32px; }
+.cover__meta { display: flex; gap: 32px; flex-wrap: wrap; }
+.cover__meta-item { font-size: 12px; color: var(--muted); }
+.cover__meta-item strong { display: block; font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 2px; }
+
+/* Section */
+.section { margin-bottom: 64px; }
+.section__num { font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; display: block; }
+.section__title { font-family: var(--f-serif); font-size: 1.85rem; color: var(--ink); margin-bottom: 20px; }
+.section__body { font-size: 16px; line-height: 1.8; color: var(--muted); max-width: 70ch; }
+.section__body p { margin-bottom: 16px; }
+
+hr.rule { border: none; border-top: 1px solid var(--border); margin: 48px 0; }
+
+.callout { background: var(--gold-l); border-left: 3px solid var(--gold); padding: 18px 24px; margin: 24px 0; font-size: 15px; line-height: 1.7; color: var(--ink); }
+.callout--green { background: var(--emerald-l); border-left-color: var(--accent); }
+.callout--red { background: var(--red-l); border-left-color: var(--red); }
+
+/* Phase cards */
+.phase { border: 1px solid var(--border); margin-bottom: 32px; overflow: hidden; }
+.phase__header { padding: 24px 28px; display: grid; grid-template-columns: 56px 1fr auto; gap: 16px; align-items: center; }
+.phase--1 .phase__header { background: var(--forest); }
+.phase--2 .phase__header { background: var(--green); }
+.phase--3 .phase__header { background: var(--mid); }
+.phase--4 .phase__header { background: #92400e; }
+.phase__num { font-family: var(--f-serif); font-size: 2.2rem; color: rgba(255,255,255,.2); line-height: 1; }
+.phase__label { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,.45); margin-bottom: 4px; }
+.phase__name { font-family: var(--f-serif); font-size: 1.4rem; color: var(--white); line-height: 1.15; }
+.phase__meta { text-align: right; }
+.phase__duration { font-size: 13px; font-weight: 700; color: rgba(255,255,255,.85); }
+.phase__timeline { font-size: 11px; color: rgba(255,255,255,.4); margin-top: 2px; }
+.phase__body { padding: 28px; }
+.phase__goal { font-size: 15px; color: var(--muted); line-height: 1.7; margin-bottom: 28px; border-bottom: 1px solid var(--border); padding-bottom: 24px; }
+.phase__goal strong { color: var(--ink); font-weight: 600; }
+.phase__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.phase__col-label { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+.feature-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.feature-list li { font-size: 13.5px; color: var(--ink); line-height: 1.55; padding-left: 18px; position: relative; }
+.feature-list li::before { content: '—'; position: absolute; left: 0; color: var(--border); }
+.feature-list li.core::before { content: '★'; color: var(--gold); font-size: 10px; top: 3px; }
+.feature-list li.deferred { color: var(--muted); }
+.feature-list li.deferred::before { content: '○'; color: #d1d5db; font-size: 11px; top: 2px; }
+.phase__deliverables { margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); display: flex; gap: 8px; flex-wrap: wrap; }
+.deliverable { font-size: 11px; font-weight: 600; padding: 5px 12px; border: 1px solid var(--border); color: var(--muted); background: var(--surface); }
+
+/* Week bar */
+.week-bar { display: flex; gap: 0; margin-bottom: 32px; border: 1px solid var(--border); overflow: hidden; }
+.week-seg { flex: 1; padding: 10px 14px; font-size: 11px; font-weight: 700; text-align: center; line-height: 1.4; }
+.week-seg span { display: block; font-size: 10px; font-weight: 400; opacity: .7; margin-top: 2px; }
+.ws-1 { background: var(--forest); color: rgba(255,255,255,.9); }
+.ws-2 { background: var(--green); color: rgba(255,255,255,.9); }
+.ws-3 { background: var(--mid); color: rgba(255,255,255,.9); }
+.ws-4 { background: #92400e; color: rgba(255,255,255,.9); }
+
+/* Tech stack */
+.stack-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+.stack-card { border: 1px solid var(--border); padding: 22px; }
+.stack-card__layer { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+.stack-card__items { font-size: 13.5px; color: var(--ink); line-height: 1.9; }
+.stack-card__items span { color: var(--muted); font-size: 12px; }
+
+/* Schema table */
+.schema-table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 24px; }
+.schema-table th { text-align: left; padding: 10px 14px; background: var(--surface); color: var(--ink); font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; border-bottom: 2px solid var(--border); }
+.schema-table td { padding: 12px 14px; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--muted); line-height: 1.55; font-size: 13px; }
+.schema-table tr:last-child td { border-bottom: none; }
+.schema-table td:first-child { font-weight: 600; color: var(--ink); width: 190px; font-family: monospace; font-size: 12.5px; }
+.badge { display: inline-block; font-size: 10px; font-weight: 700; padding: 2px 8px; letter-spacing: .5px; }
+.badge--p1 { background: var(--emerald-l); color: var(--emerald); }
+.badge--p2 { background: #dbeafe; color: #1e40af; }
+.badge--p3 { background: var(--gold-l); color: #92400e; }
+.badge--p4 { background: #ede9fe; color: #5b21b6; }
+
+/* Engineering approach section */
+.cc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+.cc-card { border: 1px solid var(--border); padding: 22px; }
+.cc-card__num { font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+.cc-card__title { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 10px; }
+.cc-card__body { font-size: 13px; color: var(--muted); line-height: 1.7; }
+.cc-card__body code { background: var(--surface); border: 1px solid var(--border); padding: 1px 5px; font-family: monospace; font-size: 11.5px; color: var(--ink); }
+
+/* Milestone timeline */
+.timeline { margin-top: 28px; position: relative; }
+.timeline::before { content: ''; position: absolute; left: 20px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+.milestone { display: grid; grid-template-columns: 42px 1fr; gap: 20px; margin-bottom: 28px; position: relative; }
+.milestone__dot { width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--border); background: var(--white); display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; color: var(--muted); position: relative; z-index: 1; flex-shrink: 0; }
+.milestone--active .milestone__dot { background: var(--gold); border-color: var(--gold); color: var(--white); }
+.milestone--done .milestone__dot { background: var(--emerald); border-color: var(--emerald); color: var(--white); }
+.milestone__content { padding-top: 8px; }
+.milestone__phase { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.milestone__title { font-size: 15px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+.milestone__desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+/* Risk table */
+.risk-table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 24px; }
+.risk-table th { text-align: left; padding: 10px 14px; background: var(--ink); color: var(--white); font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; }
+.risk-table td { padding: 14px; border-bottom: 1px solid var(--border); vertical-align: top; color: var(--muted); line-height: 1.55; }
+.risk-table td:first-child { font-weight: 600; color: var(--ink); }
+.risk-high   { color: var(--red) !important; font-weight: 700 !important; }
+.risk-medium { color: var(--gold) !important; font-weight: 700 !important; }
+.risk-low    { color: var(--emerald) !important; font-weight: 700 !important; }
+
+/* Next steps */
+.steps-list { margin-top: 28px; display: flex; flex-direction: column; gap: 16px; }
+.step-item { display: grid; grid-template-columns: 32px 1fr; gap: 16px; align-items: start; }
+.step-item__num { width: 32px; height: 32px; background: var(--forest); color: rgba(255,255,255,.7); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+.step-item__title { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+.step-item__desc { font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+/* Footer */
+.doc-footer { margin-top: 80px; padding-top: 24px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; }
+.doc-footer p { font-size: 12px; color: #c4beb5; }
+
+@media (max-width: 700px) {
+  .page { padding: 40px 20px 80px; }
+  .phase__cols, .stack-grid, .cc-grid { grid-template-columns: 1fr; }
+  .phase__header { grid-template-columns: 40px 1fr; }
+  .phase__meta { display: none; }
+  .week-bar { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- COVER -->
+  <div class="cover">
+    <span class="cover__label">Product Build Plan &nbsp;·&nbsp; v1.2 &nbsp;·&nbsp; July 2026 &nbsp;·&nbsp; Confidential</span>
+    <h1 class="cover__title">Dr. <em>D</em><br/>Product Build Plan</h1>
+    <p class="cover__sub">Four phases, July through mid-October 2026. Assessment and wellness plan first, then the daily check-in loop and AI coaching, then progress intelligence and public launch, then content and community. Doctor messaging is planned for a later phase.</p>
+    <div class="cover__meta">
+      <div class="cover__meta-item"><strong>Document Type</strong>Product Build Plan</div>
+      <div class="cover__meta-item"><strong>Version</strong>1.2 — July 2026</div>
+      <div class="cover__meta-item"><strong>Timeline</strong>July – October 2026</div>
+      <div class="cover__meta-item"><strong>Phases</strong>4 (Foundation → Growth)</div>
+      <div class="cover__meta-item"><strong>Market</strong>India B2C, Web-first</div>
+      <div class="cover__meta-item"><strong>Clinical Co-Founder</strong>Dr. Prashant Deshmukh</div>
+      <div class="cover__meta-item"><strong>Product / Build</strong>Pratik Gade / PrakritAI</div>
+    </div>
+  </div>
+
+
+  <!-- 01 — BUILD PHILOSOPHY -->
+  <div class="section">
+    <span class="section__num">01 &nbsp;·&nbsp; Build Philosophy</span>
+    <h2 class="section__title">What we're building and how.</h2>
+    <div class="section__body">
+      <p>The daily loop comes first: assessment, personalised plan, morning check-in, AI insight, evening log. That's what keeps someone coming back. Progress charts, community, content, and the GLP-1 module are all real and all planned — they ship in phases 3 and 4, after the core habit loop is working properly.</p>
+      <p>Each build session stays scoped to one feature end-to-end: database schema, server action, UI component. Every table ships with row-level security from day one. The assessment question config needs to be finalised with Dr. Deshmukh before any code begins in Week 1 — everything downstream depends on it.</p>
+    </div>
+
+    <div class="callout">
+      <strong>Scope decision:</strong> Doctor messaging (Guided tier) is deferred post-launch. The three active tiers at launch are Explore (free), Balance (₹299/mo), and Thrive (₹499/mo). The Guided tier (₹999/mo) launches in a later phase when doctor infrastructure is ready.
+    </div>
+  </div>
+
+  <hr class="rule"/>
+
+
+  <!-- SPRINT OVERVIEW BAR -->
+  <div class="section" style="margin-bottom:40px;">
+    <span class="section__num">Build at a Glance</span>
+    <h2 class="section__title">Four phases, July through mid-October 2026.</h2>
+    <div class="week-bar">
+      <div class="week-seg ws-1">Phase 1<span>Wks 1–2 · July</span></div>
+      <div class="week-seg ws-2">Phase 2<span>Wks 3–5 · Aug</span></div>
+      <div class="week-seg ws-3">Phase 3 · Launch<span>Wks 6–8 · Aug–Sep</span></div>
+      <div class="week-seg ws-4">Phase 4<span>Wks 9–11 · Sep–Oct</span></div>
+    </div>
+  </div>
+
+
+  <!-- 02 — BUILD PHASES -->
+  <div class="section">
+    <span class="section__num">02 &nbsp;·&nbsp; Build Phases</span>
+    <h2 class="section__title">Four phases from foundation to full product.</h2>
+
+    <!-- PHASE 1 -->
+    <div class="phase phase--1">
+      <div class="phase__header">
+        <div class="phase__num">01</div>
+        <div class="phase__title-block">
+          <div class="phase__label">Phase 1 &nbsp;·&nbsp; Weeks 1–2</div>
+          <div class="phase__name">Foundation — Auth, Assessment &amp; Plan</div>
+        </div>
+        <div class="phase__meta">
+          <div class="phase__duration">2 weeks</div>
+          <div class="phase__timeline">July 2026</div>
+        </div>
+      </div>
+      <div class="phase__body">
+        <div class="phase__goal">
+          <strong>Goal:</strong> A user can sign up, complete the full 8-module assessment, and receive their personalised Wellness Plan. The dashboard shell exists but check-ins aren't wired yet. No AI, no billing — just the assessment and plan generation working cleanly. Exit condition: 10 patients from Dr. Deshmukh's practice have completed the assessment and given us first feedback.
+        </div>
+        <div class="phase__cols">
+          <div>
+            <div class="phase__col-label">Features to Build &nbsp;★ = Must-have</div>
+            <ul class="feature-list">
+              <li class="core">shadcn/ui setup + design tokens (forest green + gold)</li>
+              <li class="core">Supabase project — Phase 1 tables + RLS policies + TS types</li>
+              <li class="core">Email OTP auth (Supabase Auth, no passwords)</li>
+              <li class="core">Assessment wizard — 8 modules, ~70 questions, progress auto-saved</li>
+              <li class="core">Live micro-insights during assessment (BMI on entry, etc.)</li>
+              <li class="core">Drop-off recovery — resume link emailed after 2h inactivity</li>
+              <li class="core">Wellness Plan generator — rule-based from <code style="font-size:12px;">plan-rules.ts</code></li>
+              <li class="core">Wellness Plan page — 5 pillar sections, 3 priority actions each</li>
+              <li class="core">Authenticated dashboard shell — 5-pillar cards, empty state</li>
+              <li>Public landing page — waitlist email capture</li>
+            </ul>
+          </div>
+          <div>
+            <div class="phase__col-label">Supabase Tables — Phase 1</div>
+            <ul class="feature-list">
+              <li class="core"><strong>profiles</strong> — name, DOB, gender, phone, subscription_tier, whatsapp_number, nudge_time</li>
+              <li class="core"><strong>assessments</strong> — user_id, version, current_module (0–8), completed_at, resume_token</li>
+              <li class="core"><strong>assessment_answers</strong> — assessment_id, question_id, answer_value (JSONB), answered_at</li>
+              <li class="core"><strong>wellness_plans</strong> — user_id, assessment_id, plan_data (JSONB), generated_at, is_current</li>
+              <li class="core"><strong>plan_priorities</strong> — plan_id, pillar, action_text, rank</li>
+              <li><strong>waitlist</strong> — email, created_at</li>
+            </ul>
+            <div style="margin-top:14px; font-size:12px; color:var(--muted); background:var(--surface); border:1px solid var(--border); padding:12px 14px; line-height:1.65;">
+              RLS on every table before any UI is built. Write the policies alongside each migration SQL. Generate TS types immediately after (<code>supabase gen types</code>).
+            </div>
+            <div style="margin-top:10px; font-size:12px; color:#92400e; background:var(--gold-l); border:1px solid #e8b84b; padding:12px 14px; line-height:1.65;">
+              <strong>Phase 1 dependency for Phase 2 meal logging:</strong> The wellness plan generator must output planned meals with a photo or image reference for each meal slot. These planned plate photos are what Phase 2's meal logging screen displays. Source them from a curated library or use a stock image mapped per meal type.
+            </div>
+          </div>
+        </div>
+        <div class="phase__deliverables">
+          <div class="deliverable">Email OTP auth working</div>
+          <div class="deliverable">Full assessment completable (all 8 modules)</div>
+          <div class="deliverable">Wellness Plan generated + viewable</div>
+          <div class="deliverable">Drop-off recovery email live</div>
+          <div class="deliverable">10 beta users onboarded</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 2 -->
+    <div class="phase phase--2">
+      <div class="phase__header">
+        <div class="phase__num">02</div>
+        <div class="phase__title-block">
+          <div class="phase__label">Phase 2 &nbsp;·&nbsp; Weeks 3–5</div>
+          <div class="phase__name">Daily Engine — Check-ins, AI Coach &amp; Billing</div>
+        </div>
+        <div class="phase__meta">
+          <div class="phase__duration">3 weeks</div>
+          <div class="phase__timeline">Late July – Mid August 2026</div>
+        </div>
+      </div>
+      <div class="phase__body">
+        <div class="phase__goal">
+          <strong>Goal:</strong> The full daily loop is live. Users complete morning check-in and photo-based meal log, receive a short templated insight message after each, get a WhatsApp nudge daily, and can ask the AI coach anything. Daily logging is entirely rule-based — DMS, meal estimates, exercise swaps, and plan adjustments all run as deterministic logic with no AI API calls. The AI coaching chat (sonnet-5) handles open-ended questions. The dashboard shows a single Daily Metabolic Score (0–100) so users have one number to focus on. Razorpay billing gates the Balance and Thrive tiers. This is where Dr. D stops being a form and starts behaving like a coach that knows you.
+        </div>
+        <div class="phase__cols">
+          <div>
+            <div class="phase__col-label">Features to Build &nbsp;★ = Must-have</div>
+            <ul class="feature-list">
+              <li class="core">Morning check-in — sleep / weight / energy / pain signal (4 tap-inputs)</li>
+              <li class="core">Pain-reported exercise swap — morning AI call replaces painful exercises with safe alternatives (e.g. knee pain → chair squats) and reduces intensity on poor-sleep days</li>
+              <li class="core">AI photo meal logging (primary) + quick-tap fallback — user taps a meal slot and photographs what they actually ate (planned or off-plan); photo uploaded to <code>meal-uploads</code> bucket and sent to <strong>Gemini Flash 2.0 Vision</strong> which returns dish name, kcal estimate, protein estimate, and confidence score; user reviews and confirms before saving. Works for planned meals, meals cooked differently, and fully off-plan meals. Quick-tap fallback (Ate all / ~75% / ~50% / Skipped / Extra) available for users who prefer not to photograph.</li>
+              <li class="core">Rule-based plan adjustment — after evening log, deterministic rules read all six signals and write tomorrow's <code>plan_adjustments</code> JSONB; no AI call; avoids drastic calorie cuts by design</li>
+              <li class="core">Templated insight message — <code>generateInsightMessage(logEntry)</code> picks the highest-priority flagged signal and fills a pre-written template (e.g. "Protein was low today at 65 g vs your 100 g goal — focus on breakfast tomorrow"); stored in daily_logs as <code>insight_message</code></li>
+              <li class="core">Daily Metabolic Score (0–100) — single composite score on dashboard from 8 weighted signals; replaces raw pillar card numbers as the primary focus metric</li>
+              <li class="core">Dashboard live — DMS prominently, 5-pillar score card expandable, today's focus, streak counter</li>
+              <li class="core">AI coaching chat — sonnet-5, user profile + last 7 days of logs + meal_logs in system prompt</li>
+              <li class="core">WhatsApp morning nudge via Interakt — personalised, sent at user's set time</li>
+              <li class="core">WhatsApp reply-to-log — reply 1–5 = morning check-in logged automatically</li>
+              <li class="core">Razorpay subscription billing — Balance ₹299 + Thrive ₹499</li>
+              <li class="core">Tier access gating — middleware checks subscription, gates features</li>
+              <li class="core">7-day free trial on Balance (no credit card)</li>
+              <li>WhatsApp evening nudge reminder (defer if Interakt setup takes time)</li>
+            </ul>
+          </div>
+          <div>
+            <div class="phase__col-label">API &amp; Webhook Details</div>
+            <ul class="feature-list">
+              <li class="core"><strong>buildUserContext(userId)</strong> — fetches profile, assessment answers, plan priorities, last 7 days of daily_logs + meal_logs. Used only by the AI coaching chat. Not called during daily logging.</li>
+              <li class="core"><strong>POST /api/logs/checkin</strong> — morning check-in server action. Runs exercise swap rules, writes <code>exercise_modified</code> JSONB, calls <code>generateInsightMessage()</code>. No AI call.</li>
+              <li class="core"><strong>POST /api/logs/meal/analyze</strong> — accepts multipart photo upload; uploads to <code>meal-uploads</code> Supabase bucket; sends image bytes to Gemini Flash 2.0 Vision API with prompt: "Identify this Indian meal. Return JSON: {dish_name, portion_desc, estimated_kcal, estimated_protein_g, confidence}"; returns analysis to client. No DB write at this stage.</li>
+              <li class="core"><strong>POST /api/logs/meal</strong> — saves confirmed meal to meal_logs; accepts <code>log_method</code> (photo | tap | skipped); for photo logs stores <code>gemini_response</code> JSONB, <code>gemini_confidence</code>, <code>photo_url</code>, and user-confirmed <code>estimated_kcal/protein</code>; for tap logs applies multiplier to planned macros. Triggers daily_logs rollup.</li>
+              <li class="core"><strong>POST /api/logs/evening</strong> — evening log server action. Calls <code>computeMetabolicScore()</code>, <code>applyPlanAdjustments()</code>, <code>generateInsightMessage()</code>. Writes metabolic_score, plan_adjustments, insight_message. No AI call.</li>
+              <li class="core"><strong>computeMetabolicScore(userId, date)</strong> — pure TS function in <code>src/lib/scoring/dms.ts</code>. Scores 8 signals, returns 0–100.</li>
+              <li class="core"><strong>applyPlanAdjustments(logEntry, planTargets)</strong> — pure TS function in <code>src/lib/planning/adjustments.ts</code>. Six-signal rule engine. Max −150 kcal, never cut protein.</li>
+              <li class="core"><strong>generateInsightMessage(logEntry, planTargets)</strong> — pure TS function in <code>src/lib/insights/templates.ts</code>. Priority-ordered rule checks; fills highest-priority template with actual values. Zero API cost.</li>
+              <li class="core"><strong>POST /api/ai/chat</strong> — streaming route with sonnet-5. Only AI call in the daily loop. Context injected per turn via buildUserContext().</li>
+              <li class="core"><strong>POST /api/webhooks/whatsapp</strong> — receives Interakt reply, parses number 1–5, writes to daily_logs, updates whatsapp_sessions.</li>
+              <li class="core"><strong>POST /api/webhooks/razorpay</strong> — handles subscription.activated, subscription.halted, subscription.cancelled. Updates profiles.subscription_tier.</li>
+              <li><strong>Vercel Cron: /api/cron/nudge</strong> — runs 7:00 AM IST, sends templated WhatsApp nudge per user via Interakt. No AI call.</li>
+            </ul>
+            <div style="margin-top:14px; font-size:12px; color:var(--muted); background:var(--surface); border:1px solid var(--border); padding:12px 14px; line-height:1.65;">
+              New tables: <strong>daily_logs</strong> (extended schema), <strong>meal_logs</strong>, <strong>ai_messages</strong>, <strong>subscriptions</strong>, <strong>whatsapp_sessions</strong>.
+            </div>
+          </div>
+        </div>
+        <div class="phase__deliverables">
+          <div class="deliverable">Full daily loop working end-to-end</div>
+          <div class="deliverable">AI photo meal logging (Gemini Flash 2.0) + quick-tap fallback live</div>
+          <div class="deliverable">Daily Metabolic Score on dashboard</div>
+          <div class="deliverable">Multi-signal AI plan adjustment working</div>
+          <div class="deliverable">Pain-signal exercise swap tested</div>
+          <div class="deliverable">AI insights feel personal (not generic)</div>
+          <div class="deliverable">WhatsApp nudge sent + reply-logged</div>
+          <div class="deliverable">Razorpay subscriptions processing</div>
+          <div class="deliverable">First paying users on Balance tier</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 3 -->
+    <div class="phase phase--3">
+      <div class="phase__header">
+        <div class="phase__num">03</div>
+        <div class="phase__title-block">
+          <div class="phase__label">Phase 3 &nbsp;·&nbsp; Weeks 6–8 &nbsp;·&nbsp; ★ Public Launch</div>
+          <div class="phase__name">Intelligence &amp; Launch — Progress, Reports &amp; Re-Assessment</div>
+        </div>
+        <div class="phase__meta">
+          <div class="phase__duration">3 weeks</div>
+          <div class="phase__timeline">Mid August – Early September 2026</div>
+        </div>
+      </div>
+      <div class="phase__body">
+        <div class="phase__goal">
+          <strong>Goal:</strong> Users can see their progress over time and get weekly and monthly insight reports. The monthly re-assessment loop closes — users see how their numbers have moved since Day 1. The landing page goes live and Dr. D launches publicly at the end of this phase. Meta ads start targeting the PCOS segment.
+        </div>
+        <div class="phase__cols">
+          <div>
+            <div class="phase__col-label">Features to Build &nbsp;★ = Must-have</div>
+            <ul class="feature-list">
+              <li class="core">Progress tab — 5-pillar trend charts (7 / 30 / 90 day toggle, Recharts)</li>
+              <li class="core">Day 1 baseline reference line on all charts</li>
+              <li class="core">Streak tracker + milestone badges (7-day streak, 1kg lost, sleep-target hit)</li>
+              <li class="core">Weekly insight report — AI-generated Sunday summary (haiku)</li>
+              <li class="core">Cross-pillar pattern detection in weekly report ("your 3 worst sleep nights matched your highest stress days")</li>
+              <li class="core">Weekly report in-app view + email delivery via Resend</li>
+              <li class="core">Monthly re-assessment — 20 questions, ~10 min</li>
+              <li class="core">Month-on-month comparison — Day 1 vs current, per pillar with ↑↓→ indicators</li>
+              <li class="core">Plan auto-update after re-assessment</li>
+              <li class="core">PDF health report — Puppeteer serverless function, Dr. D branded</li>
+              <li class="core">Public landing page — full SEO copy, waitlist → paid flow</li>
+              <li>Secure shareable report link (30-day expiry)</li>
+            </ul>
+          </div>
+          <div>
+            <div class="phase__col-label">What's Deferred to Phase 4</div>
+            <ul class="feature-list">
+              <li class="deferred">Content library (video + articles)</li>
+              <li class="deferred">Community groups</li>
+              <li class="deferred">GLP-1 eligibility check</li>
+              <li class="deferred">Admin panel (content management)</li>
+              <li class="deferred">Referral programme</li>
+              <li class="deferred">Blog / MDX content</li>
+            </ul>
+            <div style="margin-top:14px;">
+              <div class="callout" style="margin:0; font-size:13px;">
+                <strong>Launch checklist:</strong> All 3 active tiers gated correctly. WhatsApp templates approved. Razorpay live mode. Supabase production project (not dev). Custom domain + SSL. DPDP-compliant privacy policy live. Dr. D posts launch content on Instagram.
+              </div>
+            </div>
+            <div style="margin-top:14px; font-size:12px; color:var(--muted); background:var(--surface); border:1px solid var(--border); padding:12px 14px; line-height:1.65;">
+              New tables: <strong>pillar_scores</strong>, <strong>weekly_reports</strong>, <strong>milestones</strong>, <strong>reassessments</strong>.
+            </div>
+          </div>
+        </div>
+        <div class="phase__deliverables">
+          <div class="deliverable">Progress charts live (all 5 pillars)</div>
+          <div class="deliverable">Weekly reports every Sunday</div>
+          <div class="deliverable">Monthly re-assessment loop closed</div>
+          <div class="deliverable">PDF report downloadable</div>
+          <div class="deliverable">★ Dr. D publicly live</div>
+          <div class="deliverable">Meta ads begun</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PHASE 4 -->
+    <div class="phase phase--4">
+      <div class="phase__header">
+        <div class="phase__num">04</div>
+        <div class="phase__title-block">
+          <div class="phase__label">Phase 4 &nbsp;·&nbsp; Weeks 9–11</div>
+          <div class="phase__name">Growth — Content, Community &amp; GLP-1</div>
+        </div>
+        <div class="phase__meta">
+          <div class="phase__duration">3 weeks</div>
+          <div class="phase__timeline">September – Mid October 2026</div>
+        </div>
+      </div>
+      <div class="phase__body">
+        <div class="phase__goal">
+          <strong>Goal:</strong> Complete the Thrive tier feature set — content library, community groups, and GLP-1 eligibility check. Add the admin panel so Dr. Deshmukh can publish content and moderate posts directly, without needing engineering support. Target: 200+ total assessment completions and 50+ paying subscribers by the end of this phase.
+        </div>
+        <div class="phase__cols">
+          <div>
+            <div class="phase__col-label">Features to Build &nbsp;★ = Must-have</div>
+            <ul class="feature-list">
+              <li class="core">Content library — browse by pillar + format (video / article / meal plan)</li>
+              <li class="core">Profile-filtered feed — PCOS users see PCOS content first</li>
+              <li class="core">Content admin — Dr. Deshmukh publishes via a simple Supabase-backed form (no external CMS needed)</li>
+              <li class="core">Community groups — 4 segments: PCOS, Metabolic Health, Weight Loss, Post-bariatric</li>
+              <li class="core">Community posts, reactions, join/leave</li>
+              <li class="core">Weekly group challenge — admin-set, members mark done</li>
+              <li class="core">Moderation queue — admin reviews flagged posts before they appear</li>
+              <li class="core">GLP-1 eligibility check — 5 questions beyond assessment, outputs Likely / Maybe / Not Indicated</li>
+              <li class="core">Admin dashboard — user count, MRR, check-in completion rate, flagged posts</li>
+              <li>Referral programme — 1 month free for both users</li>
+              <li>Content save to personal library</li>
+            </ul>
+          </div>
+          <div>
+            <div class="phase__col-label">Tier Access at End of Phase 4</div>
+            <ul class="feature-list">
+              <li><strong style="color:var(--ink)">Explore (Free)</strong><br/>Full assessment + wellness baseline + BMI snapshot</li>
+              <li style="margin-top:8px;"><strong style="color:var(--ink)">Balance — ₹299/mo</strong><br/>Daily check-ins + wellness plan + WhatsApp nudge + progress tracking + weekly report + monthly re-assessment + PDF export</li>
+              <li style="margin-top:8px;"><strong style="color:var(--ink)">Thrive — ₹499/mo</strong><br/>Everything in Balance + AI coaching chat + community groups + content library + GLP-1 check</li>
+              <li style="margin-top:8px;"><strong style="color:var(--muted)">Guided — ₹999/mo (deferred)</strong><br/>Doctor messaging + Q&amp;A sessions. Launches in a later phase when specialist infrastructure is ready.</li>
+            </ul>
+            <div style="margin-top:14px; font-size:12px; color:var(--muted); background:var(--surface); border:1px solid var(--border); padding:12px 14px; line-height:1.65;">
+              New tables: <strong>content_items</strong>, <strong>content_saves</strong>, <strong>community_groups</strong>, <strong>community_posts</strong>, <strong>community_reactions</strong>, <strong>group_challenges</strong>, <strong>challenge_completions</strong>, <strong>glp1_assessments</strong>.
+            </div>
+          </div>
+        </div>
+        <div class="phase__deliverables">
+          <div class="deliverable">Thrive tier fully operational</div>
+          <div class="deliverable">Content library (10+ pieces at launch)</div>
+          <div class="deliverable">4 community groups live</div>
+          <div class="deliverable">GLP-1 module working</div>
+          <div class="deliverable">Admin panel for Dr. D to use independently</div>
+          <div class="deliverable">200+ assessment completions</div>
+          <div class="deliverable">50+ paying subscribers</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <hr class="rule"/>
+
+
+  <!-- 03 — TECH STACK -->
+  <div class="section">
+    <span class="section__num">03 &nbsp;·&nbsp; Tech Stack</span>
+    <h2 class="section__title">What we build with.</h2>
+    <div class="section__body">
+      <p>The project is already bootstrapped with Next.js 16 + TypeScript + Tailwind CSS v4. The stack is chosen for India-first deployment and deep Claude API integration, using all managed services so no time goes to DevOps during the build.</p>
+    </div>
+
+    <div class="stack-grid">
+      <div class="stack-card">
+        <div class="stack-card__layer">Frontend (already set up)</div>
+        <div class="stack-card__items">
+          Next.js 16 App Router <span>— web framework</span><br/>
+          TypeScript <span>— type safety throughout</span><br/>
+          Tailwind CSS v4 <span>— utility styling</span><br/>
+          shadcn/ui <span>— component library (install in Week 1)</span><br/>
+          Recharts <span>— progress trend charts (Phase 3)</span>
+        </div>
+      </div>
+      <div class="stack-card">
+        <div class="stack-card__layer">Auth &amp; Database</div>
+        <div class="stack-card__items">
+          Supabase Auth <span>— email OTP, no passwords</span><br/>
+          Supabase PostgreSQL <span>— primary database (India region ap-south-1)</span><br/>
+          Supabase RLS <span>— row-level security, every table</span><br/>
+          Supabase Storage <span>— PDF report files</span><br/>
+          Supabase Realtime <span>— live dashboard score updates</span>
+        </div>
+      </div>
+      <div class="stack-card">
+        <div class="stack-card__layer">AI / Claude API</div>
+        <div class="stack-card__items">
+          claude-sonnet-5 <span>— AI coaching chat only (depth + personalisation)</span><br/>
+          claude-haiku-4-5 <span>— weekly report generation + Sunday summary (Phase 3)</span><br/>
+          Anthropic SDK <span>— streaming responses for chat</span><br/>
+          buildUserContext() <span>— injects user profile + plan + logs (≤650 tokens) — chat only</span>
+        </div>
+      </div>
+      <div class="stack-card">
+        <div class="stack-card__layer">Deployment &amp; Jobs</div>
+        <div class="stack-card__items">
+          Vercel <span>— frontend + all API routes</span><br/>
+          Vercel Cron Jobs <span>— daily nudge (7 AM IST) + Sunday report generation</span><br/>
+          Vercel Serverless <span>— PDF generation via Puppeteer</span><br/>
+          GitHub <span>— source control, Vercel auto-deploys on push</span>
+        </div>
+      </div>
+      <div class="stack-card">
+        <div class="stack-card__layer">WhatsApp &amp; Payments</div>
+        <div class="stack-card__items">
+          Interakt <span>— Meta WhatsApp Business API (managed)</span><br/>
+          Razorpay Subscriptions <span>— UPI + cards + net banking, India-native</span><br/>
+          Razorpay webhooks <span>— updates subscription tier in Supabase on all events</span>
+        </div>
+      </div>
+      <div class="stack-card">
+        <div class="stack-card__layer">Email &amp; PDF</div>
+        <div class="stack-card__items">
+          Resend <span>— transactional email delivery</span><br/>
+          React Email <span>— typed email templates (OTP, weekly report, renewal)</span><br/>
+          Puppeteer <span>— server-renders report page as branded PDF on Vercel Serverless</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="rule"/>
+
+
+  <!-- 04 — DATABASE SCHEMA -->
+  <div class="section">
+    <span class="section__num">04 &nbsp;·&nbsp; Database Schema (v1.2)</span>
+    <h2 class="section__title">Core tables and when they ship.</h2>
+    <div class="section__body">
+      <p>All tables are in Supabase PostgreSQL with row-level security enabled from day one. The table below maps each table to the phase it ships in. At the start of each phase, migration SQL with RLS policies is written before any UI work begins.</p>
+    </div>
+
+    <table class="schema-table">
+      <thead>
+        <tr>
+          <th>Table</th>
+          <th>Purpose</th>
+          <th>Phase</th>
+          <th>Key Columns / Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>profiles</td>
+          <td>Extended user data beyond Supabase auth</td>
+          <td><span class="badge badge--p1">P1</span></td>
+          <td>user_id (FK auth.users), name, dob, gender, phone, subscription_tier, whatsapp_number, nudge_time, created_at</td>
+        </tr>
+        <tr>
+          <td>assessments</td>
+          <td>Assessment session tracking (one per user per version)</td>
+          <td><span class="badge badge--p1">P1</span></td>
+          <td>user_id, version (1=onboarding, 2+=monthly), current_module (0–8), completed_at, resume_token (UUID for email link)</td>
+        </tr>
+        <tr>
+          <td>assessment_answers</td>
+          <td>Individual question answers</td>
+          <td><span class="badge badge--p1">P1</span></td>
+          <td>assessment_id, question_id, answer_value (JSONB — handles scale/multi/boolean/text), answered_at</td>
+        </tr>
+        <tr>
+          <td>wellness_plans</td>
+          <td>Generated plan from assessment — refreshed monthly</td>
+          <td><span class="badge badge--p1">P1</span></td>
+          <td>user_id, assessment_id, plan_data (JSONB — 5 pillar sections), generated_at, is_current (boolean)</td>
+        </tr>
+        <tr>
+          <td>plan_priorities</td>
+          <td>Top 3 priority actions per pillar in the current plan</td>
+          <td><span class="badge badge--p1">P1</span></td>
+          <td>plan_id, pillar (weight/nutrition/movement/sleep/mind), action_text, rank (1–3)</td>
+        </tr>
+        <tr>
+          <td>daily_logs</td>
+          <td>Morning check-in + evening log per day. Extended in v1.2 with multi-signal fields and DMS. No AI calls — all fields written by rule-based server functions.</td>
+          <td><span class="badge badge--p2">P2</span></td>
+          <td>user_id, log_date, log_type (morning/evening), sleep_hrs, sleep_quality (1–5), weight_kg, energy_level (1–5), pain_reported (bool), pain_location (text), steps, exercise_completed (bool), exercise_modified (JSONB — rule-based swap), mood_score (1–5), stress_score (1–5), hunger_level (1–5), water_ml, calories_estimated (int — rolled up from meal_logs), protein_g_estimated (int), metabolic_score (0–100 — computed by dms.ts), plan_adjustments (JSONB — written by adjustments.ts), insight_message (text — filled by templates.ts), source (app/whatsapp)</td>
+        </tr>
+        <tr>
+          <td>meal_logs</td>
+          <td>Per-meal photo completion records — rolls up to daily calories + protein estimates</td>
+          <td><span class="badge badge--p2">P2</span></td>
+          <td>user_id, log_date, meal_type (breakfast/lunch/dinner/snack), planned_meal_id (FK → wellness_plans meal data), photo_url (Supabase Storage), completion (ate_all/pct75/pct50/skipped/extra), estimated_kcal (int), estimated_protein_g (int), logged_at</td>
+        </tr>
+        <tr>
+          <td>ai_messages</td>
+          <td>AI coach chat history per user</td>
+          <td><span class="badge badge--p2">P2</span></td>
+          <td>user_id, role (user/assistant), content, tokens_used, model_used (sonnet/haiku), created_at</td>
+        </tr>
+        <tr>
+          <td>subscriptions</td>
+          <td>Razorpay subscription state</td>
+          <td><span class="badge badge--p2">P2</span></td>
+          <td>user_id, razorpay_subscription_id, tier (balance/thrive), status (active/halted/cancelled), current_period_end, trial_end</td>
+        </tr>
+        <tr>
+          <td>whatsapp_sessions</td>
+          <td>Interakt conversation state for reply-to-log</td>
+          <td><span class="badge badge--p2">P2</span></td>
+          <td>user_id, wa_phone, last_nudge_sent_at, pending_checkin_type (morning/evening), session_expires_at</td>
+        </tr>
+        <tr>
+          <td>pillar_scores</td>
+          <td>Computed daily score per pillar — drives progress charts</td>
+          <td><span class="badge badge--p3">P3</span></td>
+          <td>user_id, score_date, pillar, score (0–100), data_completeness (0.0–1.0 — how many inputs were provided)</td>
+        </tr>
+        <tr>
+          <td>weekly_reports</td>
+          <td>AI-generated Sunday insight summary</td>
+          <td><span class="badge badge--p3">P3</span></td>
+          <td>user_id, week_start_date, pillar_scores (JSONB), cross_pillar_insight (text), next_week_focus (text), email_sent_at</td>
+        </tr>
+        <tr>
+          <td>milestones</td>
+          <td>Earned achievement badges</td>
+          <td><span class="badge badge--p3">P3</span></td>
+          <td>user_id, milestone_key (7_day_streak / 1kg_lost / sleep_target_hit / first_monthly_reassessment), earned_at, notified (boolean)</td>
+        </tr>
+        <tr>
+          <td>reassessments</td>
+          <td>Monthly re-assessment sessions with baseline comparison</td>
+          <td><span class="badge badge--p3">P3</span></td>
+          <td>user_id, month_number, completed_at, comparison_delta (JSONB — ↑↓→ per pillar vs Day 1)</td>
+        </tr>
+        <tr>
+          <td>content_items</td>
+          <td>Content library — videos, articles, meal plans</td>
+          <td><span class="badge badge--p4">P4</span></td>
+          <td>title, type (video/article/meal_plan/guide), pillar, content_url, thumbnail_url, duration_mins, pillar_tags (text[]), published_at, published_by</td>
+        </tr>
+        <tr>
+          <td>community_groups</td>
+          <td>Segment-specific community groups</td>
+          <td><span class="badge badge--p4">P4</span></td>
+          <td>name, segment_key (pcos/metabolic/weight_loss/post_bariatric), description, member_count (cached)</td>
+        </tr>
+        <tr>
+          <td>community_posts</td>
+          <td>Posts in community groups</td>
+          <td><span class="badge badge--p4">P4</span></td>
+          <td>group_id, user_id, content, status (pending/approved/removed), created_at — posts are pending until admin approves</td>
+        </tr>
+        <tr>
+          <td>glp1_assessments</td>
+          <td>GLP-1 eligibility check results</td>
+          <td><span class="badge badge--p4">P4</span></td>
+          <td>user_id, answers (JSONB), result (likely/maybe/not_indicated), result_reason (text), completed_at</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <hr class="rule"/>
+
+
+  <!-- 05 — DAILY LOGGING DESIGN -->
+  <div class="section">
+    <span class="section__num">05 &nbsp;·&nbsp; Daily Logging Design</span>
+    <h2 class="section__title">How the daily loop captures and adapts.</h2>
+    <div class="section__body">
+      <p>The daily loop has two check-in points — morning (3 min) and evening (5 min). Together they capture 16 signals that feed the AI coach and the Daily Metabolic Score. The design principle is no manual data entry: tap-based inputs, completion-level meal logging, and automatic rollups from sub-tables.</p>
+    </div>
+
+    <div class="callout callout--green">
+      <strong>Design rule:</strong> Never ask users to weigh food or count calories manually. The app estimates both from planned meal × completion factor. Never cut tomorrow's calories sharply to "compensate" for today. The AI makes small, multi-signal corrections — 100–150 kcal adjustments, not 400+.
+    </div>
+
+    <!-- Morning / Evening split -->
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:28px;">
+
+      <div style="border:1px solid var(--border); padding:24px;">
+        <div style="font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin-bottom:12px;">Morning Check-in &nbsp;·&nbsp; ~3 min</div>
+        <ul class="feature-list" style="gap:10px;">
+          <li class="core"><strong>Sleep hours</strong> — numeric input (e.g. 6.5 hrs) + sleep quality tap (1–5). Drives exercise intensity modification and AI nudge tone.</li>
+          <li class="core"><strong>Weight</strong> — optional daily weigh-in. AI uses 7-day rolling average for trend, not single-day delta, to avoid overreacting.</li>
+          <li class="core"><strong>Energy level</strong> — 1–5 tap. Modifies today's exercise plan intensity.</li>
+          <li class="core"><strong>Pain signal</strong> — Yes / No tap. If Yes: location selector (knee / back / shoulder / other). Triggers AI exercise swap in the morning insight.</li>
+          <li style="color:var(--muted);">After submit: <code>generateInsightMessage()</code> picks the highest-priority signal and fills a template (e.g. "Sleep was low — we've reduced today's workout intensity"). Stored as insight_message. No AI call.</li>
+        </ul>
+      </div>
+
+      <div style="border:1px solid var(--border); padding:24px;">
+        <div style="font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin-bottom:12px;">Evening Log &nbsp;·&nbsp; ~5 min</div>
+        <ul class="feature-list" style="gap:10px;">
+          <li class="core"><strong>Meal photo completion</strong> — for each meal slot (breakfast, lunch, dinner, snack), user taps one of: ✅ Ate all · 🟡 ~75% · 🟠 ~50% · 🔴 Skipped · ➕ Ate extra. App multiplies planned kcal × factor. No manual entry.</li>
+          <li class="core"><strong>Steps</strong> — auto-synced from health app if available; manual entry fallback.</li>
+          <li class="core"><strong>Exercise completed</strong> — Yes / No / Partial tap against today's plan.</li>
+          <li class="core"><strong>Water intake</strong> — glass count tap (converts to ml).</li>
+          <li class="core"><strong>Hunger level</strong> — 1–5 tap. Signals whether calorie target is appropriate.</li>
+          <li class="core"><strong>Mood + stress</strong> — 1–5 taps. Factor into metabolic score and weekly cross-pillar report.</li>
+          <li style="color:var(--muted);">After submit: <code>computeMetabolicScore()</code> + <code>applyPlanAdjustments()</code> + <code>generateInsightMessage()</code> all fire server-side. No AI call. Result displayed instantly.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- DMS -->
+    <div style="margin-top:28px; border:1px solid var(--border); padding:24px;">
+      <div style="font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin-bottom:16px;">Daily Metabolic Score (DMS) &nbsp;·&nbsp; 0–100 &nbsp;·&nbsp; Dashboard centrepiece</div>
+      <p style="font-size:14px; color:var(--muted); line-height:1.7; margin-bottom:20px;">One number the user focuses on improving each day. Computed server-side by <code>computeMetabolicScore()</code> after the evening log is submitted.</p>
+      <table class="schema-table" style="margin-top:0;">
+        <thead><tr><th>Signal</th><th>Weight</th><th>How scored</th></tr></thead>
+        <tbody>
+          <tr><td>Calories vs target</td><td>20%</td><td>Within ±10% of plan target = 100. Each 5% deviation above ±10% deducts 10 points.</td></tr>
+          <tr><td>Protein met</td><td>20%</td><td>≥90% of target = 100. Linear scale below.</td></tr>
+          <tr><td>Steps vs target</td><td>15%</td><td>Met or exceeded target = 100. Linear below.</td></tr>
+          <tr><td>Exercise completed</td><td>15%</td><td>Full = 100, Partial = 60, Skipped = 0. Modified plan counts as full if completed.</td></tr>
+          <tr><td>Sleep hours + quality</td><td>15%</td><td>≥7 hrs + quality ≥3 = 100. Penalty for <6 hrs or quality 1.</td></tr>
+          <tr><td>Meal timing</td><td>5%</td><td>No meals after 9 PM = 100 (inferred from meal log timestamps). Binary.</td></tr>
+          <tr><td>Water intake</td><td>5%</td><td>≥2000 ml = 100. Linear below.</td></tr>
+          <tr><td>Mood / stress</td><td>5%</td><td>(mood_score + (6 − stress_score)) / 2 × 20. Mood 5 + stress 1 = 100.</td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top:14px; font-size:12px; color:var(--muted); line-height:1.65;">Score ranges: 85–100 = Excellent · 70–84 = Good · 55–69 = Moderate · below 55 = Needs attention. Range and label shown below the DMS number on the dashboard.</div>
+    </div>
+
+    <!-- Multi-signal rule logic -->
+    <div style="margin-top:24px; border:1px solid var(--border); padding:24px;">
+      <div style="font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin-bottom:16px;">Multi-Signal Adaptive Adjustment — Rule Engine (no AI)</div>
+      <p style="font-size:14px; color:var(--muted); line-height:1.7; margin-bottom:20px;">After the evening log, <code>applyPlanAdjustments()</code> reads six signals through a priority-ordered rule table and writes tomorrow's <code>plan_adjustments</code> JSONB. Hard constraints baked in: max −150 kcal change, never cut protein, never restrict when hunger ≥4.</p>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; font-size:13px;">
+        <div>
+          <div style="font-weight:700; color:var(--ink); margin-bottom:10px;">Example — Tuesday actual vs plan</div>
+          <table class="schema-table" style="margin-top:0; font-size:12px;">
+            <thead><tr><th>Signal</th><th>Target</th><th>Actual</th></tr></thead>
+            <tbody>
+              <tr><td>Calories</td><td>1,600 kcal</td><td>1,850 kcal</td></tr>
+              <tr><td>Protein</td><td>100 g</td><td>65 g</td></tr>
+              <tr><td>Steps</td><td>8,000</td><td>6,000</td></tr>
+              <tr><td>Exercise</td><td>Resistance</td><td>Skipped</td></tr>
+              <tr><td>Sleep</td><td>7 hrs</td><td>5.5 hrs</td></tr>
+              <tr><td>Hunger</td><td>—</td><td>Level 4 (high)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <div style="font-weight:700; color:var(--ink); margin-bottom:10px;">Wednesday plan_adjustments output <span style="font-size:11px; color:var(--muted); font-weight:400;">(rule engine, no AI)</span></div>
+          <ul class="feature-list" style="gap:8px;">
+            <li class="core">Keep calories at 1,600 kcal — hunger ≥4 rule blocks any calorie reduction</li>
+            <li class="core">Increase protein to 100 g — protein_deficit rule fires (65 g vs 100 g target)</li>
+            <li class="core">Add a 20-min walk — step_deficit rule fires (&lt;75% of target)</li>
+            <li class="core">Complete the missed resistance workout — exercise_skipped carry-forward rule</li>
+            <li class="core">Sleep message: "Poor sleep raises hunger — prioritise 7 hrs tonight" — sleep_low template</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="rule"/>
+
+
+  <!-- 06 — ENGINEERING APPROACH -->
+  <div class="section">
+    <span class="section__num">06 &nbsp;·&nbsp; Engineering Approach</span>
+    <h2 class="section__title">How we build.</h2>
+    <div class="section__body">
+      <p>The patterns below keep individual build sessions focused across a full-stack codebase. A session that drifts into two features simultaneously loses a day of clean progress and usually produces code that needs to be redone.</p>
+    </div>
+
+    <div class="cc-grid">
+      <div class="cc-card">
+        <div class="cc-card__num">01 &nbsp;·&nbsp; Project Context Doc First</div>
+        <div class="cc-card__title">Write the project context document before the first build session</div>
+        <div class="cc-card__body">
+          Keep a living context document at the project root covering: what Dr. D is, who Dr. Deshmukh is, the tech stack (Next.js App Router, Supabase, Claude API), colour tokens (forest #0d2b1a, gold #c8952a), folder structure, Supabase project URL, and a standing note that RLS is required on every table. Every build session starts with this — it means the project context is never lost between sessions.
+        </div>
+      </div>
+      <div class="cc-card">
+        <div class="cc-card__num">02 &nbsp;·&nbsp; Schema Before UI</div>
+        <div class="cc-card__title">Every phase starts with the migration SQL, not the component</div>
+        <div class="cc-card__body">
+          At the start of each phase: write the migration SQL with RLS policies, run it, generate TS types (<code>supabase gen types typescript --local</code>), and commit to <code>src/lib/supabase/types.ts</code>. Server actions come next, then the UI. Doing this in the wrong order costs two days of refactoring every time.
+        </div>
+      </div>
+      <div class="cc-card">
+        <div class="cc-card__num">03 &nbsp;·&nbsp; One Feature Per Session</div>
+        <div class="cc-card__title">Bounded sessions: schema → server action → component → route</div>
+        <div class="cc-card__body">
+          Good session scope: "morning check-in flow", "assessment module 3 (medical background)", "AI coaching chat streaming route", "Razorpay webhook handler". Bad scope: "build the dashboard" (too wide). If a session starts drifting into a second feature, stop and open a fresh session with a fresh context window.
+        </div>
+      </div>
+      <div class="cc-card">
+        <div class="cc-card__num">04 &nbsp;·&nbsp; The Context Injection Pattern</div>
+        <div class="cc-card__title">buildUserContext() is what makes the coaching feel personal</div>
+        <div class="cc-card__body">
+          For every Claude API integration, start by writing <code>buildUserContext(userId)</code> — a server-side function that fetches from Supabase: the user's profile, latest assessment answers, current plan priorities (top 3 per pillar), last 7 days of daily_logs (including metabolic_score and plan_adjustments), and last 7 days of meal_logs. It compresses these into a ≤650-token string injected as the system prompt prefix on every AI call. The multi-signal adjustment prompt instructs the model to read across all six signals before recommending tomorrow's targets and to prefer small corrections over drastic calorie swings.
+        </div>
+      </div>
+      <div class="cc-card">
+        <div class="cc-card__num">05 &nbsp;·&nbsp; Assessment as Config</div>
+        <div class="cc-card__title">Questions live in a TypeScript config file, not component code</div>
+        <div class="cc-card__body">
+          Build the assessment wizard from a <code>src/config/assessment-questions.ts</code> config file: each question has an ID, module number, text, type (scale/multi/boolean/text), options, and any conditional display logic. The wizard renders from this config — adding or reordering questions never touches component code. This config is also what the plan generator reads to interpret answers.
+        </div>
+      </div>
+      <div class="cc-card">
+        <div class="cc-card__num">06 &nbsp;·&nbsp; Folder Structure</div>
+        <div class="cc-card__title">Maintain a consistent folder structure across a growing codebase</div>
+        <div class="cc-card__body">
+          Use: <code>src/app/(auth)/</code> for sign-in/OTP routes, <code>src/app/(app)/</code> for all authenticated routes, <code>src/app/api/</code> for API routes (AI, webhooks, crons), <code>src/lib/supabase/</code> for DB client and types, <code>src/lib/ai/</code> for Claude API helpers including buildUserContext, <code>src/config/</code> for assessment questions and plan rules. Put this map in CLAUDE.md.
+        </div>
+      </div>
+    </div>
+
+    <div class="callout callout--green" style="margin-top: 24px;">
+      <strong>Weekly discipline:</strong> At the start of each week, pick the three features that must ship that week. If a new idea comes up mid-session, add it to the backlog rather than pivoting. Scope clarity is what keeps the build on schedule.
+    </div>
+  </div>
+
+  <hr class="rule"/>
+
+
+  <!-- 06 — MILESTONE TIMELINE -->
+  <div class="section">
+    <span class="section__num">07 &nbsp;·&nbsp; Milestone Timeline</span>
+    <h2 class="section__title">Zero to live in 11 weeks.</h2>
+
+    <div class="timeline">
+      <div class="milestone milestone--active">
+        <div class="milestone__dot">M1</div>
+        <div class="milestone__content">
+          <div class="milestone__phase">Week 1 · July 2026</div>
+          <div class="milestone__title">CLAUDE.md written, Supabase live, shadcn installed, assessment config locked</div>
+          <div class="milestone__desc">Assessment questions documented with Dr. Deshmukh. Supabase project created (ap-south-1), Phase 1 schema and RLS migrated, TS types generated. shadcn/ui installed. Colour tokens set. Vercel project linked to GitHub. All environment variables added to Vercel.</div>
+        </div>
+      </div>
+      <div class="milestone">
+        <div class="milestone__dot">M2</div>
+        <div class="milestone__content">
+          <div class="milestone__phase">Week 2 · July 2026</div>
+          <div class="milestone__title">Assessment complete — 10 beta users onboarded, wellness plans generated</div>
+          <div class="milestone__desc">Full 8-module assessment working end-to-end with progress save and drop-off recovery email. Wellness Plan rule engine generating plans. 10 of Dr. Deshmukh's patients have completed the assessment. First feedback collected. Critical bugs fixed before Phase 2 begins.</div>
+        </div>
+      </div>
+      <div class="milestone">
+        <div class="milestone__dot">M3</div>
+        <div class="milestone__content">
+          <div class="milestone__phase">Week 4 · Early August 2026</div>
+          <div class="milestone__title">Daily loop live — check-ins, DMS, templated messages, dashboard working</div>
+          <div class="milestone__desc">Morning and evening check-ins functional. DMS computing correctly against real data. Templated insight messages displaying correctly for each flagged signal. Rule-based plan adjustments verified. AI coaching chat streaming from sonnet-5. buildUserContext() tested and confirmed injecting real profile data.</div>
+        </div>
+      </div>
+      <div class="milestone">
+        <div class="milestone__dot">M4</div>
+        <div class="milestone__content">
+          <div class="milestone__phase">Week 5 · Mid August 2026</div>
+          <div class="milestone__title">WhatsApp nudge live + Razorpay billing processing</div>
+          <div class="milestone__desc">Interakt template approved. Morning nudge cron running at 7 AM IST. Reply-to-log webhook tested. Razorpay live mode subscriptions processing. Balance and Thrive tiers gated correctly. 7-day free trial working. First paying users on Balance tier.</div>
+        </div>
+      </div>
+      <div class="milestone">
+        <div class="milestone__dot">M5</div>
+        <div class="milestone__content">
+          <div class="milestone__phase">Week 8 · Early September 2026</div>
+          <div class="milestone__title">★ Public launch — Dr. D goes live</div>
+          <div class="milestone__desc">Progress charts, weekly reports, monthly re-assessment, and PDF export all live. Landing page and SEO copy published. Dr. Deshmukh posts launch content on Instagram. Meta ads begin targeting PCOS segment. Target: 200+ assessment completions in first 2 weeks post-launch.</div>
+        </div>
+      </div>
+      <div class="milestone">
+        <div class="milestone__dot">M6</div>
+        <div class="milestone__content">
+          <div class="milestone__phase">Week 11 · Mid October 2026</div>
+          <div class="milestone__title">Thrive tier complete — content, community, GLP-1, admin panel</div>
+          <div class="milestone__desc">Content library live with 10+ pieces from Dr. Deshmukh. Four community groups operational with first weekly challenges running. GLP-1 eligibility module working. Admin panel in Dr. Deshmukh's hands for independent content publishing. 50+ paying subscribers. ₹15,000+ MRR.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="rule"/>
+
+
+  <!-- 07 — RISKS -->
+  <div class="section">
+    <span class="section__num">08 &nbsp;·&nbsp; Risks &amp; Mitigations</span>
+    <h2 class="section__title">Risks and how we're handling them.</h2>
+
+    <table class="risk-table">
+      <thead>
+        <tr><th>Risk</th><th>Likelihood</th><th>Impact</th><th>Mitigation</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>WhatsApp API approval delays Phase 2</td>
+          <td class="risk-high">High</td>
+          <td class="risk-medium">Medium</td>
+          <td>Apply for Interakt + Meta Business verification in Week 1, not Week 3. WhatsApp approval takes 1–3 weeks, so a late application blocks the most distinctive Phase 2 feature. Build check-in flows to be fully functional in-app first. WhatsApp is a convenience layer, not the only entry point.</td>
+        </tr>
+        <tr>
+          <td>Assessment drop-off before completion (15–20 min is long)</td>
+          <td class="risk-high">High</td>
+          <td class="risk-high">High</td>
+          <td>Show a progress bar across 8 modules. Deliver live micro-insights mid-assessment (BMI appears instantly after height/weight, sleep pattern flagged after sleep module) to reward continuation. Save after every question — the resume link always works. Measure drop-off by module in Week 2 and fix the worst point before public launch.</td>
+        </tr>
+        <tr>
+          <td>AI coaching responses feel generic</td>
+          <td class="risk-medium">Medium</td>
+          <td class="risk-high">High</td>
+          <td>Build <code>buildUserContext()</code> before the chat UI. Test every AI response against a real user profile — if the same message could go to any user, the context injection is broken. Dr. Deshmukh should review 10 sample AI responses in Week 4 before Phase 2 signs off. Include last 7 days of logs in context, not just the static assessment.</td>
+        </tr>
+        <tr>
+          <td>Scope creep kills the 11-week timeline</td>
+          <td class="risk-high">High</td>
+          <td class="risk-high">High</td>
+          <td>No feature outside the phase scope ships in that phase. New ideas go to a backlog Notion page, not into the current phase. The deliverables list in Section 02 is the commit. If something isn't in the Phase 3 deliverables, it doesn't move into Phase 3 without explicitly cutting something else.</td>
+        </tr>
+        <tr>
+          <td>Razorpay billing edge cases (failed payments, paused subscriptions)</td>
+          <td class="risk-medium">Medium</td>
+          <td class="risk-medium">Medium</td>
+          <td>Handle all webhook events explicitly: payment.captured, subscription.activated, subscription.halted, subscription.cancelled, subscription.resumed. Write the handler as a dedicated task in its own build session. Test every event type in Razorpay test mode before switching to live. Never downgrade a user's access without a confirmed webhook event in the database.</td>
+        </tr>
+        <tr>
+          <td>Clinical protocol documentation isn't ready before coding begins</td>
+          <td class="risk-medium">Medium</td>
+          <td class="risk-high">High</td>
+          <td>The working session to create <code>plan-rules.ts</code> with Dr. Deshmukh needs to happen in Week 1, before any code. The wellness plan generator has to produce deterministic outputs from documented clinical rules, not LLM inference. If that documentation isn't complete by end of Week 1, we delay Phase 1 by a week rather than build on an uncertain base.</td>
+        </tr>
+        <tr>
+          <td>DPDP Act compliance — storing sensitive health data</td>
+          <td class="risk-low">Low</td>
+          <td class="risk-high">High</td>
+          <td>Use Supabase India region (ap-south-1). Mental health and reproductive health sections of the assessment include explicit in-product consent prompts — store the consent timestamp alongside the data in assessment_answers. Privacy Policy published before public launch (Phase 3). No health data leaves the Supabase database without user action.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <hr class="rule"/>
+
+
+  <!-- 08 — NEXT STEPS -->
+  <div class="section">
+    <span class="section__num">09 &nbsp;·&nbsp; Immediate Next Steps</span>
+    <h2 class="section__title">Before Week 1 code begins.</h2>
+    <div class="section__body">
+      <p>Seven actions need to happen before the first build session. None of them are product code. Skipping any of them creates problems mid-build that are harder to fix than they would have been upfront.</p>
+    </div>
+
+    <div class="steps-list">
+      <div class="step-item">
+        <div class="step-item__num">1</div>
+        <div>
+          <div class="step-item__title">Document the assessment questions and plan rules with Dr. Deshmukh</div>
+          <div class="step-item__desc">Sit with Dr. Deshmukh and convert the clinical protocols into two structured files: <code>assessment-questions.ts</code> (each question: ID, module, text, type, options, any conditional logic) and <code>plan-rules.ts</code> (which answer combinations map to which plan priority actions per pillar). Everything in the build depends on this being done first.</div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-item__num">2</div>
+        <div>
+          <div class="step-item__title">Write CLAUDE.md at the project root</div>
+          <div class="step-item__desc">Document: what Dr. D is, who Dr. Deshmukh is, the tech stack, colour tokens (forest #0d2b1a, gold #c8952a), the folder structure (<code>(auth)/</code>, <code>(app)/</code>, <code>api/</code>, <code>lib/supabase/</code>, <code>lib/ai/</code>, <code>config/</code>), and a standing rule that RLS is required on every table. Every build session starts by reading this.</div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-item__num">3</div>
+        <div>
+          <div class="step-item__title">Create the Supabase project and run Phase 1 schema migrations</div>
+          <div class="step-item__desc">Create a new Supabase project in the ap-south-1 (India) region. Write the migration SQL for the 5 Phase 1 tables with RLS policies. Run them. Then run <code>supabase gen types typescript --local</code> and commit the output to <code>src/lib/supabase/types.ts</code>. Repeat this at the start of each subsequent phase.</div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-item__num">4</div>
+        <div>
+          <div class="step-item__title">Install shadcn/ui and set design tokens</div>
+          <div class="step-item__desc">Run <code>npx shadcn@latest init</code> in the satva project. Set the primary colour to forest green (#0d2b1a) and the accent to gold (#c8952a) in the Tailwind config. Scaffold the core component set in Week 1: Button, Card, Progress, Input, Tabs, Badge, Dialog, Select, Form. Every subsequent session then has a consistent component base to build from.</div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-item__num">5</div>
+        <div>
+          <div class="step-item__title">Apply for Interakt and Meta Business verification now</div>
+          <div class="step-item__desc">WhatsApp Business API approval takes 1–3 weeks. Register a dedicated WhatsApp number for Dr. D and apply immediately. Draft the morning nudge template message and submit it for Meta template approval at the same time. This needs to be in motion before Week 1 code starts or it will hold up Phase 2.</div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-item__num">6</div>
+        <div>
+          <div class="step-item__title">Create the Vercel project and add all environment variables</div>
+          <div class="step-item__desc">Link the satva GitHub repo to a new Vercel project. Add all environment variables upfront, including services not needed until Phase 2, so integration testing doesn't hit setup friction mid-session: Supabase URL + anon key + service role key, Anthropic API key, Interakt API key, Razorpay test key + secret, Resend API key.</div>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-item__num">7</div>
+        <div>
+          <div class="step-item__title">Brief 10 beta users from Dr. Deshmukh's practice for Week 2</div>
+          <div class="step-item__desc">Dr. Deshmukh should identify 10 existing patients before Phase 1 build begins. Their assessment completions and feedback are the exit condition for Phase 1. A WhatsApp group works well as the feedback channel. They should know going in that the app is early, things will break, and their feedback directly shapes what comes next.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- FOOTER -->
+  <div class="doc-footer">
+    <p>Dr. D — Product Build Plan v1.2 &nbsp;·&nbsp; July 2026 &nbsp;·&nbsp; Confidential</p>
+    <p>Pratik Gade / PrakritAI &nbsp;+&nbsp; Dr. Prashant Deshmukh &nbsp;·&nbsp; July 2026</p>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Luceva Health — Project Docs</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --amber:#D4892C;--espresso:#2D1E14;--cream:#FDF8F1;--surf:#F7F0E6;
+    --taupe:#9A8070;--coral:#E8756A;
+  }
+  body{font-family:'Inter',system-ui,sans-serif;background:var(--espresso);min-height:100vh;color:var(--espresso)}
+  header{background:var(--espresso);padding:48px 40px 40px;border-bottom:1px solid rgba(255,255,255,.08)}
+  .logo{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+  .logo-mark{width:44px;height:44px;border-radius:12px;background:var(--amber);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;color:#fff;font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:-.5px}
+  .logo-name{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:22px;font-weight:800;color:#fff;letter-spacing:-.3px}
+  .logo-tag{font-size:13px;color:rgba(255,255,255,.4);margin-top:2px}
+  header p{font-size:14px;color:rgba(255,255,255,.45);margin-top:8px;max-width:520px;line-height:1.6}
+  main{max-width:900px;margin:0 auto;padding:48px 40px 80px}
+  .section{margin-bottom:48px}
+  .section-label{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--taupe);margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.06)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+  .card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:20px;text-decoration:none;display:block;transition:background .15s,border-color .15s}
+  .card:hover{background:rgba(255,255,255,.08);border-color:rgba(212,137,44,.4)}
+  .card-icon{font-size:22px;margin-bottom:12px}
+  .card-title{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:15px;font-weight:700;color:#fff;margin-bottom:4px}
+  .card-desc{font-size:12px;color:rgba(255,255,255,.4);line-height:1.5}
+  .card-tag{display:inline-block;margin-top:10px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:50px;background:rgba(212,137,44,.15);color:var(--amber)}
+  .card-tag.green{background:rgba(76,175,130,.15);color:#4CAF82}
+  .card-tag.coral{background:rgba(232,117,106,.15);color:var(--coral)}
+  .card-tag.grey{background:rgba(255,255,255,.06);color:rgba(255,255,255,.35)}
+  .featured{background:rgba(212,137,44,.07);border-color:rgba(212,137,44,.25)}
+  .featured:hover{background:rgba(212,137,44,.12);border-color:rgba(212,137,44,.5)}
+  footer{text-align:center;padding:32px;font-size:12px;color:rgba(255,255,255,.2)}
+  @media(max-width:600px){main,header{padding-left:20px;padding-right:20px}.grid{grid-template-columns:1fr}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+<header>
+  <div class="logo">
+    <div class="logo-mark">L</div>
+    <div><div class="logo-name">Luceva Health</div><div class="logo-tag">Metabolic health coaching · India</div></div>
+  </div>
+  <p>Internal project documentation for Luceva Health — the metabolic health coaching app built for Indian women managing PCOS, weight, and metabolic health.</p>
+</header>
+<main>
+  <div class="section">
+    <div class="section-label">Product</div>
+    <div class="grid">
+      <a class="card featured" href="product/Luceva_Mockups.html">
+        <div class="card-icon">📱</div>
+        <div class="card-title">App Mockups</div>
+        <div class="card-desc">All 38 mobile-first screens with interactive prev/next navigation and sidebar</div>
+        <span class="card-tag">38 screens</span>
+      </a>
+      <a class="card" href="product/Luceva_PRD.html">
+        <div class="card-icon">📋</div>
+        <div class="card-title">PRD</div>
+        <div class="card-desc">Product requirements — 4 phases, 3 personas, features F1.1–F4.x, acceptance criteria</div>
+        <span class="card-tag">Strategy</span>
+      </a>
+      <a class="card" href="product/Luceva_UserFlows.html">
+        <div class="card-icon">🔀</div>
+        <div class="card-title">User Flows</div>
+        <div class="card-desc">4 flows — onboarding, daily loop, coaching chat, subscription. Decision branches mapped.</div>
+        <span class="card-tag">Product</span>
+      </a>
+      <a class="card" href="product/Luceva_Schema.html">
+        <div class="card-icon">🗄️</div>
+        <div class="card-title">Database Schema</div>
+        <div class="card-desc">8 tables, RLS policies, 5 RPC functions, 3 storage buckets. Supabase-ready.</div>
+        <span class="card-tag">Technical</span>
+      </a>
+      <a class="card" href="product/Luceva_ContentLibrary.html">
+        <div class="card-icon">✍️</div>
+        <div class="card-title">Content Library</div>
+        <div class="card-desc">All in-app copy — insight templates, onboarding, WhatsApp nudges, empty states, errors</div>
+        <span class="card-tag">Copy</span>
+      </a>
+      <a class="card" href="product/Luceva_AppFeatures.html">
+        <div class="card-icon">⚡</div>
+        <div class="card-title">App Features</div>
+        <div class="card-desc">Feature overview and specification</div>
+        <span class="card-tag">Product</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Strategy</div>
+    <div class="grid">
+      <a class="card featured" href="strategy/Luceva_Build_Plan.html">
+        <div class="card-icon">🏗️</div>
+        <div class="card-title">Build Plan</div>
+        <div class="card-desc">Master build plan v1.2 — 4 phases, APIs, schema, milestones, risks, deliverables</div>
+        <span class="card-tag green">Phase plan</span>
+      </a>
+      <a class="card" href="strategy/Luceva_GTM.html">
+        <div class="card-icon">🚀</div>
+        <div class="card-title">Go-to-Market</div>
+        <div class="card-desc">ICP rings, positioning, 6 channels, waitlist copy, growth loop, beta success criteria</div>
+        <span class="card-tag">GTM</span>
+      </a>
+      <a class="card" href="strategy/Luceva_PRD.html">
+        <div class="card-icon">📄</div>
+        <div class="card-title">PRD (Strategy view)</div>
+        <div class="card-desc">Full PRD — vision, personas, features, phasing</div>
+        <span class="card-tag">Strategy</span>
+      </a>
+      <a class="card" href="strategy/Luceva_CompetitorBranding.html">
+        <div class="card-icon">🔍</div>
+        <div class="card-title">Competitor Branding</div>
+        <div class="card-desc">Top 10 global health apps — sourced brand colors, downloads, and positioning</div>
+        <span class="card-tag">Research</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Brand</div>
+    <div class="grid">
+      <a class="card featured" href="brand/Luceva_BrandKit.html">
+        <div class="card-icon">🎨</div>
+        <div class="card-title">Brand Kit</div>
+        <div class="card-desc">Full brand identity — colours, typography (Plus Jakarta Sans + Inter), voice & tone, logo usage</div>
+        <span class="card-tag coral">Brand</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Clinical</div>
+    <div class="grid">
+      <a class="card" href="clinical/Luceva_ClinicalProtocols.html">
+        <div class="card-icon">🏥</div>
+        <div class="card-title">Clinical Protocols</div>
+        <div class="card-desc">Hard limits, calorie ranges, DMS bands, PCOS protocols, safety flags, AI guardrails</div>
+        <span class="card-tag coral">Clinical</span>
+      </a>
+      <a class="card" href="clinical/Luceva_ClinicalAlignment.html">
+        <div class="card-icon">👨‍⚕️</div>
+        <div class="card-title">Clinical Alignment</div>
+        <div class="card-desc">Dr. D's clinical alignment document and sign-off tracker</div>
+        <span class="card-tag coral">Clinical</span>
+      </a>
+      <a class="card" href="#">
+        <div class="card-icon">📊</div>
+        <div class="card-title">Assessment Questions</div>
+        <div class="card-desc">8-module assessment, 70 questions (Excel — download from repo)</div>
+        <span class="card-tag grey">Excel</span>
+      </a>
+      <a class="card" href="#">
+        <div class="card-icon">⚖️</div>
+        <div class="card-title">Assessment Logic</div>
+        <div class="card-desc">Assessment → plan flow, pillar scoring, clinical flags, 32 plan rules (Excel)</div>
+        <span class="card-tag grey">Excel</span>
+      </a>
+      <a class="card" href="#">
+        <div class="card-icon">📅</div>
+        <div class="card-title">Daily Logging Design</div>
+        <div class="card-desc">8-sheet daily logging design — DMS formula, templates, schema (Excel)</div>
+        <span class="card-tag grey">Excel</span>
+      </a>
+    </div>
+  </div>
+</main>
+<footer>Luceva Health · Internal docs · Built by PrakritAI 🇮🇳</footer>
+</body>
+</html>

@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luceva Health — User Flows</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --amber: #D4892C; --amber-light: #E8B060; --amber-pale: #F5D9A8;
+      --coral: #E8756A; --espresso: #2D1E14; --taupe: #7A6358;
+      --warm-grey: #B0A099; --cream: #FDF8F1; --surface: #F7F0E6;
+      --success: #4CAF82; --font: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --body: 'Inter', system-ui, sans-serif;
+    }
+    body { font-family: var(--body); background: var(--cream); color: var(--espresso); line-height: 1.6; }
+    .page { max-width: 960px; margin: 0 auto; padding: 60px 32px 120px; }
+
+    .cover { background: var(--espresso); border-radius: 20px; padding: 60px; margin-bottom: 72px; position: relative; overflow: hidden; }
+    .cover::before { content:''; position:absolute; top:-80px; right:-80px; width:350px; height:350px; border-radius:50%; background:radial-gradient(circle,rgba(212,137,44,.18) 0%,transparent 70%); }
+    .cover-label { font-family:var(--font); font-size:11px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--amber); margin-bottom:16px; }
+    .cover-title { font-family:var(--font); font-size:48px; font-weight:800; color:#fff; letter-spacing:-1px; line-height:1.1; }
+    .cover-title span { color:var(--amber); }
+    .cover-sub { font-family:var(--font); font-size:16px; font-weight:300; color:rgba(255,255,255,.5); margin-top:8px; }
+    .cover-meta { margin-top:40px; display:flex; gap:40px; }
+    .cover-meta-label { font-size:10px; font-weight:700; letter-spacing:.15em; text-transform:uppercase; color:rgba(255,255,255,.3); margin-bottom:4px; }
+    .cover-meta-val { font-size:14px; color:rgba(255,255,255,.65); font-family:var(--font); font-weight:500; }
+
+    .section { margin-bottom:72px; }
+    .section-label { font-family:var(--font); font-size:11px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--amber); margin-bottom:8px; }
+    .section-title { font-family:var(--font); font-size:28px; font-weight:800; color:var(--espresso); margin-bottom:6px; letter-spacing:-.3px; }
+    .section-desc { font-size:15px; color:var(--taupe); max-width:640px; margin-bottom:36px; line-height:1.7; }
+    hr.div { border:none; border-top:1.5px solid var(--surface); margin-bottom:72px; }
+
+    /* Flow */
+    .flow { position: relative; }
+    .flow-step { display: flex; gap: 20px; margin-bottom: 8px; align-items: flex-start; }
+    .flow-left { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; }
+    .step-num { width: 36px; height: 36px; border-radius: 50%; background: var(--amber); color: #fff; font-family: var(--font); font-size: 14px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; z-index: 1; }
+    .step-num.decision { background: var(--espresso); border: 2px solid var(--amber); color: var(--amber); }
+    .step-num.end { background: var(--success); }
+    .step-num.error { background: var(--coral); }
+    .step-line { width: 2px; flex: 1; background: var(--surface); min-height: 16px; margin: 4px 0; }
+    .step-body { background: #fff; border: 1.5px solid var(--surface); border-radius: 12px; padding: 16px 20px; flex: 1; margin-bottom: 8px; }
+    .step-body.decision-box { border-color: var(--amber); background: #fffbf5; }
+    .step-body.end-box { border-color: var(--success); background: #f0faf5; }
+    .step-body.error-box { border-color: var(--coral); background: #fff5f5; }
+    .step-title { font-family: var(--font); font-size: 15px; font-weight: 700; color: var(--espresso); margin-bottom: 4px; }
+    .step-desc { font-size: 13px; color: var(--taupe); line-height: 1.55; }
+    .step-meta { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+    .step-tag { font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 3px 10px; border-radius: 50px; }
+    .tag-screen { background: var(--amber-pale); color: #7a4a0a; }
+    .tag-api { background: #e8f0fe; color: #1a56b0; }
+    .tag-rule { background: #d6f5e6; color: #1f6640; }
+    .tag-ai { background: #ede8fe; color: #5b21b6; }
+    .tag-wa { background: #dcfce7; color: #15803d; }
+    .tag-gate { background: #fadadd; color: #8a3830; }
+
+    /* Branch */
+    .branch { display: flex; gap: 16px; margin: 8px 0 8px 56px; }
+    .branch-item { flex: 1; background: var(--cream); border: 1.5px dashed #ddd3c8; border-radius: 10px; padding: 14px 16px; }
+    .branch-label { font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--taupe); margin-bottom: 6px; }
+    .branch-item p { font-size: 13px; color: var(--taupe); line-height: 1.5; }
+
+    /* Screen mockup */
+    .screen-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; margin-top: 32px; }
+    .screen { background: var(--espresso); border-radius: 20px; padding: 24px 18px; min-height: 320px; display: flex; flex-direction: column; }
+    .screen-bar { display: flex; gap: 4px; margin-bottom: 20px; }
+    .screen-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.2); }
+    .screen-label { font-family: var(--font); font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--amber); margin-bottom: 8px; }
+    .screen-title { font-family: var(--font); font-size: 17px; font-weight: 800; color: #fff; margin-bottom: 12px; line-height: 1.2; }
+    .screen-content { flex: 1; }
+    .screen-field { background: rgba(255,255,255,.07); border-radius: 8px; padding: 8px 12px; margin-bottom: 8px; font-size: 12px; color: rgba(255,255,255,.5); }
+    .screen-btn { background: var(--amber); border-radius: 50px; padding: 10px; text-align: center; font-family: var(--font); font-size: 12px; font-weight: 700; color: #fff; margin-top: auto; }
+    .screen-score { font-family: var(--font); font-size: 56px; font-weight: 800; color: var(--amber); line-height: 1; margin: 8px 0 4px; }
+    .screen-sub { font-size: 11px; color: rgba(255,255,255,.5); }
+    .screen-bar-item { background: rgba(255,255,255,.08); border-radius: 4px; height: 8px; margin-bottom: 8px; overflow: hidden; }
+    .screen-bar-fill { height: 100%; border-radius: 4px; }
+
+    /* Tier table */
+    .tier-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .tier-table th { text-align: left; padding: 10px 14px; background: var(--espresso); color: rgba(255,255,255,.6); font-family: var(--font); font-weight: 600; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+    .tier-table th:first-child { border-radius: 10px 0 0 0; }
+    .tier-table th:last-child { border-radius: 0 10px 0 0; }
+    .tier-table td { padding: 10px 14px; border-bottom: 1px solid var(--surface); color: var(--espresso); vertical-align: top; }
+    .check { color: var(--success); font-weight: 700; }
+    .cross { color: var(--warm-grey); }
+
+    .footer { background: var(--espresso); border-radius: 14px; padding: 32px 40px; display: flex; justify-content: space-between; align-items: center; margin-top: 80px; }
+    .footer-brand { font-family: var(--font); font-size: 20px; font-weight: 800; color: #fff; }
+    .footer-brand span { color: var(--amber); }
+    .footer-right { font-size: 12px; color: rgba(255,255,255,.3); text-align: right; line-height: 1.8; }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <div class="cover">
+    <div class="cover-label">User Flows · All Screens</div>
+    <div class="cover-title">Luce<span>va</span> Health</div>
+    <div class="cover-sub">Screen-by-screen flows for every major path in the app</div>
+    <div class="cover-meta">
+      <div class="cover-meta-item"><div class="cover-meta-label">Version</div><div class="cover-meta-val">1.0 · July 2026</div></div>
+      <div class="cover-meta-item"><div class="cover-meta-label">Covers</div><div class="cover-meta-val">Onboarding · Daily Loop · Coaching · Settings</div></div>
+    </div>
+  </div>
+
+
+  <!-- Flow 1: Onboarding -->
+  <div class="section">
+    <div class="section-label">Flow 01 — New User</div>
+    <div class="section-title">Onboarding & Plan Generation</div>
+    <div class="section-desc">First-time experience from landing on the app to receiving a personalised wellness plan. Target: under 12 minutes end-to-end.</div>
+
+    <div class="flow">
+      <div class="flow-step">
+        <div class="flow-left"><div class="step-num">1</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="step-title">Welcome screen</div>
+          <div class="step-desc">Brand intro. Tagline. "Get my personalised plan" CTA. Dr. D credibility line below.</div>
+          <div class="step-meta"><span class="step-tag tag-screen">Screen</span></div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-left"><div class="step-num">2</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="step-title">Create account</div>
+          <div class="step-desc">Email + password or Google OAuth. OTP email sent on submit. "Already have an account? Log in" link.</div>
+          <div class="step-meta"><span class="step-tag tag-screen">Screen</span><span class="step-tag tag-api">Supabase Auth</span></div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-left"><div class="step-num">3</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="step-title">Basic profile</div>
+          <div class="step-desc">Name, age, height, current weight. Goal selection (4 options). All required. "Why do we ask?" tooltip on weight.</div>
+          <div class="step-meta"><span class="step-tag tag-screen">Screen</span></div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-left"><div class="step-num decision">?</div><div class="step-line"></div></div>
+        <div class="step-body decision-box">
+          <div class="step-title">Age gate check</div>
+          <div class="step-desc">If age &lt; 18 → block with message: "Luceva Health is for adults 18+. Please speak to your doctor for personalised health guidance."</div>
+        </div>
+      </div>
+      <div class="branch">
+        <div class="branch-item"><div class="branch-label">Age ≥ 18</div><p>Continue to assessment →</p></div>
+        <div class="branch-item"><div class="branch-label">Age &lt; 18</div><p>Show age gate. Account not created. Option to return when eligible.</p></div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-left"><div class="step-num">4</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="step-title">Assessment intro screen</div>
+          <div class="step-desc">"Your personalised plan starts here." 8 modules listed with icons. Estimated time: ~8 minutes. "Your answers are private and secure."</div>
+          <div class="step-meta"><span class="step-tag tag-screen">Screen</span></div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-left"><div class="step-num">5</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="step-title">Module 1 — Menstrual & Hormonal Health</div>
+          <div class="step-desc">PCOS diagnosis, cycle regularity, symptoms. If user selects "no periods / menopausal" → skip PCOS branch questions. Progress bar: 1/8.</div>
+          <div class="step-meta"><span class="step-tag tag-screen">Screen</span><span class="step-tag tag-rule">Conditional branching</span></div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-left"><div class="step-num">6</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="step-title">Modules 2–8</div>
+          <div class="step-desc">Weight & body composition → Metabolic symptoms → Diet & nutrition → Physical activity → Sleep & recovery → Stress & mental health → Medical history. Each module saves on completion. User can go Back.</div>
+          <div class="step-meta"><span class="step-tag tag-screen">7 screens</span><span class="step-tag tag-api">Auto-save per answer</span></div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-left"><div class="step-num decision">?</div><div class="step-line"></div></div>
+        <div class="step-body decision-box">
+          <div class="step-title">Safety flag check</div>
+          <div class="step-desc">Scan for: pregnancy, breastfeeding, severe symptom flags, eating disorder history.</div>
+        </div>
+      </div>
+      <div class="branch">
+        <div class="branch-item"><div class="branch-label">No flags</div><p>Proceed to plan generation →</p></div>
+        <div class="branch-item"><div class="branch-label">Pregnancy / breastfeeding</div><p>Show: "Luceva Health is not designed for pregnancy. Please consult your OB-GYN." Account saved, plan blocked.</p></div>
+        <div class="branch-item"><div class="branch-label">Severe flag</div><p>Show safety message. Recommend doctor. Flag added to profile for Dr. D review queue.</p></div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-left"><div class="step-num">7</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="step-title">Plan generation — loading screen</div>
+          <div class="step-desc">Animated. "Building your personalised plan…" with 3 rotating lines: "Analysing your metabolism" → "Calibrating your nutrition targets" → "Designing your daily routine". Takes &lt;3 seconds.</div>
+          <div class="step-meta"><span class="step-tag tag-screen">Screen</span><span class="step-tag tag-rule">plan-rules.ts</span></div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-left"><div class="step-num">8</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="step-title">Plan reveal screen</div>
+          <div class="step-desc">Animated entry. Shows: daily calorie target, protein target, step goal, sleep target. "Your plan was designed by Dr. Prashant Deshmukh." 3-line plain English explanation. Disclaimer below. "See my full plan →" CTA.</div>
+          <div class="step-meta"><span class="step-tag tag-screen">Screen</span></div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-left"><div class="step-num">9</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="step-title">Subscription selection</div>
+          <div class="step-desc">3 tiers. Feature comparison. Razorpay for paid tiers. "Start free" for Explore. 7-day trial badge on Balance and Thrive.</div>
+          <div class="step-meta"><span class="step-tag tag-screen">Screen</span><span class="step-tag tag-api">Razorpay</span></div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-left"><div class="step-num end">✓</div></div>
+        <div class="step-body end-box">
+          <div class="step-title">Home screen — Day 1</div>
+          <div class="step-desc">Onboarding complete. "Good morning, Priya. Let's start Day 1." Morning check-in card prominent. Today's meal plan visible. DMS will show after first evening check-in.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <hr class="div" />
+
+
+  <!-- Flow 2: Daily Loop -->
+  <div class="section">
+    <div class="section-label">Flow 02 — Returning User</div>
+    <div class="section-title">Daily Logging Loop</div>
+    <div class="section-desc">The core habit. Happens every day — morning check-in, meal taps through the day, evening check-in, DMS reveal.</div>
+
+    <div class="flow">
+      <div class="flow-step">
+        <div class="flow-left"><div class="step-num">1</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="step-title">7:30am — WhatsApp nudge (Thrive)</div>
+          <div class="step-desc">"Good morning Priya 🌅 Ready to log your morning check-in? [Open Luceva]" — sent via Interakt if not yet logged.</div>
+          <div class="step-meta"><span class="step-tag tag-wa">WhatsApp</span><span class="step-tag tag-gate">Thrive only</span></div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-left"><div class="step-num">2</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="step-title">Morning check-in screen</div>
+          <div class="step-desc">Fields: Weight (optional, pre-filled with last entry), Sleep hours (slider), Sleep quality (1–5 emoji scale), Energy level (1–5), Pain today? (Y/N toggle). Submit → insight generated.</div>
+          <div class="step-meta"><span class="step-tag tag-screen">Screen</span><span class="step-tag tag-rule">insight-templates.ts</span></div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-left"><div class="step-num">3</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="step-title">Morning insight card</div>
+          <div class="step-desc">1–2 sentence personalised message based on last night's data + today's morning signals. Example: "You slept 5.5 hrs — your energy may dip after 2pm. Keep your afternoon meal on time."</div>
+          <div class="step-meta"><span class="step-tag tag-screen">Card</span><span class="step-tag tag-rule">Rule-based template</span></div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-left"><div class="step-num">4</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="step-title">Home screen — active day view</div>
+          <div class="step-desc">Today's plan visible: 5 meal slots with planned photos, step ring, water ring. Meal cards show completion status (grey = not logged, amber = logged). DMS ring shows "—" until evening.</div>
+          <div class="step-meta"><span class="step-tag tag-screen">Screen</span></div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-left"><div class="step-num">5</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="step-title">Meal logging — throughout the day</div>
+          <div class="step-desc">User taps meal card → logging modal opens with two paths.<br/><br/><strong>Photo path (primary):</strong> User taps camera or gallery → photo sent to Gemini Flash 2.0 Vision → result shown as a confirmation card: "Looks like dal tadka + 1 roti — ~340 kcal, 14g protein." User confirms or adjusts values → card turns amber, daily totals update. If Gemini confidence &lt; 0.6, fields are pre-filled but editable with a soft prompt to review.<br/><br/><strong>Quick tap (fallback):</strong> User taps one of 5 options — Ate all / ~75% / ~50% / Skipped / Ate extra → multiplier applied to planned macros → saved immediately. No photo required.</div>
+          <div class="step-meta"><span class="step-tag tag-screen">Meal modal</span><span class="step-tag tag-rule">Gemini Flash 2.0 Vision</span><span class="step-tag tag-rule">Multiplier fallback</span></div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-left"><div class="step-num">6</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="step-title">8:30pm — Evening check-in prompt</div>
+          <div class="step-desc">Banner on home screen: "Time to wrap up your day." WhatsApp nudge on Thrive if not logged by 9pm.</div>
+          <div class="step-meta"><span class="step-tag tag-screen">Banner</span><span class="step-tag tag-wa">WhatsApp nudge</span></div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-left"><div class="step-num">7</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="step-title">Evening check-in screen</div>
+          <div class="step-desc">Fields: Steps (number input), Water (ml slider), Exercise completed? (Y/N), Mood (1–5 emoji), Stress (1–5 emoji). Submit triggers DMS calculation.</div>
+          <div class="step-meta"><span class="step-tag tag-screen">Screen</span></div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-left"><div class="step-num">8</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="step-title">DMS reveal screen</div>
+          <div class="step-desc">Animated score ring fills to today's DMS (0–100). Score number counts up. Band label shown (Excellent / Good / Moderate / Needs attention). Colour: green / amber / orange / coral. Evening insight below. "See breakdown →" link.</div>
+          <div class="step-meta"><span class="step-tag tag-screen">Screen</span><span class="step-tag tag-rule">computeMetabolicScore()</span></div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-left"><div class="step-num">9</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="step-title">Tomorrow's adjusted plan</div>
+          <div class="step-desc">Plan adjustments computed overnight. Home screen the next morning shows updated calorie/protein/step targets if adjustments were made. Small note: "Adjusted based on yesterday" with info icon.</div>
+          <div class="step-meta"><span class="step-tag tag-rule">applyPlanAdjustments()</span></div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-left"><div class="step-num end">✓</div></div>
+        <div class="step-body end-box">
+          <div class="step-title">Day complete</div>
+          <div class="step-desc">Streak updated. If 7-day streak → celebration card tomorrow morning. Data persisted. Weekly report queued for Sunday.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <hr class="div" />
+
+
+  <!-- Flow 3: Coaching Chat -->
+  <div class="section">
+    <div class="section-label">Flow 03 — Thrive / Balance</div>
+    <div class="section-title">AI Coaching Chat</div>
+    <div class="section-desc">User asks Dr. D's AI coach anything. Context-aware — knows their plan, last 7 days of logs, and goals.</div>
+
+    <div class="flow">
+      <div class="flow-step">
+        <div class="flow-left"><div class="step-num">1</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="step-title">Coach tab — entry point</div>
+          <div class="step-desc">Avatar of Dr. D. Opening line: "Hi Priya, I'm here to help. What's on your mind today?" Suggested prompts below: "Why is my energy low?" · "What should I eat before a workout?" · "My weight stalled — what now?"</div>
+          <div class="step-meta"><span class="step-tag tag-screen">Screen</span></div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-left"><div class="step-num decision">?</div><div class="step-line"></div></div>
+        <div class="step-body decision-box">
+          <div class="step-title">Tier check</div>
+          <div class="step-desc">Thrive: unlimited. Balance: 5 questions/month. Explore: locked (upsell prompt).</div>
+        </div>
+      </div>
+      <div class="branch">
+        <div class="branch-item"><div class="branch-label">Thrive / within quota</div><p>Message input enabled. Send →</p></div>
+        <div class="branch-item"><div class="branch-label">Balance quota exhausted</div><p>Show: "You've used your 5 free questions this month. Upgrade to Thrive for unlimited coaching." Upgrade CTA.</p></div>
+        <div class="branch-item"><div class="branch-label">Explore</div><p>Show locked state with upsell.</p></div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-left"><div class="step-num">2</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="step-title">User sends message</div>
+          <div class="step-desc">Typing indicator shown. Claude API call made with system prompt including profile + last 7 days logs + current plan.</div>
+          <div class="step-meta"><span class="step-tag tag-ai">Claude Sonnet 5</span><span class="step-tag tag-api">Supabase context fetch</span></div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-left"><div class="step-num decision">?</div><div class="step-line"></div></div>
+        <div class="step-body decision-box">
+          <div class="step-title">Safety topic check</div>
+          <div class="step-desc">Detect: medication advice, diagnosis request, crisis language, self-harm indicators.</div>
+        </div>
+      </div>
+      <div class="branch">
+        <div class="branch-item"><div class="branch-label">Safe topic</div><p>Claude responds in Dr. D's warm voice. Response streamed.</p></div>
+        <div class="branch-item"><div class="branch-label">Medication / diagnosis</div><p>Fixed response: "For questions about medication or diagnosis, please consult your doctor directly. I can help with nutrition, habits, and understanding your data."</p></div>
+        <div class="branch-item"><div class="branch-label">Crisis language detected</div><p>Show iCall / Vandrevala helpline numbers immediately. Soft, caring message. Do not respond with AI content.</p></div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-left"><div class="step-num">3</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="step-title">Response displayed</div>
+          <div class="step-desc">Streamed word by word. Max 250 words. Ends with a follow-up question or actionable suggestion. Message saved to <code>coaching_messages</code>.</div>
+          <div class="step-meta"><span class="step-tag tag-screen">Chat bubble</span></div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-left"><div class="step-num end">✓</div></div>
+        <div class="step-body end-box">
+          <div class="step-title">Conversation continues</div>
+          <div class="step-desc">Thread stays in context for the session. Previous messages visible. "Clear chat" option in header. History persisted for 90 days.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <hr class="div" />
+
+
+  <!-- Flow 4: Subscription & Upgrade -->
+  <div class="section">
+    <div class="section-label">Flow 04 — Monetisation</div>
+    <div class="section-title">Subscription & Upgrade</div>
+    <div class="section-desc">Users can upgrade at any point. Downgrade available at cycle end only.</div>
+
+    <table class="tier-table" style="margin-bottom:32px;">
+      <thead>
+        <tr>
+          <th>Feature</th>
+          <th>Explore (Free)</th>
+          <th>Balance ₹299/mo</th>
+          <th>Thrive ₹499/mo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Full assessment + plan</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+        <tr><td>Daily logging (all signals)</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+        <tr><td>DMS score daily</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+        <tr><td>Insight messages</td><td class="check">✓</td><td class="check">✓</td><td class="check">✓</td></tr>
+        <tr><td>Plan adjustments</td><td class="cross">—</td><td class="check">✓</td><td class="check">✓</td></tr>
+        <tr><td>AI coaching chat</td><td class="cross">—</td><td>5 questions/mo</td><td>Unlimited</td></tr>
+        <tr><td>Weekly progress report</td><td class="cross">—</td><td class="check">✓</td><td class="check">✓</td></tr>
+        <tr><td>WhatsApp nudges</td><td class="cross">—</td><td class="cross">—</td><td class="check">✓</td></tr>
+        <tr><td>7-day free trial</td><td class="cross">—</td><td class="check">✓</td><td class="check">✓</td></tr>
+      </tbody>
+    </table>
+
+    <div class="flow">
+      <div class="flow-step">
+        <div class="flow-left"><div class="step-num">1</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="step-title">Upgrade trigger</div>
+          <div class="step-desc">Triggered from: locked feature tap, Settings → Subscription, coaching quota exhausted, or coach tab upsell card.</div>
+          <div class="step-meta"><span class="step-tag tag-screen">Multiple entry points</span></div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-left"><div class="step-num">2</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="step-title">Plan selection screen</div>
+          <div class="step-desc">Current plan highlighted. Upgrade option(s) shown with benefit callouts specific to what the user tried to access. "What you get" bullet points visible.</div>
+          <div class="step-meta"><span class="step-tag tag-screen">Screen</span></div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-left"><div class="step-num">3</div><div class="step-line"></div></div>
+        <div class="step-body">
+          <div class="step-title">Razorpay checkout</div>
+          <div class="step-desc">Native Razorpay sheet. UPI, cards, net banking. On success → webhook fires → subscription row updated → tier unlocked immediately.</div>
+          <div class="step-meta"><span class="step-tag tag-api">Razorpay + webhook</span></div>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-left"><div class="step-num end">✓</div></div>
+        <div class="step-body end-box">
+          <div class="step-title">Upgrade confirmed</div>
+          <div class="step-desc">Success toast. Feature immediately available. "Welcome to Thrive" card on home screen. Confirmation email sent.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <hr class="div" />
+
+
+  <!-- Screen inventory -->
+  <div class="section">
+    <div class="section-label">Reference</div>
+    <div class="section-title">Screen inventory</div>
+    <div class="section-desc">All screens in the app, in order of user journey. Every screen must be designed before Phase 1 build begins.</div>
+
+    <div class="screen-grid">
+      <div class="screen">
+        <div class="screen-bar"><div class="screen-dot"></div><div class="screen-dot"></div><div class="screen-dot"></div></div>
+        <div class="screen-label">Onboarding 1</div>
+        <div class="screen-title">Welcome to Luceva Health</div>
+        <div class="screen-content" style="display:flex;flex-direction:column;gap:8px;margin-top:16px;">
+          <div style="height:60px;background:rgba(212,137,44,.15);border-radius:10px;"></div>
+          <div style="height:12px;background:rgba(255,255,255,.08);border-radius:4px;width:70%;"></div>
+          <div style="height:10px;background:rgba(255,255,255,.05);border-radius:4px;width:50%;"></div>
+        </div>
+        <div class="screen-btn">Get my plan →</div>
+      </div>
+
+      <div class="screen">
+        <div class="screen-bar"><div class="screen-dot"></div><div class="screen-dot"></div><div class="screen-dot"></div></div>
+        <div class="screen-label">Home — Active Day</div>
+        <div class="screen-title">Good morning, Priya</div>
+        <div class="screen-content">
+          <div class="screen-bar-item"><div class="screen-bar-fill" style="background:var(--amber);width:60%;"></div></div>
+          <div class="screen-bar-item"><div class="screen-bar-fill" style="background:var(--coral);width:40%;"></div></div>
+          <div class="screen-field">🥣 Breakfast — tap to log</div>
+          <div class="screen-field">🍛 Lunch — tap to log</div>
+        </div>
+        <div class="screen-btn">Evening check-in</div>
+      </div>
+
+      <div class="screen">
+        <div class="screen-bar"><div class="screen-dot"></div><div class="screen-dot"></div><div class="screen-dot"></div></div>
+        <div class="screen-label">DMS Reveal</div>
+        <div class="screen-title">Today's Score</div>
+        <div class="screen-content">
+          <div class="screen-score">78</div>
+          <div class="screen-sub">Good · +6 from yesterday</div>
+          <div style="height:8px;background:rgba(255,255,255,.08);border-radius:50px;margin-top:16px;overflow:hidden;"><div style="width:78%;height:100%;background:var(--amber);border-radius:50px;"></div></div>
+        </div>
+        <div class="screen-btn">See breakdown</div>
+      </div>
+
+      <div class="screen">
+        <div class="screen-bar"><div class="screen-dot"></div><div class="screen-dot"></div><div class="screen-dot"></div></div>
+        <div class="screen-label">Coach</div>
+        <div class="screen-title">Ask your coach</div>
+        <div class="screen-content" style="display:flex;flex-direction:column;gap:8px;margin-top:8px;">
+          <div class="screen-field" style="background:rgba(212,137,44,.2);color:rgba(255,255,255,.7);">Why is my energy low today?</div>
+          <div class="screen-field" style="font-size:11px;line-height:1.4;color:rgba(255,255,255,.55);">Your sleep was 5.5 hrs last night — below the 7+ hrs your body needs…</div>
+        </div>
+        <div class="screen-btn">Send message</div>
+      </div>
+    </div>
+
+    <div style="margin-top:32px;">
+      <table style="width:100%;border-collapse:collapse;font-size:13px;">
+        <thead><tr style="background:var(--surface);"><th style="padding:10px 14px;text-align:left;color:var(--taupe);font-family:var(--font);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;">Screen</th><th style="padding:10px 14px;text-align:left;color:var(--taupe);font-family:var(--font);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;">Phase</th><th style="padding:10px 14px;text-align:left;color:var(--taupe);font-family:var(--font);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;">Tier</th></tr></thead>
+        <tbody>
+          <tr><td style="padding:9px 14px;border-bottom:1px solid var(--surface);">Welcome / Landing</td><td style="padding:9px 14px;border-bottom:1px solid var(--surface);">1</td><td style="padding:9px 14px;border-bottom:1px solid var(--surface);">All</td></tr>
+          <tr><td style="padding:9px 14px;border-bottom:1px solid var(--surface);">Create account / Login</td><td style="padding:9px 14px;border-bottom:1px solid var(--surface);">1</td><td style="padding:9px 14px;border-bottom:1px solid var(--surface);">All</td></tr>
+          <tr><td style="padding:9px 14px;border-bottom:1px solid var(--surface);">Basic profile</td><td style="padding:9px 14px;border-bottom:1px solid var(--surface);">1</td><td style="padding:9px 14px;border-bottom:1px solid var(--surface);">All</td></tr>
+          <tr><td style="padding:9px 14px;border-bottom:1px solid var(--surface);">Assessment intro</td><td style="padding:9px 14px;border-bottom:1px solid var(--surface);">1</td><td style="padding:9px 14px;border-bottom:1px solid var(--surface);">All</td></tr>
+          <tr><td style="padding:9px 14px;border-bottom:1px solid var(--surface);">Assessment — Modules 1–8 (8 screens)</td><td style="padding:9px 14px;border-bottom:1px solid var(--surface);">1</td><td style="padding:9px 14px;border-bottom:1px solid var(--surface);">All</td></tr>
+          <tr><td style="padding:9px 14px;border-bottom:1px solid var(--surface);">Plan generation loading</td><td style="padding:9px 14px;border-bottom:1px solid var(--surface);">1</td><td style="padding:9px 14px;border-bottom:1px solid var(--surface);">All</td></tr>
+          <tr><td style="padding:9px 14px;border-bottom:1px solid var(--surface);">Plan reveal</td><td style="padding:9px 14px;border-bottom:1px solid var(--surface);">1</td><td style="padding:9px 14px;border-bottom:1px solid var(--surface);">All</td></tr>
+          <tr><td style="padding:9px 14px;border-bottom:1px solid var(--surface);">Subscription selection</td><td style="padding:9px 14px;border-bottom:1px solid var(--surface);">1</td><td style="padding:9px 14px;border-bottom:1px solid var(--surface);">All</td></tr>
+          <tr><td style="padding:9px 14px;border-bottom:1px solid var(--surface);">Home — Day view</td><td style="padding:9px 14px;border-bottom:1px solid var(--surface);">2</td><td style="padding:9px 14px;border-bottom:1px solid var(--surface);">All</td></tr>
+          <tr><td style="padding:9px 14px;border-bottom:1px solid var(--surface);">Morning check-in</td><td style="padding:9px 14px;border-bottom:1px solid var(--surface);">2</td><td style="padding:9px 14px;border-bottom:1px solid var(--surface);">All</td></tr>
+          <tr><td style="padding:9px 14px;border-bottom:1px solid var(--surface);">Meal logging modal (photo + quick tap)</td><td style="padding:9px 14px;border-bottom:1px solid var(--surface);">2</td><td style="padding:9px 14px;border-bottom:1px solid var(--surface);">All</td></tr>
+          <tr><td style="padding:9px 14px;border-bottom:1px solid var(--surface);">Gemini analysis confirmation card</td><td style="padding:9px 14px;border-bottom:1px solid var(--surface);">2</td><td style="padding:9px 14px;border-bottom:1px solid var(--surface);">All</td></tr>
+          <tr><td style="padding:9px 14px;border-bottom:1px solid var(--surface);">Evening check-in</td><td style="padding:9px 14px;border-bottom:1px solid var(--surface);">2</td><td style="padding:9px 14px;border-bottom:1px solid var(--surface);">All</td></tr>
+          <tr><td style="padding:9px 14px;border-bottom:1px solid var(--surface);">DMS reveal</td><td style="padding:9px 14px;border-bottom:1px solid var(--surface);">2</td><td style="padding:9px 14px;border-bottom:1px solid var(--surface);">All</td></tr>
+          <tr><td style="padding:9px 14px;border-bottom:1px solid var(--surface);">DMS breakdown</td><td style="padding:9px 14px;border-bottom:1px solid var(--surface);">2</td><td style="padding:9px 14px;border-bottom:1px solid var(--surface);">All</td></tr>
+          <tr><td style="padding:9px 14px;border-bottom:1px solid var(--surface);">Plan view (full meal + exercise plan)</td><td style="padding:9px 14px;border-bottom:1px solid var(--surface);">2</td><td style="padding:9px 14px;border-bottom:1px solid var(--surface);">All</td></tr>
+          <tr><td style="padding:9px 14px;border-bottom:1px solid var(--surface);">Coaching chat</td><td style="padding:9px 14px;border-bottom:1px solid var(--surface);">3</td><td style="padding:9px 14px;border-bottom:1px solid var(--surface);">Balance / Thrive</td></tr>
+          <tr><td style="padding:9px 14px;border-bottom:1px solid var(--surface);">Weekly report</td><td style="padding:9px 14px;border-bottom:1px solid var(--surface);">3</td><td style="padding:9px 14px;border-bottom:1px solid var(--surface);">Balance / Thrive</td></tr>
+          <tr><td style="padding:9px 14px;border-bottom:1px solid var(--surface);">Progress / Trends</td><td style="padding:9px 14px;border-bottom:1px solid var(--surface);">4</td><td style="padding:9px 14px;border-bottom:1px solid var(--surface);">All</td></tr>
+          <tr><td style="padding:9px 14px;border-bottom:1px solid var(--surface);">Settings / Profile / Subscription</td><td style="padding:9px 14px;border-bottom:1px solid var(--surface);">1</td><td style="padding:9px 14px;border-bottom:1px solid var(--surface);">All</td></tr>
+          <tr><td style="padding:9px 14px;">Upgrade / paywall</td><td style="padding:9px 14px;">1</td><td style="padding:9px 14px;">Explore → paid</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+
+  <div class="footer">
+    <div class="footer-brand">Luce<span>va</span> Health</div>
+    <div class="footer-right">User Flows v1.0 · July 2026<br/>Internal — For design & dev reference</div>
+  </div>
+
+</div>
+</body>
+</html>

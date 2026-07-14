@@ -1,0 +1,473 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luceva Health â€” Database Schema</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --amber: #D4892C; --amber-pale: #F5D9A8; --coral: #E8756A;
+      --espresso: #2D1E14; --taupe: #7A6358; --warm-grey: #B0A099;
+      --cream: #FDF8F1; --surface: #F7F0E6; --success: #4CAF82;
+      --font: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --mono: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
+    }
+    body { font-family: 'Inter', sans-serif; background: var(--cream); color: var(--espresso); line-height: 1.6; }
+    .page { max-width: 960px; margin: 0 auto; padding: 60px 32px 120px; }
+
+    .cover { background: var(--espresso); border-radius: 20px; padding: 60px; margin-bottom: 72px; position: relative; overflow: hidden; }
+    .cover::before { content:''; position:absolute; top:-60px; right:-60px; width:300px; height:300px; border-radius:50%; background:radial-gradient(circle,rgba(212,137,44,.2) 0%,transparent 70%); }
+    .cover-label { font-family:var(--font); font-size:11px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--amber); margin-bottom:16px; }
+    .cover-title { font-family:var(--font); font-size:48px; font-weight:800; color:#fff; letter-spacing:-1px; }
+    .cover-title span { color:var(--amber); }
+    .cover-sub { font-family:var(--font); font-size:16px; font-weight:300; color:rgba(255,255,255,.5); margin-top:8px; }
+    .cover-meta { margin-top:40px; display:flex; gap:40px; }
+    .cover-meta-label { font-size:10px; font-weight:700; letter-spacing:.15em; text-transform:uppercase; color:rgba(255,255,255,.3); margin-bottom:4px; font-family:var(--font); }
+    .cover-meta-val { font-size:14px; color:rgba(255,255,255,.65); font-family:var(--font); font-weight:500; }
+
+    .section { margin-bottom: 64px; }
+    .section-label { font-family:var(--font); font-size:11px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--amber); margin-bottom:8px; }
+    .section-title { font-family:var(--font); font-size:26px; font-weight:800; color:var(--espresso); margin-bottom:6px; letter-spacing:-.3px; }
+    .section-desc { font-size:14px; color:var(--taupe); margin-bottom:28px; line-height:1.7; }
+    hr.div { border:none; border-top:1.5px solid var(--surface); margin-bottom:64px; }
+
+    /* Table card */
+    .tbl-card { background: #fff; border: 1.5px solid var(--surface); border-radius: 16px; margin-bottom: 24px; overflow: hidden; }
+    .tbl-header { background: var(--espresso); padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; }
+    .tbl-name { font-family: var(--mono); font-size: 16px; font-weight: 600; color: var(--amber); }
+    .tbl-desc { font-size: 13px; color: rgba(255,255,255,.5); }
+    .tbl-phase { font-family: var(--font); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 3px 10px; border-radius: 50px; background: rgba(212,137,44,.25); color: var(--amber-pale); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th { text-align: left; padding: 10px 16px; background: var(--surface); color: var(--taupe); font-family: var(--font); font-weight: 600; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+    td { padding: 9px 16px; border-bottom: 1px solid var(--surface); vertical-align: top; line-height: 1.5; }
+    tr:last-child td { border-bottom: none; }
+    td:first-child { font-family: var(--mono); font-size: 12px; color: var(--amber); font-weight: 600; }
+    td:nth-child(2) { font-family: var(--mono); font-size: 11px; color: #1a56b0; }
+    .pk { font-size: 9px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 2px 6px; border-radius: 4px; background: #fff3e0; color: #e65100; margin-left: 6px; font-family: var(--font); }
+    .fk { font-size: 9px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 2px 6px; border-radius: 4px; background: #e8f0fe; color: #1a56b0; margin-left: 6px; font-family: var(--font); }
+    .nn { font-size: 9px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 2px 6px; border-radius: 4px; background: #d6f5e6; color: #1f6640; margin-left: 6px; font-family: var(--font); }
+    .uni { font-size: 9px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 2px 6px; border-radius: 4px; background: var(--amber-pale); color: #7a4a0a; margin-left: 6px; font-family: var(--font); }
+    td:last-child { color: var(--taupe); font-size: 12px; }
+
+    /* ERD */
+    .erd { background: var(--espresso); border-radius: 16px; padding: 40px; margin-bottom: 32px; overflow-x: auto; }
+    .erd-grid { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; }
+    .erd-box { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 10px; padding: 14px 18px; min-width: 160px; }
+    .erd-box-title { font-family: var(--mono); font-size: 13px; color: var(--amber); font-weight: 600; margin-bottom: 8px; }
+    .erd-col { font-family: var(--mono); font-size: 11px; color: rgba(255,255,255,.5); margin-bottom: 3px; }
+    .erd-col.pk-col { color: var(--amber-pale); }
+    .erd-col.fk-col { color: #90CAF9; }
+
+    /* RLS */
+    .rls-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .rls-table th { text-align: left; padding: 10px 16px; background: var(--surface); color: var(--taupe); font-family: var(--font); font-weight: 600; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
+    .rls-table td { padding: 9px 16px; border-bottom: 1px solid var(--surface); vertical-align: top; font-family: var(--mono); font-size: 12px; line-height: 1.5; }
+    .rls-table td:last-child { font-family: 'Inter', sans-serif; font-size: 12px; color: var(--taupe); }
+
+    /* RPC */
+    .rpc { background: #fff; border: 1.5px solid var(--surface); border-radius: 12px; padding: 20px 24px; margin-bottom: 12px; }
+    .rpc-sig { font-family: var(--mono); font-size: 13px; color: var(--amber); margin-bottom: 6px; }
+    .rpc-desc { font-size: 13px; color: var(--taupe); }
+
+    .footer { background: var(--espresso); border-radius: 14px; padding: 32px 40px; display: flex; justify-content: space-between; align-items: center; margin-top: 80px; }
+    .footer-brand { font-family: var(--font); font-size: 20px; font-weight: 800; color: #fff; }
+    .footer-brand span { color: var(--amber); }
+    .footer-right { font-size: 12px; color: rgba(255,255,255,.3); text-align: right; line-height: 1.8; }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <div class="cover">
+    <div class="cover-label">Database Schema Reference</div>
+    <div class="cover-title">Luce<span>va</span> Health</div>
+    <div class="cover-sub">Supabase Â· PostgreSQL Â· Living document â€” update on every migration</div>
+    <div class="cover-meta">
+      <div class="cover-meta-item"><div class="cover-meta-label">DB</div><div class="cover-meta-val">Supabase (PostgreSQL 15)</div></div>
+      <div class="cover-meta-item"><div class="cover-meta-label">Auth</div><div class="cover-meta-val">Supabase Auth (JWT)</div></div>
+      <div class="cover-meta-item"><div class="cover-meta-label">Version</div><div class="cover-meta-val">Schema v1.0 Â· July 2026</div></div>
+    </div>
+  </div>
+
+
+  <!-- ERD Overview -->
+  <div class="section">
+    <div class="section-label">Entity Overview</div>
+    <div class="section-title">Table relationships</div>
+    <div class="section-desc">All user data is scoped by <code>auth.users.id</code>. RLS enforces row-level isolation. Every table with user data has a <code>user_id</code> FK referencing <code>auth.users</code>.</div>
+
+    <div class="erd">
+      <div class="erd-grid">
+        <div class="erd-box">
+          <div class="erd-box-title">auth.users</div>
+          <div class="erd-col pk-col">id (uuid) PK</div>
+          <div class="erd-col">email</div>
+          <div class="erd-col">created_at</div>
+        </div>
+        <div class="erd-box">
+          <div class="erd-box-title">profiles</div>
+          <div class="erd-col pk-col">id (uuid) PK/FK</div>
+          <div class="erd-col">name, age, height_cm</div>
+          <div class="erd-col">weight_kg, goal</div>
+          <div class="erd-col">tier, onboarding_done</div>
+        </div>
+        <div class="erd-box">
+          <div class="erd-box-title">assessment_responses</div>
+          <div class="erd-col pk-col">id (uuid) PK</div>
+          <div class="erd-col fk-col">user_id FK</div>
+          <div class="erd-col">module_1..8 (JSONB)</div>
+          <div class="erd-col">completed_at</div>
+        </div>
+        <div class="erd-box">
+          <div class="erd-box-title">wellness_plans</div>
+          <div class="erd-col pk-col">id (uuid) PK</div>
+          <div class="erd-col fk-col">user_id FK</div>
+          <div class="erd-col">calorie_target</div>
+          <div class="erd-col">meals, exercise (JSONB)</div>
+          <div class="erd-col">is_active</div>
+        </div>
+        <div class="erd-box">
+          <div class="erd-box-title">daily_logs</div>
+          <div class="erd-col pk-col">id (uuid) PK</div>
+          <div class="erd-col fk-col">user_id FK</div>
+          <div class="erd-col">log_date, log_type</div>
+          <div class="erd-col">metabolic_score</div>
+          <div class="erd-col">plan_adjustments (JSONB)</div>
+        </div>
+        <div class="erd-box">
+          <div class="erd-box-title">meal_logs</div>
+          <div class="erd-col pk-col">id (uuid) PK</div>
+          <div class="erd-col fk-col">user_id FK</div>
+          <div class="erd-col fk-col">planned_meal_id FK</div>
+          <div class="erd-col">log_method (photo/tap)</div>
+          <div class="erd-col">gemini_response (JSONB)</div>
+          <div class="erd-col">estimated_kcal, protein</div>
+        </div>
+        <div class="erd-box">
+          <div class="erd-box-title">coaching_messages</div>
+          <div class="erd-col pk-col">id (uuid) PK</div>
+          <div class="erd-col fk-col">user_id FK</div>
+          <div class="erd-col">role (user/assistant)</div>
+          <div class="erd-col">content, tokens_used</div>
+        </div>
+        <div class="erd-box">
+          <div class="erd-box-title">subscriptions</div>
+          <div class="erd-col pk-col">id (uuid) PK</div>
+          <div class="erd-col fk-col">user_id FK</div>
+          <div class="erd-col">tier, status</div>
+          <div class="erd-col">razorpay_sub_id</div>
+          <div class="erd-col">current_period_end</div>
+        </div>
+        <div class="erd-box">
+          <div class="erd-box-title">weekly_reports</div>
+          <div class="erd-col pk-col">id (uuid) PK</div>
+          <div class="erd-col fk-col">user_id FK</div>
+          <div class="erd-col">week_start, avg_dms</div>
+          <div class="erd-col">report_content (JSONB)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <hr class="div" />
+
+
+  <!-- Table definitions -->
+  <div class="section">
+    <div class="section-label">Table Definitions</div>
+    <div class="section-title">All tables</div>
+
+    <!-- profiles -->
+    <div class="tbl-card">
+      <div class="tbl-header">
+        <div><div class="tbl-name">profiles</div><div class="tbl-desc">One row per user. Created on signup via trigger on auth.users.</div></div>
+        <span class="tbl-phase">Phase 1</span>
+      </div>
+      <table>
+        <thead><tr><th>Column</th><th>Type</th><th>Constraints</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>id<span class="pk">PK</span></td><td>uuid</td><td>FK â†’ auth.users.id, NOT NULL</td><td>Same as auth user ID</td></tr>
+          <tr><td>name</td><td>text</td><td>NOT NULL</td><td>Display name</td></tr>
+          <tr><td>age</td><td>integer</td><td>NOT NULL, CHECK â‰¥ 18</td><td>Age gate enforced at DB level</td></tr>
+          <tr><td>height_cm</td><td>numeric(5,1)</td><td>NOT NULL</td><td>In centimetres</td></tr>
+          <tr><td>weight_kg</td><td>numeric(5,1)</td><td>NOT NULL</td><td>Baseline weight from onboarding</td></tr>
+          <tr><td>goal</td><td>text</td><td>CHECK IN (lose_weight, manage_pcos, improve_energy, maintain)</td><td>Primary goal selected on signup</td></tr>
+          <tr><td>tier</td><td>text</td><td>DEFAULT 'explore', CHECK IN (explore, balance, thrive, guided)</td><td>Sync'd with subscriptions table</td></tr>
+          <tr><td>onboarding_done</td><td>boolean</td><td>DEFAULT false</td><td>True after plan generation completes</td></tr>
+          <tr><td>assessment_done</td><td>boolean</td><td>DEFAULT false</td><td>True after all 8 modules answered</td></tr>
+          <tr><td>whatsapp_number</td><td>text</td><td>NULLABLE</td><td>For Interakt nudges (Thrive only)</td></tr>
+          <tr><td>wa_opted_in</td><td>boolean</td><td>DEFAULT false</td><td>Explicit opt-in required</td></tr>
+          <tr><td>created_at</td><td>timestamptz</td><td>DEFAULT now()</td><td></td></tr>
+          <tr><td>updated_at</td><td>timestamptz</td><td>DEFAULT now()</td><td>Trigger: update on any change</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- assessment_responses -->
+    <div class="tbl-card">
+      <div class="tbl-header">
+        <div><div class="tbl-name">assessment_responses</div><div class="tbl-desc">Stores all 70 assessment answers, module by module, as JSONB. One row per assessment attempt.</div></div>
+        <span class="tbl-phase">Phase 1</span>
+      </div>
+      <table>
+        <thead><tr><th>Column</th><th>Type</th><th>Constraints</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>id<span class="pk">PK</span></td><td>uuid</td><td>DEFAULT gen_random_uuid()</td><td></td></tr>
+          <tr><td>user_id<span class="fk">FK</span></td><td>uuid</td><td>FK â†’ profiles.id, NOT NULL</td><td></td></tr>
+          <tr><td>module_1</td><td>jsonb</td><td>NULLABLE</td><td>Menstrual & hormonal health answers</td></tr>
+          <tr><td>module_2</td><td>jsonb</td><td>NULLABLE</td><td>Weight & body composition</td></tr>
+          <tr><td>module_3</td><td>jsonb</td><td>NULLABLE</td><td>Metabolic symptoms</td></tr>
+          <tr><td>module_4</td><td>jsonb</td><td>NULLABLE</td><td>Diet & nutrition</td></tr>
+          <tr><td>module_5</td><td>jsonb</td><td>NULLABLE</td><td>Physical activity</td></tr>
+          <tr><td>module_6</td><td>jsonb</td><td>NULLABLE</td><td>Sleep & recovery</td></tr>
+          <tr><td>module_7</td><td>jsonb</td><td>NULLABLE</td><td>Stress & mental health</td></tr>
+          <tr><td>module_8</td><td>jsonb</td><td>NULLABLE</td><td>Medical history</td></tr>
+          <tr><td>safety_flags</td><td>jsonb</td><td>DEFAULT '{}'</td><td>Flagged answers requiring Dr. D review</td></tr>
+          <tr><td>completed_at</td><td>timestamptz</td><td>NULLABLE</td><td>Set when all 8 modules are saved</td></tr>
+          <tr><td>created_at</td><td>timestamptz</td><td>DEFAULT now()</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- wellness_plans -->
+    <div class="tbl-card">
+      <div class="tbl-header">
+        <div><div class="tbl-name">wellness_plans</div><div class="tbl-desc">The generated personalised plan. One active plan per user at a time.</div></div>
+        <span class="tbl-phase">Phase 1</span>
+      </div>
+      <table>
+        <thead><tr><th>Column</th><th>Type</th><th>Constraints</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>id<span class="pk">PK</span></td><td>uuid</td><td>DEFAULT gen_random_uuid()</td><td></td></tr>
+          <tr><td>user_id<span class="fk">FK</span></td><td>uuid</td><td>FK â†’ profiles.id, NOT NULL</td><td></td></tr>
+          <tr><td>assessment_id<span class="fk">FK</span></td><td>uuid</td><td>FK â†’ assessment_responses.id</td><td>Plan tied to specific assessment version</td></tr>
+          <tr><td>calorie_target</td><td>integer</td><td>NOT NULL, CHECK â‰¥ 1200</td><td>Daily calorie goal</td></tr>
+          <tr><td>protein_target_g</td><td>integer</td><td>NOT NULL</td><td>Daily protein goal in grams</td></tr>
+          <tr><td>step_target</td><td>integer</td><td>NOT NULL</td><td>Daily step goal</td></tr>
+          <tr><td>sleep_target_hrs</td><td>numeric(3,1)</td><td>NOT NULL</td><td>Target sleep hours</td></tr>
+          <tr><td>water_target_ml</td><td>integer</td><td>NOT NULL</td><td>Daily water intake target</td></tr>
+          <tr><td>exercise_plan</td><td>jsonb</td><td>NOT NULL</td><td>Type, frequency, duration per day</td></tr>
+          <tr><td>meals</td><td>jsonb</td><td>NOT NULL</td><td>Array of meal objects: {slot, name, photo_url, kcal, protein_g}</td></tr>
+          <tr><td>plan_rationale</td><td>text</td><td>NOT NULL</td><td>3-line plain English explanation for user</td></tr>
+          <tr><td>is_active</td><td>boolean</td><td>DEFAULT true</td><td>Only one active plan per user</td></tr>
+          <tr><td>generated_at</td><td>timestamptz</td><td>DEFAULT now()</td><td></td></tr>
+          <tr><td>expires_at</td><td>timestamptz</td><td>NULLABLE</td><td>90 days from generated_at by default</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- daily_logs -->
+    <div class="tbl-card">
+      <div class="tbl-header">
+        <div><div class="tbl-name">daily_logs</div><div class="tbl-desc">Core daily data. Two rows per day per user: morning and evening. DMS computed after evening log.</div></div>
+        <span class="tbl-phase">Phase 2</span>
+      </div>
+      <table>
+        <thead><tr><th>Column</th><th>Type</th><th>Constraints</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>id<span class="pk">PK</span></td><td>uuid</td><td>DEFAULT gen_random_uuid()</td><td></td></tr>
+          <tr><td>user_id<span class="fk">FK</span></td><td>uuid</td><td>FK â†’ profiles.id, NOT NULL</td><td></td></tr>
+          <tr><td>log_date<span class="uni">UNIQUE w/ user</span></td><td>date</td><td>NOT NULL</td><td>One record per calendar date</td></tr>
+          <tr><td>log_type</td><td>text</td><td>CHECK IN (morning, evening, full)</td><td>'full' after evening merges into morning row</td></tr>
+          <tr><td>weight_kg</td><td>numeric(5,1)</td><td>NULLABLE</td><td>Optional daily weigh-in</td></tr>
+          <tr><td>sleep_hrs</td><td>numeric(4,1)</td><td>NULLABLE</td><td>Hours of sleep previous night</td></tr>
+          <tr><td>sleep_quality</td><td>smallint</td><td>CHECK 1â€“5, NULLABLE</td><td>1=terrible, 5=excellent</td></tr>
+          <tr><td>energy_level</td><td>smallint</td><td>CHECK 1â€“5, NULLABLE</td><td>1=exhausted, 5=high energy</td></tr>
+          <tr><td>pain_reported</td><td>boolean</td><td>DEFAULT false</td><td></td></tr>
+          <tr><td>pain_location</td><td>text</td><td>NULLABLE</td><td>Free text if pain_reported = true</td></tr>
+          <tr><td>steps</td><td>integer</td><td>NULLABLE</td><td>Manual entry</td></tr>
+          <tr><td>water_ml</td><td>integer</td><td>NULLABLE</td><td></td></tr>
+          <tr><td>exercise_completed</td><td>boolean</td><td>NULLABLE</td><td></td></tr>
+          <tr><td>exercise_modified</td><td>jsonb</td><td>DEFAULT '{}'</td><td>What was changed if exercise modified</td></tr>
+          <tr><td>mood_score</td><td>smallint</td><td>CHECK 1â€“5, NULLABLE</td><td></td></tr>
+          <tr><td>stress_score</td><td>smallint</td><td>CHECK 1â€“5, NULLABLE</td><td></td></tr>
+          <tr><td>hunger_level</td><td>smallint</td><td>CHECK 1â€“5, NULLABLE</td><td>Used in adjustment engine hard constraint</td></tr>
+          <tr><td>calories_estimated</td><td>integer</td><td>NULLABLE</td><td>Rolled up from meal_logs</td></tr>
+          <tr><td>protein_g_estimated</td><td>numeric(6,1)</td><td>NULLABLE</td><td>Rolled up from meal_logs</td></tr>
+          <tr><td>metabolic_score</td><td>smallint</td><td>CHECK 0â€“100, NULLABLE</td><td>DMS â€” computed after evening log</td></tr>
+          <tr><td>plan_adjustments</td><td>jsonb</td><td>DEFAULT '{}'</td><td>Tomorrow's target deltas</td></tr>
+          <tr><td>insight_message</td><td>text</td><td>NULLABLE</td><td>Generated from insight templates</td></tr>
+          <tr><td>insight_type</td><td>text</td><td>NULLABLE</td><td>morning / evening â€” which template fired</td></tr>
+          <tr><td>source</td><td>text</td><td>DEFAULT 'app'</td><td>app / whatsapp / api</td></tr>
+          <tr><td>created_at</td><td>timestamptz</td><td>DEFAULT now()</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- meal_logs -->
+    <div class="tbl-card">
+      <div class="tbl-header">
+        <div><div class="tbl-name">meal_logs</div><div class="tbl-desc">One row per meal slot per day. Linked to the planned meal from wellness_plans.</div></div>
+        <span class="tbl-phase">Phase 2</span>
+      </div>
+      <table>
+        <thead><tr><th>Column</th><th>Type</th><th>Constraints</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>id<span class="pk">PK</span></td><td>uuid</td><td>DEFAULT gen_random_uuid()</td><td></td></tr>
+          <tr><td>user_id<span class="fk">FK</span></td><td>uuid</td><td>FK â†’ profiles.id, NOT NULL</td><td></td></tr>
+          <tr><td>log_date</td><td>date</td><td>NOT NULL</td><td></td></tr>
+          <tr><td>meal_type</td><td>text</td><td>CHECK IN (breakfast, mid_morning, lunch, evening_snack, dinner)</td><td></td></tr>
+          <tr><td>planned_meal_id</td><td>text</td><td>NULLABLE</td><td>ID from wellness_plans.meals JSONB array</td></tr>
+          <tr><td>completion</td><td>text</td><td>CHECK IN (ate_all, pct75, pct50, skipped, extra)</td><td>Tap selection by user</td></tr>
+          <tr><td>multiplier</td><td>numeric(3,2)</td><td>NOT NULL</td><td>1.0 / 0.75 / 0.50 / 0.0 / 1.25</td></tr>
+          <tr><td>estimated_kcal</td><td>integer</td><td>NOT NULL</td><td>planned_kcal Ã— multiplier</td></tr>
+          <tr><td>estimated_protein_g</td><td>numeric(5,1)</td><td>NOT NULL</td><td>planned_protein Ã— multiplier</td></tr>
+          <tr><td>had_different</td><td>boolean</td><td>DEFAULT false</td><td>User tapped "Had something else"</td></tr>
+          <tr><td>logged_at</td><td>timestamptz</td><td>DEFAULT now()</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- coaching_messages -->
+    <div class="tbl-card">
+      <div class="tbl-header">
+        <div><div class="tbl-name">coaching_messages</div><div class="tbl-desc">Full coaching chat history. Role = user or assistant. Used to rebuild context for Claude.</div></div>
+        <span class="tbl-phase">Phase 3</span>
+      </div>
+      <table>
+        <thead><tr><th>Column</th><th>Type</th><th>Constraints</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>id<span class="pk">PK</span></td><td>uuid</td><td>DEFAULT gen_random_uuid()</td><td></td></tr>
+          <tr><td>user_id<span class="fk">FK</span></td><td>uuid</td><td>FK â†’ profiles.id, NOT NULL</td><td></td></tr>
+          <tr><td>role</td><td>text</td><td>CHECK IN (user, assistant)</td><td></td></tr>
+          <tr><td>content</td><td>text</td><td>NOT NULL</td><td>Message text</td></tr>
+          <tr><td>tokens_used</td><td>integer</td><td>NULLABLE</td><td>Claude API tokens for cost tracking</td></tr>
+          <tr><td>model</td><td>text</td><td>DEFAULT 'claude-sonnet-5'</td><td>Which model responded</td></tr>
+          <tr><td>session_id</td><td>uuid</td><td>NULLABLE</td><td>Groups messages within one chat session</td></tr>
+          <tr><td>created_at</td><td>timestamptz</td><td>DEFAULT now()</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- subscriptions -->
+    <div class="tbl-card">
+      <div class="tbl-header">
+        <div><div class="tbl-name">subscriptions</div><div class="tbl-desc">One active subscription per user. Updated via Razorpay webhooks.</div></div>
+        <span class="tbl-phase">Phase 1</span>
+      </div>
+      <table>
+        <thead><tr><th>Column</th><th>Type</th><th>Constraints</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>id<span class="pk">PK</span></td><td>uuid</td><td>DEFAULT gen_random_uuid()</td><td></td></tr>
+          <tr><td>user_id<span class="fk">FK</span><span class="uni">UNIQUE</span></td><td>uuid</td><td>FK â†’ profiles.id, NOT NULL</td><td>One sub per user enforced</td></tr>
+          <tr><td>tier</td><td>text</td><td>CHECK IN (explore, balance, thrive, guided)</td><td>Synced to profiles.tier on change</td></tr>
+          <tr><td>status</td><td>text</td><td>CHECK IN (active, trialing, past_due, cancelled, expired)</td><td></td></tr>
+          <tr><td>razorpay_sub_id</td><td>text</td><td>NULLABLE</td><td>Null for Explore (free)</td></tr>
+          <tr><td>razorpay_customer_id</td><td>text</td><td>NULLABLE</td><td></td></tr>
+          <tr><td>trial_end</td><td>timestamptz</td><td>NULLABLE</td><td>7-day trial end date</td></tr>
+          <tr><td>current_period_start</td><td>timestamptz</td><td>NULLABLE</td><td></td></tr>
+          <tr><td>current_period_end</td><td>timestamptz</td><td>NULLABLE</td><td>Billing cycle end</td></tr>
+          <tr><td>coaching_questions_used</td><td>integer</td><td>DEFAULT 0</td><td>Reset monthly for Balance tier</td></tr>
+          <tr><td>created_at</td><td>timestamptz</td><td>DEFAULT now()</td><td></td></tr>
+          <tr><td>updated_at</td><td>timestamptz</td><td>DEFAULT now()</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- weekly_reports -->
+    <div class="tbl-card">
+      <div class="tbl-header">
+        <div><div class="tbl-name">weekly_reports</div><div class="tbl-desc">Generated every Sunday. Stores the AI-generated summary and key stats for the week.</div></div>
+        <span class="tbl-phase">Phase 3</span>
+      </div>
+      <table>
+        <thead><tr><th>Column</th><th>Type</th><th>Constraints</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>id<span class="pk">PK</span></td><td>uuid</td><td>DEFAULT gen_random_uuid()</td><td></td></tr>
+          <tr><td>user_id<span class="fk">FK</span></td><td>uuid</td><td>FK â†’ profiles.id, NOT NULL</td><td></td></tr>
+          <tr><td>week_start</td><td>date</td><td>NOT NULL</td><td>Monday of the week</td></tr>
+          <tr><td>days_logged</td><td>smallint</td><td>NOT NULL</td><td>Out of 7</td></tr>
+          <tr><td>avg_dms</td><td>numeric(5,1)</td><td>NULLABLE</td><td></td></tr>
+          <tr><td>best_dms</td><td>smallint</td><td>NULLABLE</td><td></td></tr>
+          <tr><td>worst_dms</td><td>smallint</td><td>NULLABLE</td><td></td></tr>
+          <tr><td>avg_sleep_hrs</td><td>numeric(4,1)</td><td>NULLABLE</td><td></td></tr>
+          <tr><td>avg_steps</td><td>integer</td><td>NULLABLE</td><td></td></tr>
+          <tr><td>report_content</td><td>jsonb</td><td>NOT NULL</td><td>{summary, focus_next_week, clinical_insight, streak_highlight}</td></tr>
+          <tr><td>wa_sent</td><td>boolean</td><td>DEFAULT false</td><td>WhatsApp delivery status</td></tr>
+          <tr><td>generated_at</td><td>timestamptz</td><td>DEFAULT now()</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <hr class="div" />
+
+
+  <!-- RLS -->
+  <div class="section">
+    <div class="section-label">Security</div>
+    <div class="section-title">Row-level security policies</div>
+    <div class="section-desc">All tables have RLS enabled. Users can only read and write their own rows. Service role (edge functions only) bypasses RLS for admin operations like weekly report generation.</div>
+
+    <table class="rls-table" style="background:#fff;border:1.5px solid var(--surface);border-radius:14px;overflow:hidden;">
+      <thead><tr><th>Table</th><th>Policy</th><th>Rule</th></tr></thead>
+      <tbody>
+        <tr><td>profiles</td><td>user_own_profile</td><td>SELECT/UPDATE: auth.uid() = id</td></tr>
+        <tr><td>assessment_responses</td><td>user_own_assessment</td><td>ALL: auth.uid() = user_id</td></tr>
+        <tr><td>wellness_plans</td><td>user_own_plan</td><td>SELECT: auth.uid() = user_id Â· INSERT/UPDATE: service role only</td></tr>
+        <tr><td>daily_logs</td><td>user_own_logs</td><td>ALL: auth.uid() = user_id</td></tr>
+        <tr><td>meal_logs</td><td>user_own_meals</td><td>ALL: auth.uid() = user_id</td></tr>
+        <tr><td>coaching_messages</td><td>user_own_messages</td><td>SELECT/INSERT: auth.uid() = user_id Â· UPDATE/DELETE: none</td></tr>
+        <tr><td>subscriptions</td><td>user_own_sub</td><td>SELECT: auth.uid() = user_id Â· UPDATE: service role only (webhooks)</td></tr>
+        <tr><td>weekly_reports</td><td>user_own_reports</td><td>SELECT: auth.uid() = user_id Â· INSERT: service role only</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <hr class="div" />
+
+
+  <!-- RPCs -->
+  <div class="section">
+    <div class="section-label">Functions & RPCs</div>
+    <div class="section-title">Supabase functions</div>
+
+    <div class="rpc">
+      <div class="rpc-sig">get_today_summary(p_user_id uuid, p_date date) â†’ json</div>
+      <div class="rpc-desc">Returns today's daily_log + rolled-up meal_log totals in a single query. Used by the home screen to avoid N+1 fetches.</div>
+    </div>
+    <div class="rpc">
+      <div class="rpc-sig">get_dms_history(p_user_id uuid, p_days integer) â†’ table(log_date, score)</div>
+      <div class="rpc-desc">Returns the last N days of DMS scores. Used for trend charts in Phase 4.</div>
+    </div>
+    <div class="rpc">
+      <div class="rpc-sig">get_weekly_stats(p_user_id uuid, p_week_start date) â†’ json</div>
+      <div class="rpc-desc">Aggregates a full week of daily_logs and meal_logs. Input for weekly report generation.</div>
+    </div>
+    <div class="rpc">
+      <div class="rpc-sig">get_coaching_context(p_user_id uuid) â†’ json</div>
+      <div class="rpc-desc">Returns profile + active plan + last 7 days of daily_logs in one call. Injected into Claude system prompt for coaching chat.</div>
+    </div>
+    <div class="rpc">
+      <div class="rpc-sig">reset_monthly_quota(p_tier text) â†’ void</div>
+      <div class="rpc-desc">Resets coaching_questions_used = 0 for all Balance-tier users. Run first of each month via pg_cron.</div>
+    </div>
+  </div>
+  <hr class="div" />
+
+
+  <!-- Storage -->
+  <div class="section">
+    <div class="section-label">Storage</div>
+    <div class="section-title">Supabase Storage buckets</div>
+
+    <table style="background:#fff;border:1.5px solid var(--surface);border-radius:14px;overflow:hidden;">
+      <thead><tr><th>Bucket</th><th>Access</th><th>Contents</th></tr></thead>
+      <tbody>
+        <tr><td style="font-family:var(--mono);color:var(--amber);">meal-photos</td><td>Private (user-scoped RLS)</td><td>Planned meal reference photos from wellness plans. Served as signed URLs.</td></tr>
+        <tr><td style="font-family:var(--mono);color:var(--amber);">meal-uploads</td><td>Private (user-scoped RLS)</td><td>User-uploaded meal photos for AI analysis. Max 5MB per image. Auto-deleted after 90 days to manage storage costs.</td></tr>
+        <tr><td style="font-family:var(--mono);color:var(--amber);">user-avatars</td><td>Public</td><td>Optional profile photos. Resized to 256Ã—256 on upload.</td></tr>
+        <tr><td style="font-family:var(--mono);color:var(--amber);">report-exports</td><td>Private (user-scoped)</td><td>PDF exports of weekly reports (Phase 4). Auto-deleted after 30 days.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+
+  <div class="footer">
+    <div class="footer-brand">Luce<span>va</span> Health</div>
+    <div class="footer-right">Schema v1.0 Â· July 2026<br/>Update this doc with every migration â€” never let it go stale</div>
+  </div>
+
+</div>
+</body>
+</html>
+

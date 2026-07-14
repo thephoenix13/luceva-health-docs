@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luceva Health — Go-to-Market Plan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --amber: #D4892C; --amber-light: #E8B060; --amber-pale: #F5D9A8;
+      --coral: #E8756A; --espresso: #2D1E14; --taupe: #7A6358;
+      --warm-grey: #B0A099; --cream: #FDF8F1; --surface: #F7F0E6;
+      --success: #4CAF82; --font: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    body { font-family: 'Inter', sans-serif; background: var(--cream); color: var(--espresso); line-height: 1.6; }
+    .page { max-width: 900px; margin: 0 auto; padding: 60px 32px 120px; }
+
+    .cover { background: var(--espresso); border-radius: 20px; padding: 60px; margin-bottom: 72px; position: relative; overflow: hidden; }
+    .cover::before { content:''; position:absolute; top:-60px; right:-60px; width:300px; height:300px; border-radius:50%; background:radial-gradient(circle,rgba(212,137,44,.2) 0%,transparent 70%); }
+    .cover::after { content:''; position:absolute; bottom:-80px; left:40px; width:200px; height:200px; border-radius:50%; background:radial-gradient(circle,rgba(232,117,106,.1) 0%,transparent 70%); }
+    .cover-label { font-family:var(--font); font-size:11px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--amber); margin-bottom:16px; }
+    .cover-title { font-family:var(--font); font-size:48px; font-weight:800; color:#fff; letter-spacing:-1px; }
+    .cover-title span { color:var(--amber); }
+    .cover-sub { font-family:var(--font); font-size:16px; font-weight:300; color:rgba(255,255,255,.5); margin-top:8px; }
+    .cover-tagline { font-family:var(--font); font-size:20px; font-weight:300; font-style:italic; color:rgba(255,255,255,.7); margin-top:32px; border-left:3px solid var(--amber); padding-left:20px; }
+    .cover-meta { margin-top:32px; display:flex; gap:40px; }
+    .cover-meta-label { font-size:10px; font-weight:700; letter-spacing:.15em; text-transform:uppercase; color:rgba(255,255,255,.3); margin-bottom:4px; font-family:var(--font); }
+    .cover-meta-val { font-size:14px; color:rgba(255,255,255,.65); font-family:var(--font); font-weight:500; }
+
+    .section { margin-bottom:64px; }
+    .section-label { font-family:var(--font); font-size:11px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--amber); margin-bottom:8px; }
+    .section-title { font-family:var(--font); font-size:26px; font-weight:800; color:var(--espresso); margin-bottom:6px; letter-spacing:-.3px; }
+    .section-desc { font-size:14px; color:var(--taupe); margin-bottom:28px; line-height:1.7; }
+    hr.div { border:none; border-top:1.5px solid var(--surface); margin-bottom:64px; }
+
+    /* Positioning */
+    .positioning-box { background:var(--espresso); border-radius:16px; padding:40px; color:#fff; margin-bottom:24px; }
+    .positioning-label { font-family:var(--font); font-size:10px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--amber); margin-bottom:12px; }
+    .positioning-text { font-family:var(--font); font-size:22px; font-weight:700; line-height:1.45; color:#fff; }
+    .positioning-text em { color:var(--amber); font-style:normal; }
+
+    /* ICP cards */
+    .icp-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; margin-bottom:24px; }
+    .icp-card { background:#fff; border:1.5px solid var(--surface); border-radius:14px; padding:22px; }
+    .icp-tier { font-family:var(--font); font-size:10px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--amber); margin-bottom:10px; }
+    .icp-who { font-family:var(--font); font-size:15px; font-weight:800; color:var(--espresso); margin-bottom:10px; }
+    .icp-attr { font-size:12px; color:var(--taupe); line-height:1.6; }
+    .icp-attr li { list-style:none; padding-left:14px; position:relative; }
+    .icp-attr li::before { content:'→'; position:absolute; left:0; color:var(--amber-light); font-size:10px; top:2px; }
+
+    /* Channel cards */
+    .channel-card { background:#fff; border:1.5px solid var(--surface); border-radius:14px; padding:24px 28px; margin-bottom:12px; display:grid; grid-template-columns:160px 1fr auto; gap:24px; align-items:start; }
+    .channel-name { font-family:var(--font); font-size:14px; font-weight:800; color:var(--espresso); margin-bottom:4px; }
+    .channel-tactic { font-size:13px; color:var(--taupe); line-height:1.55; }
+    .channel-phase { font-family:var(--font); font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:4px 12px; border-radius:50px; }
+    .ph1 { background:var(--amber-pale); color:#7a4a0a; }
+    .ph2 { background:#ddf0ea; color:#1a5c3d; }
+    .ph3 { background:var(--surface); color:var(--taupe); }
+
+    /* Timeline */
+    .timeline { position:relative; padding-left:32px; }
+    .timeline::before { content:''; position:absolute; left:10px; top:8px; bottom:8px; width:2px; background:var(--surface); }
+    .tl-item { position:relative; margin-bottom:32px; }
+    .tl-dot { position:absolute; left:-27px; top:4px; width:14px; height:14px; border-radius:50%; background:var(--amber); border:3px solid var(--cream); }
+    .tl-period { font-family:var(--font); font-size:10px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--amber); margin-bottom:4px; }
+    .tl-title { font-family:var(--font); font-size:16px; font-weight:800; color:var(--espresso); margin-bottom:6px; }
+    .tl-body { font-size:13px; color:var(--taupe); line-height:1.6; }
+    .tl-body li { list-style:none; padding-left:14px; position:relative; }
+    .tl-body li::before { content:'·'; position:absolute; left:2px; color:var(--warm-grey); }
+
+    /* Waitlist */
+    .waitlist-box { background:#fff; border:1.5px solid var(--surface); border-radius:14px; overflow:hidden; margin-bottom:12px; }
+    .waitlist-header { background:var(--surface); padding:12px 20px; font-family:var(--font); font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--taupe); }
+    .waitlist-body { padding:20px 24px; }
+    .waitlist-label { font-family:var(--font); font-size:11px; font-weight:700; color:var(--warm-grey); letter-spacing:.06em; text-transform:uppercase; margin-bottom:6px; }
+    .waitlist-copy { font-size:15px; color:var(--espresso); line-height:1.6; border-left:3px solid var(--amber); padding-left:14px; }
+
+    /* Metrics */
+    .metrics-grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:14px; }
+    .metric-card { background:#fff; border:1.5px solid var(--surface); border-radius:12px; padding:20px; text-align:center; }
+    .metric-val { font-family:var(--font); font-size:28px; font-weight:800; color:var(--espresso); }
+    .metric-label { font-size:11px; color:var(--taupe); margin-top:4px; line-height:1.4; }
+    .metric-phase { font-family:var(--font); font-size:10px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--amber); margin-bottom:6px; }
+
+    /* Growth loop */
+    .loop-row { display:flex; align-items:center; gap:0; margin-bottom:24px; }
+    .loop-step { flex:1; background:#fff; border:1.5px solid var(--surface); border-radius:12px; padding:18px 16px; text-align:center; }
+    .loop-step-num { font-family:var(--font); font-size:22px; font-weight:800; color:var(--amber); }
+    .loop-step-label { font-family:var(--font); font-size:12px; font-weight:700; color:var(--espresso); margin-top:4px; }
+    .loop-step-desc { font-size:11px; color:var(--taupe); margin-top:4px; line-height:1.4; }
+    .loop-arrow { font-size:18px; color:var(--warm-grey); padding:0 8px; flex-shrink:0; }
+
+    /* Beta criteria */
+    .criteria-card { background:#fff; border:1.5px solid var(--surface); border-radius:14px; padding:28px; }
+    .criteria-card table { width:100%; border-collapse:collapse; font-size:13px; }
+    .criteria-card th { text-align:left; padding:8px 12px; background:var(--surface); color:var(--taupe); font-family:var(--font); font-weight:600; font-size:11px; letter-spacing:.06em; text-transform:uppercase; }
+    .criteria-card td { padding:9px 12px; border-bottom:1px solid var(--surface); vertical-align:top; line-height:1.5; }
+    .criteria-card tr:last-child td { border-bottom:none; }
+    .pass { color:var(--success); font-weight:700; font-family:var(--font); font-size:12px; }
+    .warn { color:var(--amber); font-weight:700; font-family:var(--font); font-size:12px; }
+
+    .footer { background:var(--espresso); border-radius:14px; padding:32px 40px; display:flex; justify-content:space-between; align-items:center; margin-top:80px; }
+    .footer-brand { font-family:var(--font); font-size:20px; font-weight:800; color:#fff; }
+    .footer-brand span { color:var(--amber); }
+    .footer-right { font-size:12px; color:rgba(255,255,255,.3); text-align:right; line-height:1.8; }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <div class="cover">
+    <div class="cover-label">Go-to-Market Plan</div>
+    <div class="cover-title">Luce<span>va</span> Health</div>
+    <div class="cover-sub">ICP · Positioning · Launch channels · Beta criteria · Waitlist copy · Growth loop</div>
+    <div class="cover-tagline">Metabolic health designed for Indian women — backed by a clinician, built for daily life.</div>
+    <div class="cover-meta">
+      <div><div class="cover-meta-label">Version</div><div class="cover-meta-val">v1.0 · July 2026</div></div>
+      <div><div class="cover-meta-label">Launch target</div><div class="cover-meta-val">Phase 1 beta — Q4 2026</div></div>
+      <div><div class="cover-meta-label">Market</div><div class="cover-meta-val">Tier 1 India · English-first</div></div>
+    </div>
+  </div>
+
+
+  <!-- ICP -->
+  <div class="section">
+    <div class="section-label">01 — Ideal Customer Profile</div>
+    <div class="section-title">Three rings of the ICP</div>
+    <div class="section-desc">We are not building for everyone managing weight. We're building for educated, metropolitan Indian women who've tried generic apps and found them too Western, too calorie-obsessed, or too vague. Dr. D's credential is the wedge; clinical depth is the moat.</div>
+
+    <div class="icp-grid">
+      <div class="icp-card">
+        <div class="icp-tier">Ring 1 — Core</div>
+        <div class="icp-who">Priya, 26–38, PCOS</div>
+        <ul class="icp-attr">
+          <li>Tier 1 city — Mumbai / Pune / Bengaluru / Hyderabad</li>
+          <li>English-comfortable, Instagram-active</li>
+          <li>Has seen 2–4 doctors with inconsistent advice</li>
+          <li>Tried keto, intermittent fasting, generic apps</li>
+          <li>Willing to pay ₹300–500/mo for something that actually works</li>
+          <li>Follows health creators, trusts credentialled voices</li>
+        </ul>
+      </div>
+      <div class="icp-card">
+        <div class="icp-tier">Ring 2 — Strong fit</div>
+        <div class="icp-who">Ananya, 28–42, Professional</div>
+        <ul class="icp-attr">
+          <li>High-earning, desk job, irregular meals</li>
+          <li>Knows what she should do, can't make it stick</li>
+          <li>Values her time — wants guidance without overwhelm</li>
+          <li>Tried MyFitnessPal, HealthifyMe — found them tedious</li>
+          <li>Would pay for personalisation and accountability</li>
+          <li>Influenced by peers, LinkedIn health posts, podcasts</li>
+        </ul>
+      </div>
+      <div class="icp-card">
+        <div class="icp-tier">Ring 3 — Expand later</div>
+        <div class="icp-who">Meera, 40–55, Preventive</div>
+        <ul class="icp-attr">
+          <li>Perimenopausal or family history of diabetes</li>
+          <li>Proactively managing health before problems arise</li>
+          <li>Often referred by daughter or friend</li>
+          <li>Less app-native — WhatsApp-first user</li>
+          <li>Likely to become high-retention once onboarded</li>
+          <li>Phase 3 or Phase 4 target — not Phase 1 beta</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="background:var(--surface);border-radius:12px;padding:20px 24px;font-size:13px;color:var(--taupe);line-height:1.7;">
+      <strong style="color:var(--espresso);font-family:var(--font);">What the ICP is NOT:</strong> calorie-counters who want to lose weight fast, men, users outside India, teenagers (age gate: 18+), pregnant or breastfeeding women (safety gate).
+    </div>
+  </div>
+  <hr class="div" />
+
+
+  <!-- Positioning -->
+  <div class="section">
+    <div class="section-label">02 — Positioning</div>
+    <div class="section-title">What we say and why</div>
+
+    <div class="positioning-box">
+      <div class="positioning-label">Positioning statement</div>
+      <div class="positioning-text">
+        For Indian women managing <em>metabolic health conditions</em> — especially PCOS and insulin resistance — Luceva Health is the <em>only personalised metabolic health app</em> designed by a credentialled Indian clinician, that combines <em>daily habit tracking, a rule-based plan engine, and AI coaching</em> in a single, non-shaming experience.
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:24px;">
+      <div style="background:#fff;border:1.5px solid var(--surface);border-radius:12px;padding:20px;">
+        <div style="font-family:var(--font);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);margin-bottom:8px;">Differentiator 1</div>
+        <div style="font-family:var(--font);font-size:15px;font-weight:800;color:var(--espresso);margin-bottom:6px;">Clinician-designed</div>
+        <div style="font-size:13px;color:var(--taupe);line-height:1.55;">Plans come from Dr. Prashant Deshmukh's clinical protocols, not generic macros calculators. This is the credibility wedge no competitor can copy without the same clinician.</div>
+      </div>
+      <div style="background:#fff;border:1.5px solid var(--surface);border-radius:12px;padding:20px;">
+        <div style="font-family:var(--font);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);margin-bottom:8px;">Differentiator 2</div>
+        <div style="font-family:var(--font);font-size:15px;font-weight:800;color:var(--espresso);margin-bottom:6px;">India-native, not adapted</div>
+        <div style="font-size:13px;color:var(--taupe);line-height:1.55;">Chapati portions, daal macros, Indian meal timing, PCOS prevalence — built in from day one, not retrofitted. HealthifyMe is a food database. We're a metabolic health system.</div>
+      </div>
+      <div style="background:#fff;border:1.5px solid var(--surface);border-radius:12px;padding:20px;">
+        <div style="font-family:var(--font);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--amber);margin-bottom:8px;">Differentiator 3</div>
+        <div style="font-family:var(--font);font-size:15px;font-weight:800;color:var(--espresso);margin-bottom:6px;">Non-shaming by design</div>
+        <div style="font-size:13px;color:var(--taupe);line-height:1.55;">Our copy, clinical protocols, and AI guardrails actively prevent guilt language. No calorie shaming. No "you missed your goal." The DMS score is neutral, not punitive.</div>
+      </div>
+    </div>
+
+    <div style="background:#fff;border:1.5px solid var(--surface);border-radius:14px;padding:24px 28px;">
+      <div style="font-family:var(--font);font-size:12px;font-weight:700;color:var(--taupe);letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px;">Competitive landscape — one-line each</div>
+      <table style="width:100%;border-collapse:collapse;font-size:13px;">
+        <thead><tr><th style="text-align:left;padding:8px 12px;background:var(--surface);color:var(--taupe);font-family:var(--font);font-weight:600;font-size:11px;letter-spacing:.06em;text-transform:uppercase;">Competitor</th><th style="text-align:left;padding:8px 12px;background:var(--surface);color:var(--taupe);font-family:var(--font);font-weight:600;font-size:11px;letter-spacing:.06em;text-transform:uppercase;">What they do</th><th style="text-align:left;padding:8px 12px;background:var(--surface);color:var(--taupe);font-family:var(--font);font-weight:600;font-size:11px;letter-spacing:.06em;text-transform:uppercase;">Gap Luceva fills</th></tr></thead>
+        <tbody>
+          <tr><td style="padding:9px 12px;border-bottom:1px solid var(--surface);font-weight:600;font-family:var(--font);">HealthifyMe</td><td style="padding:9px 12px;border-bottom:1px solid var(--surface);">Calorie tracking + AI coach (Ria)</td><td style="padding:9px 12px;border-bottom:1px solid var(--surface);">No clinical protocols; generic Western macro logic; not PCOS-aware</td></tr>
+          <tr><td style="padding:9px 12px;border-bottom:1px solid var(--surface);font-weight:600;font-family:var(--font);">MyFitnessPal</td><td style="padding:9px 12px;border-bottom:1px solid var(--surface);">Calorie / macro logging</td><td style="padding:9px 12px;border-bottom:1px solid var(--surface);">US-centric food database; no personalisation; no coaching; no clinician</td></tr>
+          <tr><td style="padding:9px 12px;border-bottom:1px solid var(--surface);font-weight:600;font-family:var(--font);">Nua / Carmesi</td><td style="padding:9px 12px;border-bottom:1px solid var(--surface);">Menstrual health, period tracking</td><td style="padding:9px 12px;border-bottom:1px solid var(--surface);">Period tracking ≠ metabolic health; no nutrition/movement/sleep integration</td></tr>
+          <tr><td style="padding:9px 12px;border-bottom:1px solid var(--surface);font-weight:600;font-family:var(--font);">Flo / Clue</td><td style="padding:9px 12px;border-bottom:1px solid var(--surface);">Period + ovulation + symptom tracking</td><td style="padding:9px 12px;border-bottom:1px solid var(--surface);">No metabolic plan; no India focus; no clinician-backed protocols</td></tr>
+          <tr><td style="padding:9px 12px;font-weight:600;font-family:var(--font);">Practo / Apollo 247</td><td style="padding:9px 12px;">Doctor consultations, prescriptions</td><td style="padding:9px 12px;">Episodic care; no daily habit layer; no continuous metabolic monitoring</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <hr class="div" />
+
+
+  <!-- Channels -->
+  <div class="section">
+    <div class="section-label">03 — Launch Channels</div>
+    <div class="section-title">Where we acquire users</div>
+    <div class="section-desc">Phase 1 is community-first, not performance-first. We don't run paid ads until we have retention proof (D30 ≥ 35%). Everything before that is earned and referral-driven.</div>
+
+    <div class="channel-card">
+      <div><div class="channel-name">Dr. D's audience</div><div class="channel-tactic">Dr. Prashant's existing patient base and any social/WhatsApp community is the highest-trust cold start. A personal message from him converts at 4–8× any paid channel. Priority: get 30–50 beta users from here first.</div></div>
+      <div style="flex:1"><div class="channel-tactic" style="margin-top:0;"> </div></div>
+      <div><span class="channel-phase ph1">Phase 1</span></div>
+    </div>
+
+    <div class="channel-card">
+      <div><div class="channel-name">PCOS community seeding</div><div class="channel-tactic">Reddit r/PCOS_India, PCOS India Facebook groups (100k+ members), Telegram communities. Post as a genuine participant. Share useful content first, mention Luceva second. One post from a trusted mod or active member can yield 200–500 waitlist signups.</div></div>
+      <div style="flex:1"> </div>
+      <div><span class="channel-phase ph1">Phase 1</span></div>
+    </div>
+
+    <div class="channel-card">
+      <div><div class="channel-name">Micro-influencer partnerships</div><div class="channel-tactic">PCOS and women's health creators on Instagram with 10k–100k followers. Better CPL than mega-influencers. 3–5 gifted accounts + honest review posts. Budget: ₹0 (gifted subscriptions) or ₹5–15k per creator. Target: creators who talk about PCOS reversal, hormone health, Indian nutrition.</div></div>
+      <div style="flex:1"> </div>
+      <div><span class="channel-phase ph1">Phase 1–2</span></div>
+    </div>
+
+    <div class="channel-card">
+      <div><div class="channel-name">WhatsApp referral loop</div><div class="channel-tactic">Existing users invite 2 friends → both get 1 month free on Balance tier. WhatsApp-native sharing (pre-filled message + deeplink). Tracks via referral code. The highest-intent channel for Indian women's health audiences.</div></div>
+      <div style="flex:1"> </div>
+      <div><span class="channel-phase ph2">Phase 2</span></div>
+    </div>
+
+    <div class="channel-card">
+      <div><div class="channel-name">Content SEO</div><div class="channel-tactic">Long-form articles: "PCOS diet plan India," "what is insulin resistance," "how many calories for Indian women," "PCOS symptoms in Hindi." Dr. D byline adds EEAT authority. Target: 10–15 articles before launch, 1–2 per week after. Slow channel but compounds.</div></div>
+      <div style="flex:1"> </div>
+      <div><span class="channel-phase ph2">Phase 2</span></div>
+    </div>
+
+    <div class="channel-card">
+      <div><div class="channel-name">Meta / Google paid</div><div class="channel-tactic">Only after D30 retention ≥ 35%. Target: PCOS interest + female + 25–40 + metro India. Google: intent keywords ("PCOS diet app India"). Budget: ₹30–50k/month to start. Scale only if CAC payback &lt; 3 months.</div></div>
+      <div style="flex:1"> </div>
+      <div><span class="channel-phase ph3">Phase 3+</span></div>
+    </div>
+  </div>
+  <hr class="div" />
+
+
+  <!-- Waitlist copy -->
+  <div class="section">
+    <div class="section-label">04 — Waitlist Page Copy</div>
+    <div class="section-title">Before launch — build the list</div>
+
+    <div class="waitlist-box">
+      <div class="waitlist-header">Hero — above the fold</div>
+      <div class="waitlist-body">
+        <div class="waitlist-label">Headline</div>
+        <div class="waitlist-copy">Your metabolism isn't broken. Your plan is.</div>
+        <div style="margin-top:20px;"></div>
+        <div class="waitlist-label">Sub-headline</div>
+        <div class="waitlist-copy">Luceva Health is a personalised metabolic health programme for Indian women — designed by Dr. Prashant Deshmukh and built around your daily life, not someone else's macro calculator.</div>
+        <div style="margin-top:20px;"></div>
+        <div class="waitlist-label">CTA button</div>
+        <div class="waitlist-copy">Join the waitlist →</div>
+        <div style="margin-top:20px;"></div>
+        <div class="waitlist-label">Under CTA</div>
+        <div class="waitlist-copy">Early access. No spam. Unsubscribe anytime.</div>
+      </div>
+    </div>
+
+    <div class="waitlist-box">
+      <div class="waitlist-header">3 value props — below the fold</div>
+      <div class="waitlist-body" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;">
+        <div>
+          <div class="waitlist-label">Point 1</div>
+          <div style="font-family:var(--font);font-size:14px;font-weight:800;color:var(--espresso);margin-bottom:6px;">Built for Indian bodies</div>
+          <div style="font-size:13px;color:var(--taupe);line-height:1.55;">Chapati, daal, mithai — real Indian food in your plan. Not a Western app with a translation layer.</div>
+        </div>
+        <div>
+          <div class="waitlist-label">Point 2</div>
+          <div style="font-family:var(--font);font-size:14px;font-weight:800;color:var(--espresso);margin-bottom:6px;">Clinician-designed protocols</div>
+          <div style="font-size:13px;color:var(--taupe);line-height:1.55;">Dr. Prashant Deshmukh's clinical protocols are built into every plan — not generic advice dressed up as personalisation.</div>
+        </div>
+        <div>
+          <div class="waitlist-label">Point 3</div>
+          <div style="font-family:var(--font);font-size:14px;font-weight:800;color:var(--espresso);margin-bottom:6px;">Daily score, not daily guilt</div>
+          <div style="font-size:13px;color:var(--taupe);line-height:1.55;">Your Daily Metabolic Score shows progress across sleep, nutrition, movement, and stress — without shaming you for a bad day.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="waitlist-box">
+      <div class="waitlist-header">Confirmation email — after signup</div>
+      <div class="waitlist-body">
+        <div class="waitlist-label">Subject</div>
+        <div class="waitlist-copy">You're on the list, {first_name}.</div>
+        <div style="margin-top:20px;"></div>
+        <div class="waitlist-label">Body</div>
+        <div class="waitlist-copy">Thank you for joining the Luceva Health waitlist.<br/><br/>We're building something we genuinely believe Indian women deserve — a metabolic health programme that takes your biology seriously.<br/><br/>When we're ready to welcome early members, you'll be among the first to know. Beta access launches in [month] 2026.<br/><br/>In the meantime, follow us on Instagram for early looks at how the plan engine works.<br/><br/>— Dr. Prashant & the Luceva team</div>
+      </div>
+    </div>
+  </div>
+  <hr class="div" />
+
+
+  <!-- Growth loop -->
+  <div class="section">
+    <div class="section-label">05 — Growth Loop</div>
+    <div class="section-title">How the flywheel works</div>
+
+    <div class="loop-row">
+      <div class="loop-step">
+        <div class="loop-step-num">1</div>
+        <div class="loop-step-label">Acquisition</div>
+        <div class="loop-step-desc">Dr. D audience + PCOS communities + micro-influencer posts</div>
+      </div>
+      <div class="loop-arrow">→</div>
+      <div class="loop-step">
+        <div class="loop-step-num">2</div>
+        <div class="loop-step-label">Onboarding</div>
+        <div class="loop-step-desc">Assessment → plan reveal → first DMS score within 24 hrs</div>
+      </div>
+      <div class="loop-arrow">→</div>
+      <div class="loop-step">
+        <div class="loop-step-num">3</div>
+        <div class="loop-step-label">Habit formation</div>
+        <div class="loop-step-desc">Daily morning + evening check-ins; WA nudges; streak motivation</div>
+      </div>
+      <div class="loop-arrow">→</div>
+      <div class="loop-step">
+        <div class="loop-step-num">4</div>
+        <div class="loop-step-label">Results visible</div>
+        <div class="loop-step-desc">Week 3–4: DMS trending up, sleep improving, weight data showing signal</div>
+      </div>
+      <div class="loop-arrow">→</div>
+      <div class="loop-step">
+        <div class="loop-step-num">5</div>
+        <div class="loop-step-label">Referral</div>
+        <div class="loop-step-desc">User shares weekly report or refers a friend → loop restarts</div>
+      </div>
+    </div>
+
+    <div style="background:var(--surface);border-radius:12px;padding:20px 24px;font-size:13px;color:var(--taupe);line-height:1.7;">
+      <strong style="color:var(--espresso);font-family:var(--font);">Key insight:</strong> The DMS score is the viral unit. A weekly report showing +12 DMS over 4 weeks is a shareable artefact — a screenshot that does our marketing. The referral mechanic amplifies this: share your 4-week progress report, your friend gets 1 month free on Balance.
+    </div>
+  </div>
+  <hr class="div" />
+
+
+  <!-- Beta criteria -->
+  <div class="section">
+    <div class="section-label">06 — Beta Success Criteria</div>
+    <div class="section-title">What needs to be true before open launch</div>
+
+    <div class="criteria-card">
+      <table>
+        <thead><tr><th>Metric</th><th>Beta target</th><th>Why this number</th><th>Gate</th></tr></thead>
+        <tbody>
+          <tr><td style="padding:9px 12px;border-bottom:1px solid var(--surface);font-weight:600;font-family:var(--font);">Beta users</td><td style="padding:9px 12px;border-bottom:1px solid var(--surface);">50–100 active</td><td style="padding:9px 12px;border-bottom:1px solid var(--surface);">Enough to see cohort patterns; small enough to manage manually</td><td style="padding:9px 12px;border-bottom:1px solid var(--surface);"><span class="warn">Beta entry</span></td></tr>
+          <tr><td style="padding:9px 12px;border-bottom:1px solid var(--surface);font-weight:600;font-family:var(--font);">D7 retention</td><td style="padding:9px 12px;border-bottom:1px solid var(--surface);">≥ 60%</td><td style="padding:9px 12px;border-bottom:1px solid var(--surface);">Indicates onboarding + first-week DMS loop is working</td><td style="padding:9px 12px;border-bottom:1px solid var(--surface);"><span class="warn">Must hit</span></td></tr>
+          <tr><td style="padding:9px 12px;border-bottom:1px solid var(--surface);font-weight:600;font-family:var(--font);">D30 retention</td><td style="padding:9px 12px;border-bottom:1px solid var(--surface);">≥ 35%</td><td style="padding:9px 12px;border-bottom:1px solid var(--surface);">Industry median for health apps; below this → habit loop broken</td><td style="padding:9px 12px;border-bottom:1px solid var(--surface);"><span class="warn">Gate for paid ads</span></td></tr>
+          <tr><td style="padding:9px 12px;border-bottom:1px solid var(--surface);font-weight:600;font-family:var(--font);">NPS</td><td style="padding:9px 12px;border-bottom:1px solid var(--surface);">≥ 40</td><td style="padding:9px 12px;border-bottom:1px solid var(--surface);">Good enough for word-of-mouth referrals to be organic</td><td style="padding:9px 12px;border-bottom:1px solid var(--surface);"><span class="pass">Soft gate</span></td></tr>
+          <tr><td style="padding:9px 12px;border-bottom:1px solid var(--surface);font-weight:600;font-family:var(--font);">Daily log rate</td><td style="padding:9px 12px;border-bottom:1px solid var(--surface);">≥ 65% of active users log 5+ days/week</td><td style="padding:9px 12px;border-bottom:1px solid var(--surface);">DMS signal quality degrades below 5 logs/week</td><td style="padding:9px 12px;border-bottom:1px solid var(--surface);"><span class="warn">Must hit</span></td></tr>
+          <tr><td style="padding:9px 12px;border-bottom:1px solid var(--surface);font-weight:600;font-family:var(--font);">Paid conversion</td><td style="padding:9px 12px;border-bottom:1px solid var(--surface);">≥ 20% of beta converts to paid within 30 days</td><td style="padding:9px 12px;border-bottom:1px solid var(--surface);">Validates willingness to pay; informs pricing confidence</td><td style="padding:9px 12px;border-bottom:1px solid var(--surface);"><span class="pass">Soft gate</span></td></tr>
+          <tr><td style="padding:9px 12px;font-weight:600;font-family:var(--font);">Safety incidents</td><td style="padding:9px 12px;">Zero unreported or mishandled flags</td><td style="padding:9px 12px;">Any safety flag that went undetected = launch blocker</td><td style="padding:9px 12px;"><span class="warn">Hard blocker</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <hr class="div" />
+
+
+  <!-- Key metrics -->
+  <div class="section">
+    <div class="section-label">07 — North Star Metrics</div>
+    <div class="section-title">What we measure at each phase</div>
+
+    <div style="margin-bottom:20px;">
+      <div style="font-family:var(--font);font-size:12px;font-weight:700;color:var(--taupe);letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px;">Phase 1 — Beta (Q4 2026)</div>
+      <div class="metrics-grid">
+        <div class="metric-card"><div class="metric-val">D7 60%</div><div class="metric-label">7-day retention<br/>(habit formation)</div></div>
+        <div class="metric-card"><div class="metric-val">5+</div><div class="metric-label">logs per week<br/>per active user</div></div>
+        <div class="metric-card"><div class="metric-val">50</div><div class="metric-label">beta users<br/>enrolled</div></div>
+        <div class="metric-card"><div class="metric-val">NPS 40</div><div class="metric-label">net promoter<br/>score</div></div>
+      </div>
+    </div>
+
+    <div style="margin-bottom:20px;">
+      <div style="font-family:var(--font);font-size:12px;font-weight:700;color:var(--taupe);letter-spacing:.1em;text-transform:uppercase;margin-bottom:12px;">Phase 2 — Early growth (Q1 2027)</div>
+      <div class="metrics-grid">
+        <div class="metric-card"><div class="metric-val">D30 35%</div><div class="metric-label">30-day retention<br/>(sticky enough to scale)</div></div>
+        <div class="metric-card"><div class="metric-val">500</div><div class="metric-label">paying users<br/>(any tier)</div></div>
+        <div class="metric-card"><div class="metric-val">₹299+</div><div class="metric-label">ARPU target<br/>(avg revenue/user)</div></div>
+        <div class="metric-card"><div class="metric-val">&lt; 3mo</div><div class="metric-label">CAC payback<br/>before scaling ads</div></div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Timeline -->
+  <div class="section">
+    <div class="section-label">08 — Launch Timeline</div>
+    <div class="section-title">Milestone roadmap</div>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-period">Jul–Aug 2026</div>
+        <div class="tl-title">Foundation — build + Dr. D sign-off</div>
+        <div class="tl-body">
+          <ul>
+            <li>Complete Phase 1 build (assessment, plan engine, daily log, DMS)</li>
+            <li>Dr. D reviews and signs off Clinical Protocols doc</li>
+            <li>Sheet 4 (plan generation rules) finalised in 30-min call</li>
+            <li>Waitlist page live on Vercel — start collecting emails</li>
+            <li>Dr. D personal message to patient list: 30–50 beta signups</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-period">Sep 2026</div>
+        <div class="tl-title">Private beta — 50 users</div>
+        <div class="tl-body">
+          <ul>
+            <li>Invite-only. Collect daily feedback via WhatsApp + in-app</li>
+            <li>Fix critical bugs and UX issues fast (2-day response target)</li>
+            <li>Watch D7 retention and log rates daily</li>
+            <li>Community seeding begins (PCOS groups, Reddit)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-period">Oct 2026</div>
+        <div class="tl-title">Open beta — waitlist opens</div>
+        <div class="tl-body">
+          <ul>
+            <li>Open to waitlist if D7 retention ≥ 60%</li>
+            <li>First micro-influencer posts go live</li>
+            <li>Weekly cohort analysis — flag any retention drops early</li>
+            <li>Referral mechanic activated</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-period">Nov–Dec 2026</div>
+        <div class="tl-title">Phase 2 build + early scale</div>
+        <div class="tl-body">
+          <ul>
+            <li>Build progress tracking, charts, plan adjustments</li>
+            <li>Weekly report PDF generated and emailed</li>
+            <li>Begin SEO content pipeline</li>
+            <li>Evaluate paid ads if D30 retention ≥ 35%</li>
+          </ul>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-period">Q1 2027</div>
+        <div class="tl-title">Phase 3 — AI coaching launch</div>
+        <div class="tl-body">
+          <ul>
+            <li>Claude-powered coaching chat live on Balance + Thrive</li>
+            <li>Target: 500 paying users</li>
+            <li>Paid ads at ₹30k/month if CAC payback confirmed</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="footer">
+    <div class="footer-brand">Luce<span>va</span> Health</div>
+    <div class="footer-right">Go-to-Market Plan v1.0 · July 2026<br/>Internal use only — not for distribution</div>
+  </div>
+
+</div>
+</body>
+</html>

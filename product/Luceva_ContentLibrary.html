@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luceva Health — Content Library</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --amber: #D4892C; --amber-light: #E8B060; --amber-pale: #F5D9A8;
+      --coral: #E8756A; --espresso: #2D1E14; --taupe: #7A6358;
+      --warm-grey: #B0A099; --cream: #FDF8F1; --surface: #F7F0E6;
+      --success: #4CAF82; --font: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    body { font-family: 'Inter', sans-serif; background: var(--cream); color: var(--espresso); line-height: 1.6; }
+    .page { max-width: 900px; margin: 0 auto; padding: 60px 32px 120px; }
+
+    .cover { background: var(--espresso); border-radius: 20px; padding: 60px; margin-bottom: 72px; position: relative; overflow: hidden; }
+    .cover::before { content:''; position:absolute; top:-60px; right:-60px; width:300px; height:300px; border-radius:50%; background:radial-gradient(circle,rgba(212,137,44,.2) 0%,transparent 70%); }
+    .cover-label { font-family:var(--font); font-size:11px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--amber); margin-bottom:16px; }
+    .cover-title { font-family:var(--font); font-size:48px; font-weight:800; color:#fff; letter-spacing:-1px; }
+    .cover-title span { color:var(--amber); }
+    .cover-sub { font-family:var(--font); font-size:16px; font-weight:300; color:rgba(255,255,255,.5); margin-top:8px; }
+    .cover-note { margin-top:32px; font-size:13px; color:rgba(255,255,255,.5); line-height:1.6; max-width:520px; }
+    .cover-meta { margin-top:24px; display:flex; gap:40px; }
+    .cover-meta-label { font-size:10px; font-weight:700; letter-spacing:.15em; text-transform:uppercase; color:rgba(255,255,255,.3); margin-bottom:4px; font-family:var(--font); }
+    .cover-meta-val { font-size:14px; color:rgba(255,255,255,.65); font-family:var(--font); font-weight:500; }
+
+    .section { margin-bottom:64px; }
+    .section-label { font-family:var(--font); font-size:11px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--amber); margin-bottom:8px; }
+    .section-title { font-family:var(--font); font-size:26px; font-weight:800; color:var(--espresso); margin-bottom:6px; letter-spacing:-.3px; }
+    .section-desc { font-size:14px; color:var(--taupe); margin-bottom:28px; line-height:1.7; }
+    hr.div { border:none; border-top:1.5px solid var(--surface); margin-bottom:64px; }
+
+    /* Copy card */
+    .copy-card { background:#fff; border:1.5px solid var(--surface); border-radius:14px; padding:0; margin-bottom:12px; overflow:hidden; }
+    .copy-header { padding:14px 20px; background:var(--surface); display:flex; align-items:center; justify-content:space-between; }
+    .copy-id { font-family:'SF Mono',monospace; font-size:11px; font-weight:600; color:var(--taupe); }
+    .copy-condition { font-size:11px; color:var(--warm-grey); }
+    .copy-body { padding:16px 20px; }
+    .copy-text { font-size:15px; color:var(--espresso); line-height:1.6; font-style:italic; border-left:3px solid var(--amber); padding-left:14px; }
+    .copy-meta { margin-top:10px; font-size:12px; color:var(--warm-grey); }
+    .copy-vars { margin-top:8px; font-size:12px; color:var(--taupe); background:var(--cream); border-radius:6px; padding:8px 12px; font-family:'SF Mono',monospace; }
+
+    /* Priority badge */
+    .priority { font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:3px 10px; border-radius:50px; font-family:var(--font); }
+    .p1 { background:var(--coral); color:#fff; }
+    .p2 { background:var(--amber-pale); color:#7a4a0a; }
+    .p3 { background:var(--surface); color:var(--taupe); }
+
+    /* Onboarding copy */
+    .screen-copy { background:#fff; border:1.5px solid var(--surface); border-radius:14px; padding:24px 28px; margin-bottom:12px; }
+    .screen-copy-label { font-family:var(--font); font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--amber); margin-bottom:14px; }
+    .screen-copy table { width:100%; border-collapse:collapse; font-size:13px; }
+    .screen-copy th { text-align:left; padding:8px 12px; background:var(--surface); color:var(--taupe); font-family:var(--font); font-weight:600; font-size:11px; letter-spacing:.06em; text-transform:uppercase; }
+    .screen-copy td { padding:9px 12px; border-bottom:1px solid var(--surface); vertical-align:top; line-height:1.5; }
+    .screen-copy tr:last-child td { border-bottom:none; }
+    td.element { font-family:var(--font); font-size:12px; font-weight:600; color:var(--taupe); }
+    td.copy-val { font-size:13px; }
+    td.copy-val em { color:var(--taupe); }
+
+    /* WA templates */
+    .wa-card { border-radius:14px; overflow:hidden; margin-bottom:12px; }
+    .wa-header { background:var(--espresso); padding:12px 18px; display:flex; align-items:center; gap:12px; }
+    .wa-icon { width:32px; height:32px; border-radius:50%; background:var(--success); display:flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0; }
+    .wa-name { font-family:var(--font); font-size:13px; font-weight:700; color:#fff; }
+    .wa-sub { font-size:11px; color:rgba(255,255,255,.4); }
+    .wa-body { background:#e5ddd5; padding:16px 20px; }
+    .wa-bubble { background:#fff; border-radius:0 10px 10px 10px; padding:12px 16px; max-width:80%; box-shadow:0 1px 2px rgba(0,0,0,.1); }
+    .wa-bubble p { font-size:13px; color:#2d2d2d; line-height:1.55; }
+    .wa-time { font-size:10px; color:#999; margin-top:6px; text-align:right; }
+    .wa-footer { background:#fff; padding:12px 18px; border:1.5px solid var(--surface); border-top:none; }
+    .wa-meta { font-size:11px; color:var(--warm-grey); }
+
+    /* Empty state */
+    .empty-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .empty-card { background:#fff; border:1.5px solid var(--surface); border-radius:12px; padding:20px; }
+    .empty-card .screen { font-family:var(--font); font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--taupe); margin-bottom:8px; }
+    .empty-card .headline { font-family:var(--font); font-size:16px; font-weight:700; color:var(--espresso); margin-bottom:6px; }
+    .empty-card .body { font-size:13px; color:var(--taupe); line-height:1.5; margin-bottom:10px; }
+    .empty-card .cta { font-size:13px; font-weight:600; color:var(--amber); font-family:var(--font); }
+
+    .footer { background:var(--espresso); border-radius:14px; padding:32px 40px; display:flex; justify-content:space-between; align-items:center; margin-top:80px; }
+    .footer-brand { font-family:var(--font); font-size:20px; font-weight:800; color:#fff; }
+    .footer-brand span { color:var(--amber); }
+    .footer-right { font-size:12px; color:rgba(255,255,255,.3); text-align:right; line-height:1.8; }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <div class="cover">
+    <div class="cover-label">Content Library — All In-App Copy</div>
+    <div class="cover-title">Luce<span>va</span> Health</div>
+    <div class="cover-sub">Insight templates · Onboarding copy · WhatsApp nudges · Empty states · Error messages</div>
+    <div class="cover-note">This is the single source of truth for all user-facing text. Any copy change goes here first, then into code. Dr. D reviews all health-adjacent messages before shipping.</div>
+    <div class="cover-meta">
+      <div class="cover-meta-item"><div class="cover-meta-label">Version</div><div class="cover-meta-val">v1.0 · July 2026</div></div>
+      <div class="cover-meta-item"><div class="cover-meta-label">Tone</div><div class="cover-meta-val">Warm · Precise · Non-shaming</div></div>
+    </div>
+  </div>
+
+
+  <!-- Morning insights -->
+  <div class="section">
+    <div class="section-label">01 — Morning Insight Templates</div>
+    <div class="section-title">5 priority templates — morning</div>
+    <div class="section-desc">Generated after the morning check-in. Templates are tested in priority order — first match wins. Variables in {curly braces}.</div>
+
+    <div class="copy-card">
+      <div class="copy-header"><span class="copy-id">MORNING-01</span><span class="priority p1">Priority 1 — Pain</span></div>
+      <div class="copy-body">
+        <div class="copy-text">You mentioned some pain today. We've set a lighter activity target — rest is productive too. Keep your meals consistent and check in this evening.</div>
+        <div class="copy-meta">Condition: <code>pain_reported = true</code></div>
+      </div>
+    </div>
+
+    <div class="copy-card">
+      <div class="copy-header"><span class="copy-id">MORNING-02</span><span class="priority p1">Priority 2 — Poor sleep</span></div>
+      <div class="copy-body">
+        <div class="copy-text">You slept {sleep_hrs} hours last night — your body recovers best above {sleep_target}. Energy may feel lower today. Keep meals on time, skip heavy training if needed, and try for an earlier night tonight.</div>
+        <div class="copy-meta">Condition: <code>sleep_hrs &lt; (sleep_target − 1.5)</code></div>
+        <div class="copy-vars">Variables: {sleep_hrs}, {sleep_target}</div>
+      </div>
+    </div>
+
+    <div class="copy-card">
+      <div class="copy-header"><span class="copy-id">MORNING-03</span><span class="priority p2">Priority 3 — Low energy</span></div>
+      <div class="copy-body">
+        <div class="copy-text">Energy at {energy_level}/5 today. Make sure you eat breakfast within an hour of waking — it'll help stabilise your blood sugar through the morning.</div>
+        <div class="copy-meta">Condition: <code>energy_level ≤ 2</code></div>
+        <div class="copy-vars">Variables: {energy_level}</div>
+      </div>
+    </div>
+
+    <div class="copy-card">
+      <div class="copy-header"><span class="copy-id">MORNING-04</span><span class="priority p2">Priority 4 — High energy</span></div>
+      <div class="copy-body">
+        <div class="copy-text">Feeling great this morning — {energy_level}/5. A good day to hit your step target and nail your protein. You've got the energy for it.</div>
+        <div class="copy-meta">Condition: <code>energy_level ≥ 4</code></div>
+        <div class="copy-vars">Variables: {energy_level}</div>
+      </div>
+    </div>
+
+    <div class="copy-card">
+      <div class="copy-header"><span class="copy-id">MORNING-05</span><span class="priority p3">Priority 5 — Default</span></div>
+      <div class="copy-body">
+        <div class="copy-text">Good morning, {first_name}. Your focus today: {focus_signal}. You've got this.</div>
+        <div class="copy-meta">Condition: fallback when no other template matches</div>
+        <div class="copy-vars">Variables: {first_name}, {focus_signal} (lowest-scoring signal from yesterday's DMS)</div>
+      </div>
+    </div>
+  </div>
+  <hr class="div" />
+
+
+  <!-- Evening insights -->
+  <div class="section">
+    <div class="section-label">02 — Evening Insight Templates</div>
+    <div class="section-title">8 priority templates — evening</div>
+    <div class="section-desc">Generated after DMS is calculated. Tested in priority order. First match wins.</div>
+
+    <div class="copy-card">
+      <div class="copy-header"><span class="copy-id">EVENING-01</span><span class="priority p1">Priority 1 — Exercise skipped (pain)</span></div>
+      <div class="copy-body">
+        <div class="copy-text">Rest day noted — your body needed it. Pain or discomfort flagged. No penalty on today's score for skipping exercise. Focus on sleep tonight.</div>
+        <div class="copy-meta">Condition: <code>exercise_completed = false AND pain_reported = true</code></div>
+      </div>
+    </div>
+
+    <div class="copy-card">
+      <div class="copy-header"><span class="copy-id">EVENING-02</span><span class="priority p1">Priority 2 — Low protein</span></div>
+      <div class="copy-body">
+        <div class="copy-text">Protein came in at {protein_actual}g today — {protein_gap}g short of your {protein_target}g target. Tomorrow: add a cup of curd or a handful of nuts to your morning or lunch. Consistent protein is key for your goal.</div>
+        <div class="copy-meta">Condition: <code>protein_g_estimated &lt; (protein_target × 0.75)</code></div>
+        <div class="copy-vars">Variables: {protein_actual}, {protein_gap}, {protein_target}</div>
+      </div>
+    </div>
+
+    <div class="copy-card">
+      <div class="copy-header"><span class="copy-id">EVENING-03</span><span class="priority p1">Priority 3 — Poor sleep + hunger</span></div>
+      <div class="copy-body">
+        <div class="copy-text">Short sleep and higher hunger today — that's a common pairing. Poor sleep raises ghrelin (the hunger hormone). Prioritising sleep tonight will help your appetite feel more manageable tomorrow.</div>
+        <div class="copy-meta">Condition: <code>sleep_hrs &lt; 6 AND hunger_level ≥ 4</code></div>
+      </div>
+    </div>
+
+    <div class="copy-card">
+      <div class="copy-header"><span class="copy-id">EVENING-04</span><span class="priority p2">Priority 4 — Calories over + low hunger</span></div>
+      <div class="copy-body">
+        <div class="copy-text">Calories were a bit higher today — {cal_over}kcal over target. Since your hunger was low, we'll gently pull that back tomorrow. No drastic changes.</div>
+        <div class="copy-meta">Condition: <code>calories_estimated &gt; (calorie_target × 1.1) AND hunger_level ≤ 2</code></div>
+        <div class="copy-vars">Variables: {cal_over}</div>
+      </div>
+    </div>
+
+    <div class="copy-card">
+      <div class="copy-header"><span class="copy-id">EVENING-05</span><span class="priority p2">Priority 5 — Calories over + high hunger</span></div>
+      <div class="copy-body">
+        <div class="copy-text">You were hungry today — and that's real data. Eating more when your body signals hunger isn't a failure. We won't cut calories tomorrow because of it. Let's look at whether your protein or meal timing needs adjusting.</div>
+        <div class="copy-meta">Condition: <code>calories_estimated &gt; (calorie_target × 1.1) AND hunger_level ≥ 4</code></div>
+      </div>
+    </div>
+
+    <div class="copy-card">
+      <div class="copy-header"><span class="copy-id">EVENING-06</span><span class="priority p2">Priority 6 — Steps low</span></div>
+      <div class="copy-body">
+        <div class="copy-text">Steps were {steps_actual} today — {steps_gap} short of your {steps_target} goal. Tomorrow, try breaking it up: a 10-minute walk after each meal adds up fast.</div>
+        <div class="copy-meta">Condition: <code>steps &lt; (step_target × 0.6)</code></div>
+        <div class="copy-vars">Variables: {steps_actual}, {steps_gap}, {steps_target}</div>
+      </div>
+    </div>
+
+    <div class="copy-card">
+      <div class="copy-header"><span class="copy-id">EVENING-07</span><span class="priority p2">Priority 7 — DMS excellent</span></div>
+      <div class="copy-body">
+        <div class="copy-text">Score: {dms}/100 — excellent. Sleep, nutrition, movement — you nailed it today. This is what consistent progress looks like.</div>
+        <div class="copy-meta">Condition: <code>metabolic_score ≥ 85</code></div>
+        <div class="copy-vars">Variables: {dms}</div>
+      </div>
+    </div>
+
+    <div class="copy-card">
+      <div class="copy-header"><span class="copy-id">EVENING-08</span><span class="priority p3">Priority 8 — Default</span></div>
+      <div class="copy-body">
+        <div class="copy-text">Score today: {dms}/100. {dms_band_message} Tomorrow's targets are ready. See you in the morning.</div>
+        <div class="copy-meta">Condition: fallback</div>
+        <div class="copy-vars">Variables: {dms}, {dms_band_message} — "Good day overall." / "A solid effort." / "A tough one — rest up."</div>
+      </div>
+    </div>
+  </div>
+  <hr class="div" />
+
+
+  <!-- Onboarding copy -->
+  <div class="section">
+    <div class="section-label">03 — Onboarding Copy</div>
+    <div class="section-title">Screen-by-screen copy</div>
+
+    <div class="screen-copy">
+      <div class="screen-copy-label">Welcome screen</div>
+      <table>
+        <thead><tr><th>Element</th><th>Copy</th></tr></thead>
+        <tbody>
+          <tr><td class="element">Headline</td><td class="copy-val">Your metabolism, finally understood.</td></tr>
+          <tr><td class="element">Sub</td><td class="copy-val">A personalised metabolic health plan, designed by Dr. Prashant Deshmukh. Built for Indian women.</td></tr>
+          <tr><td class="element">CTA</td><td class="copy-val">Get my personalised plan →</td></tr>
+          <tr><td class="element">Credibility line</td><td class="copy-val">Dr. Prashant Deshmukh · Metabolic Health Specialist</td></tr>
+          <tr><td class="element">Login link</td><td class="copy-val">Already have an account? Log in</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="screen-copy">
+      <div class="screen-copy-label">Assessment intro</div>
+      <table>
+        <thead><tr><th>Element</th><th>Copy</th></tr></thead>
+        <tbody>
+          <tr><td class="element">Headline</td><td class="copy-val">Your plan starts here.</td></tr>
+          <tr><td class="element">Body</td><td class="copy-val">8 short modules. About 8 minutes. The more honestly you answer, the better your plan will be.</td></tr>
+          <tr><td class="element">Privacy note</td><td class="copy-val">Your answers are private and encrypted. We never share your health data.</td></tr>
+          <tr><td class="element">CTA</td><td class="copy-val">Start assessment →</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="screen-copy">
+      <div class="screen-copy-label">Plan reveal screen</div>
+      <table>
+        <thead><tr><th>Element</th><th>Copy</th></tr></thead>
+        <tbody>
+          <tr><td class="element">Headline</td><td class="copy-val">Your plan is ready, {first_name}.</td></tr>
+          <tr><td class="element">Rationale (3 lines)</td><td class="copy-val">Dynamic — generated by plan engine. Example: "Based on your PCOS history and activity level, we're starting at 1,550 kcal with higher protein to support insulin sensitivity. Exercise focuses on resistance training 3×/week."</td></tr>
+          <tr><td class="element">Disclaimer</td><td class="copy-val">This plan was designed by Dr. Prashant Deshmukh and is for metabolic health guidance only. Please consult your doctor before starting any new health programme.</td></tr>
+          <tr><td class="element">CTA</td><td class="copy-val">See my full plan →</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="screen-copy">
+      <div class="screen-copy-label">Subscription selection</div>
+      <table>
+        <thead><tr><th>Element</th><th>Copy</th></tr></thead>
+        <tbody>
+          <tr><td class="element">Headline</td><td class="copy-val">Choose your level of support.</td></tr>
+          <tr><td class="element">Sub</td><td class="copy-val">Start free. Upgrade whenever you're ready.</td></tr>
+          <tr><td class="element">Trial badge</td><td class="copy-val">7-day free trial — cancel anytime</td></tr>
+          <tr><td class="element">Explore CTA</td><td class="copy-val">Start for free</td></tr>
+          <tr><td class="element">Balance CTA</td><td class="copy-val">Try Balance free for 7 days</td></tr>
+          <tr><td class="element">Thrive CTA</td><td class="copy-val">Try Thrive free for 7 days</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <hr class="div" />
+
+
+  <!-- WhatsApp nudges -->
+  <div class="section">
+    <div class="section-label">04 — WhatsApp Nudges</div>
+    <div class="section-title">Interakt message templates</div>
+    <div class="section-desc">Sent via Interakt. All WhatsApp Business templates must be pre-approved by Meta. Keep under 160 characters for best read-through. Variables in double curly braces per Interakt format.</div>
+
+    <div class="wa-card">
+      <div class="wa-header"><div class="wa-icon">🌅</div><div><div class="wa-name">Luceva Health</div><div class="wa-sub">WA-MORNING-01 · 7:30am if not logged</div></div></div>
+      <div class="wa-body">
+        <div class="wa-bubble">
+          <p>Good morning {{1}} 🌅 Time for your morning check-in. 2 minutes to set your day right.<br/><br/>Open Luceva → {{2}}</p>
+          <div class="wa-time">7:30 AM ✓✓</div>
+        </div>
+      </div>
+      <div class="wa-footer"><div class="wa-meta">Variables: {{1}} = first_name, {{2}} = deeplink URL</div></div>
+    </div>
+
+    <div class="wa-card">
+      <div class="wa-header"><div class="wa-icon">🌙</div><div><div class="wa-name">Luceva Health</div><div class="wa-sub">WA-EVENING-01 · 9pm if not logged</div></div></div>
+      <div class="wa-body">
+        <div class="wa-bubble">
+          <p>Hey {{1}}, don't forget your evening check-in 🌙 Log your day and see your DMS score.<br/><br/>Open Luceva → {{2}}</p>
+          <div class="wa-time">9:00 PM ✓✓</div>
+        </div>
+      </div>
+      <div class="wa-footer"><div class="wa-meta">Variables: {{1}} = first_name, {{2}} = deeplink URL</div></div>
+    </div>
+
+    <div class="wa-card">
+      <div class="wa-header"><div class="wa-icon">🔥</div><div><div class="wa-name">Luceva Health</div><div class="wa-sub">WA-STREAK-07 · On 7-day streak</div></div></div>
+      <div class="wa-body">
+        <div class="wa-bubble">
+          <p>7 days logged, {{1}} 🔥 Your average DMS this week: {{2}}/100. This is consistency — and it's working.<br/><br/>See your weekly progress → {{3}}</p>
+          <div class="wa-time">8:00 PM ✓✓</div>
+        </div>
+      </div>
+      <div class="wa-footer"><div class="wa-meta">Variables: {{1}} = first_name, {{2}} = avg_dms, {{3}} = deeplink URL</div></div>
+    </div>
+
+    <div class="wa-card">
+      <div class="wa-header"><div class="wa-icon">📊</div><div><div class="wa-name">Luceva Health</div><div class="wa-sub">WA-WEEKLY-01 · Sunday evening</div></div></div>
+      <div class="wa-body">
+        <div class="wa-bubble">
+          <p>Your week in review, {{1}} 📊<br/><br/>Avg score: {{2}}/100<br/>Best day: {{3}}<br/>Next week focus: {{4}}<br/><br/>Full report → {{5}}</p>
+          <div class="wa-time">8:00 PM ✓✓</div>
+        </div>
+      </div>
+      <div class="wa-footer"><div class="wa-meta">Variables: {{1}}=first_name, {{2}}=avg_dms, {{3}}=best_day, {{4}}=focus_area, {{5}}=deeplink</div></div>
+    </div>
+  </div>
+  <hr class="div" />
+
+
+  <!-- Empty states -->
+  <div class="section">
+    <div class="section-label">05 — Empty States</div>
+    <div class="section-title">When there's nothing to show</div>
+
+    <div class="empty-grid">
+      <div class="empty-card">
+        <div class="screen">Home — Day 1, no check-in yet</div>
+        <div class="headline">Good morning, {first_name}.</div>
+        <div class="body">Your plan is ready. Start with your morning check-in — it takes 2 minutes and sets your day up right.</div>
+        <div class="cta">Start morning check-in →</div>
+      </div>
+      <div class="empty-card">
+        <div class="screen">Progress tab — no data yet</div>
+        <div class="headline">Your trends will appear here.</div>
+        <div class="body">Log for 7 days and you'll start seeing patterns in your sleep, steps, and metabolic score.</div>
+        <div class="cta">Log today →</div>
+      </div>
+      <div class="empty-card">
+        <div class="screen">Coach — Explore tier</div>
+        <div class="headline">Ask Dr. D anything.</div>
+        <div class="body">Get answers about your plan, your metabolism, or why certain habits matter. Available on Balance and Thrive.</div>
+        <div class="cta">See plans →</div>
+      </div>
+      <div class="empty-card">
+        <div class="screen">Weekly report — first week</div>
+        <div class="headline">Your first report is coming.</div>
+        <div class="body">Keep logging daily. At the end of your first full week, you'll see a complete summary of how you did.</div>
+        <div class="cta">Log today →</div>
+      </div>
+      <div class="empty-card">
+        <div class="screen">Meal log — no meals planned yet</div>
+        <div class="headline">Your meal plan is loading.</div>
+        <div class="body">Complete your assessment and your personalised meal plan will appear here. Usually takes less than 30 seconds.</div>
+        <div class="cta">Complete assessment →</div>
+      </div>
+      <div class="empty-card">
+        <div class="screen">Coaching chat — no history</div>
+        <div class="headline">Hi {first_name}, I'm here.</div>
+        <div class="body">Ask me anything about your plan, your metabolism, or what's driving your scores. I know your data.</div>
+        <div class="cta">Type your question below</div>
+      </div>
+    </div>
+  </div>
+  <hr class="div" />
+
+
+  <!-- Error messages -->
+  <div class="section">
+    <div class="section-label">06 — Error & System Messages</div>
+    <div class="section-title">Errors, gates, and edge cases</div>
+
+    <table style="background:#fff;border:1.5px solid var(--surface);border-radius:14px;overflow:hidden;">
+      <thead><tr><th>Context</th><th>Message</th></tr></thead>
+      <tbody>
+        <tr><td style="font-family:var(--font);font-size:12px;font-weight:600;">Payment failed</td><td style="font-size:13px;">Your payment couldn't be processed. Your plan is safe — please try again or use a different payment method.</td></tr>
+        <tr><td style="font-family:var(--font);font-size:12px;font-weight:600;">Session expired</td><td style="font-size:13px;">You've been logged out for security. Your data is safe. Log back in to continue.</td></tr>
+        <tr><td style="font-family:var(--font);font-size:12px;font-weight:600;">Plan generation failed</td><td style="font-size:13px;">Something went wrong building your plan. We've been notified. Try again in a minute — your assessment answers are saved.</td></tr>
+        <tr><td style="font-family:var(--font);font-size:12px;font-weight:600;">Coaching response delayed</td><td style="font-size:13px;">Taking a moment longer than usual. Still thinking… (auto-retry after 10s)</td></tr>
+        <tr><td style="font-family:var(--font);font-size:12px;font-weight:600;">Age gate</td><td style="font-size:13px;">Luceva Health is designed for adults 18 and over. Please speak to your doctor for personalised health guidance.</td></tr>
+        <tr><td style="font-family:var(--font);font-size:12px;font-weight:600;">Pregnancy gate</td><td style="font-size:13px;">Luceva Health is not designed for pregnancy or breastfeeding. Please consult your OB-GYN for personalised guidance during this time.</td></tr>
+        <tr><td style="font-family:var(--font);font-size:12px;font-weight:600;">Safety flag — severe symptoms</td><td style="font-size:13px;">The symptoms you've described need attention from a doctor. Please seek medical care before starting any new health programme. Emergency: 108</td></tr>
+        <tr><td style="font-family:var(--font);font-size:12px;font-weight:600;">Coaching — quota exhausted (Balance)</td><td style="font-size:13px;">You've used your 5 free coaching questions this month. Upgrade to Thrive for unlimited conversations with your coach.</td></tr>
+        <tr><td style="font-family:var(--font);font-size:12px;font-weight:600;">Offline state</td><td style="font-size:13px;">You're offline. Your log has been saved and will sync when you're back online.</td></tr>
+        <tr><td style="font-family:var(--font);font-size:12px;font-weight:600;">Re-assessment too early</td><td style="font-size:13px;">Your assessment was completed {X} days ago. Re-assessments are available after 90 days. Your current plan is still active.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+
+  <div class="footer">
+    <div class="footer-brand">Luce<span>va</span> Health</div>
+    <div class="footer-right">Content Library v1.0 · July 2026<br/>All health-adjacent copy reviewed by Dr. D before shipping</div>
+  </div>
+
+</div>
+</body>
+</html>

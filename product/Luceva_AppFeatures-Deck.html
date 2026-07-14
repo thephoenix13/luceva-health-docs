@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dr. D — App Features Deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800;9..40,900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --g900:#061a0f; --g800:#0d2b1a; --g700:#1b5e3b; --g600:#2e7d52; --g400:#4caf7d;
+    --g200:#a8d5b5; --g100:#d6f5e3; --g50:#f0fdf4;
+    --gold:#c8952a; --gold-500:#e8b84b; --gold-100:#fdf3dc; --gold-50:#fffbf0;
+    --sand:#fafaf7; --sand2:#f0ece4; --ink:#1a1a2e; --charcoal:#2a2a3a;
+    --muted:#6b7280; --line:#e5e7eb; --white:#fff;
+    --good:#2a7a4b; --warn:#b87c0a; --bad:#b82a2a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{height:100%;}
+  body{font-family:"DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--charcoal);background:#dedad2;-webkit-font-smoothing:antialiased;letter-spacing:-.005em;}
+  .deck{height:100vh;overflow:hidden;}
+  .slide{display:none;height:100vh;width:100vw;padding:6vh 7vw;flex-direction:column;justify-content:center;position:relative;background:var(--white);overflow:hidden;}
+  .slide.active{display:flex;}
+  .slide.sand{background:var(--sand);}
+
+  .eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:.78rem;font-weight:700;color:var(--gold);margin-bottom:1.1rem;}
+  h1{font-size:4.2rem;line-height:1.04;font-weight:800;color:var(--g800);letter-spacing:-.03em;}
+  h2{font-size:2.7rem;line-height:1.08;font-weight:800;color:var(--g800);letter-spacing:-.02em;margin-bottom:1.4rem;}
+  h3{font-size:1.2rem;font-weight:700;color:var(--g700);letter-spacing:-.01em;}
+  p{font-size:1.22rem;line-height:1.6;color:var(--charcoal);max-width:62ch;}
+  p.lead{font-size:1.5rem;line-height:1.5;color:var(--muted);max-width:54ch;}
+  .muted{color:var(--muted);}
+  .accent{color:var(--gold);}
+  .grn{color:var(--g700);}
+
+  .pill{display:inline-flex;align-items:center;gap:.5rem;background:var(--g50);color:var(--g700);border:1px solid var(--g100);border-radius:999px;padding:.4rem 1rem;font-size:.95rem;font-weight:600;}
+  .badge-row{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.6rem;}
+
+  .logo{display:inline-flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.25rem;color:var(--g800);}
+  .logo .mark{width:34px;height:34px;border-radius:9px;background:var(--g800);display:grid;place-items:center;color:#fff;font-size:1.05rem;}
+  .logo .acc{color:var(--gold);}
+
+  .cols{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center;}
+  .cols-top{align-items:start;}
+  .cols-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem;margin-top:.4rem;}
+  .cols-4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-top:.4rem;}
+  .cols-2{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem;margin-top:.4rem;}
+
+  .card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:1.5rem 1.45rem;box-shadow:0 1px 2px rgba(0,0,0,.03);}
+  .slide.sand .card{background:#fff;}
+  .card .ico{width:44px;height:44px;border-radius:11px;background:var(--g50);color:var(--g700);display:grid;place-items:center;font-size:1.35rem;margin-bottom:.85rem;}
+  .card h3{margin-bottom:.4rem;}
+  .card p{font-size:1.02rem;color:var(--muted);line-height:1.5;}
+
+  ul.feat{list-style:none;margin-top:.4rem;}
+  ul.feat li{font-size:1.1rem;padding:.45rem 0 .45rem 2rem;position:relative;color:var(--charcoal);}
+  ul.feat li::before{content:"✓";position:absolute;left:0;color:var(--g400);font-weight:800;}
+
+  .stat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.4rem;}
+  .stat .big{font-size:2.8rem;font-weight:900;color:var(--g800);line-height:1;letter-spacing:-.04em;}
+  .stat .big .unit{font-size:1.3rem;font-weight:800;color:var(--gold);}
+  .stat .lbl{margin-top:.5rem;font-size:.95rem;color:var(--muted);line-height:1.4;}
+  .stat.feature{background:var(--g800);border-color:var(--g800);}
+  .stat.feature .big,.stat.feature .lbl{color:#fff;}
+  .stat.feature .big .unit{color:var(--gold-500);}
+
+  .hero{background:radial-gradient(120% 80% at 78% 18%,var(--g50) 0%,rgba(240,253,244,0) 55%),radial-gradient(90% 70% at 12% 92%,var(--gold-50) 0%,rgba(255,251,240,0) 50%),var(--white);}
+  .hero h1{font-size:4.7rem;}
+  .hero .tag{font-size:1.55rem;color:var(--muted);margin-top:1.4rem;max-width:46ch;line-height:1.45;}
+
+  /* Feature step layout */
+  .feat-layout{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;margin-top:.5rem;align-items:start;}
+  .feat-badge{display:inline-block;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:var(--gold);background:var(--gold-50);border:1px solid var(--gold-100);border-radius:6px;padding:.25rem .7rem;margin-bottom:.8rem;}
+  .feat-desc{font-size:1.12rem;line-height:1.65;color:var(--charcoal);margin-bottom:1.1rem;max-width:none;}
+  .how-head{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-bottom:.7rem;}
+  .how-step{display:flex;gap:.9rem;align-items:flex-start;margin-bottom:.8rem;}
+  .how-num{width:26px;height:26px;border-radius:50%;background:var(--g800);color:#fff;font-size:.78rem;font-weight:800;display:grid;place-items:center;flex-shrink:0;margin-top:2px;}
+  .how-text{font-size:1rem;line-height:1.55;color:var(--charcoal);}
+
+  .ex-box{background:var(--gold-50);border:1px solid var(--gold-100);border-radius:10px;padding:.9rem 1.1rem;margin-top:.9rem;}
+  .ex-label{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--gold);margin-bottom:.4rem;}
+  .ex-text{font-size:.95rem;color:#78350f;font-style:italic;line-height:1.55;}
+
+  .note-strip{background:var(--g50);border-left:3px solid var(--g400);border-radius:0 8px 8px 0;padding:.7rem 1rem;font-size:.95rem;color:var(--g700);margin-top:.9rem;}
+
+  .screen-mock{background:var(--g800);border-radius:16px;padding:1.1rem 1.3rem;color:#fff;font-size:.85rem;}
+  .sm-bar{display:flex;justify-content:space-between;font-size:.68rem;opacity:.5;margin-bottom:.7rem;}
+  .sm-greet{font-size:1rem;font-weight:800;margin-bottom:.2rem;}
+  .sm-sub{font-size:.72rem;opacity:.55;margin-bottom:.7rem;}
+  .sm-card{background:rgba(255,255,255,.1);border-radius:7px;padding:.5rem .7rem;margin-bottom:.4rem;}
+  .sm-label{font-size:.58rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;opacity:.55;margin-bottom:.15rem;}
+  .sm-val{font-size:.92rem;font-weight:800;}
+  .sm-msg{background:rgba(200,149,42,.18);border-left:2px solid var(--gold-500);border-radius:7px;padding:.5rem .65rem;font-size:.78rem;line-height:1.5;color:rgba(255,255,255,.9);margin-top:.5rem;}
+  .sm-msg-user{background:rgba(255,255,255,.08);border-radius:7px;padding:.5rem .65rem;font-size:.78rem;line-height:1.5;margin-top:.4px;margin-left:20px;}
+  .sm-cta{background:var(--gold-500);color:var(--g800);border-radius:7px;padding:.45rem;text-align:center;font-weight:800;font-size:.78rem;margin-top:.7rem;}
+
+  /* tier badges */
+  .tier-free{background:#d1fae5;color:#065f46;font-size:.72rem;font-weight:800;padding:.2rem .65rem;border-radius:20px;display:inline-block;}
+  .tier-bal{background:var(--gold-100);color:#78350f;font-size:.72rem;font-weight:800;padding:.2rem .65rem;border-radius:20px;display:inline-block;}
+  .tier-thr{background:#ede9fe;color:#5b21b6;font-size:.72rem;font-weight:800;padding:.2rem .65rem;border-radius:20px;display:inline-block;}
+  .tier-gui{background:#dbeafe;color:#1e40af;font-size:.72rem;font-weight:800;padding:.2rem .65rem;border-radius:20px;display:inline-block;}
+  .tiers{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.9rem;}
+
+  .footnote{position:absolute;bottom:3.2vh;left:7vw;right:7vw;font-size:.78rem;color:var(--muted);display:flex;justify-content:space-between;align-items:center;}
+  .progress{position:fixed;top:0;left:0;height:3px;background:var(--g700);z-index:60;transition:width .25s ease;}
+  .counter{position:fixed;bottom:20px;left:24px;color:var(--muted);font-size:.82rem;z-index:50;font-family:"DM Mono",monospace;}
+  .nav{position:fixed;bottom:16px;right:22px;display:flex;gap:8px;z-index:50;}
+  .nav button{background:#fff;border:1px solid var(--line);color:var(--g800);border-radius:9px;width:40px;height:40px;font-size:1.2rem;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.06);}
+  .nav button:hover{background:var(--g50);}
+
+  @media print{
+    @page{size:1280px 720px;margin:0;}
+    body{background:#fff;}
+    .deck{height:auto;overflow:visible;}
+    .slide{display:flex !important;page-break-after:always;height:100vh;}
+    .nav,.counter,.progress{display:none;}
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+<div class="deck">
+
+<!-- 01 · COVER -->
+<section class="slide hero active">
+  <div class="logo" style="margin-bottom:auto;"><span class="mark">⚕</span> Dr.<span class="acc"> D</span></div>
+  <div style="margin:auto 0;">
+    <div class="eyebrow">App Features Guide · July 2026</div>
+    <h1>What Dr. D does —<br/><span class="grn">feature by feature.</span></h1>
+    <p class="tag">15 features. 5 wellness pillars. All connected. This deck walks through every feature in Dr. D — what it does, how it works, and who it's for.</p>
+    <div class="badge-row">
+      <span class="pill">📋 Assessment</span>
+      <span class="pill">☀️ Daily Check-in</span>
+      <span class="pill">🤖 AI Coach</span>
+      <span class="pill">🩺 Doctor Access</span>
+    </div>
+  </div>
+  <div class="footnote"><span>Dr. D App Features · July 2026</span><span>Dr. Prashant Deshmukh + Pratik Gade</span></div>
+</section>
+
+<!-- 02 · WELLNESS ASSESSMENT -->
+<section class="slide sand">
+  <div class="eyebrow">Feature 01 · Core</div>
+  <h2>Wellness Assessment</h2>
+  <div class="feat-layout">
+    <div>
+      <div class="tiers"><span class="tier-free">🌱 Free</span><span class="tier-bal">⚖️ Balance</span><span class="tier-thr">🌟 Thrive</span><span class="tier-gui">🩺 Guided</span></div>
+      <p class="feat-desc">The first thing you do in Dr. D. It covers all 5 wellness pillars — weight, nutrition, movement, sleep, and mind — and makes everything else in the app specific to you.</p>
+      <p class="feat-desc" style="font-size:1rem;color:var(--muted);">The questions come from clinical protocols Dr. Prashant Deshmukh developed over years of practice. Your answers shape your wellness plan and every coaching insight going forward. You do it once. Monthly check-ins handle the updates.</p>
+      <div class="ex-box">
+        <div class="ex-label">Sample questions</div>
+        <div class="ex-text">"How would you describe your eating pattern over the past 3 months?" · "Which joints cause you discomfort during physical activity?" · "Do you experience cravings after a stressful day?"</div>
+      </div>
+    </div>
+    <div>
+      <div class="how-head">How it works</div>
+      <div class="how-step"><span class="how-num">1</span><span class="how-text">You sign up and walk through 8 short sections — About You, Weight History, Medical Background, Nutrition, Movement, Sleep & Stress, Mind & Mood, Goals.</span></div>
+      <div class="how-step"><span class="how-num">2</span><span class="how-text">Every question is in plain language. Sensitive sections (mental health, reproductive health) are marked optional with explicit reassurance.</span></div>
+      <div class="how-step"><span class="how-num">3</span><span class="how-text">Progress saves automatically. Leave mid-way and Dr. D emails you a link to pick up where you left off.</span></div>
+      <div class="how-step"><span class="how-num">4</span><span class="how-text">As you go, live micro-insights appear — your BMI shows instantly after height and weight, sleep patterns flagged in real time.</span></div>
+      <div class="how-step"><span class="how-num">5</span><span class="how-text">Once complete, you get your Wellness Baseline — a summary of where you stand across all 5 pillars, with your top 3 priority areas highlighted.</span></div>
+      <div class="note-strip">⏱ ~70 questions across 8 sections. Takes 15–20 minutes. Shown as a progress bar, so it never feels like 70 questions.</div>
+    </div>
+  </div>
+  <div class="footnote"><span>Dr. D</span><span>The assessment is the moment the user first thinks "this app actually knows me."</span></div>
+</section>
+
+<!-- 03 · DASHBOARD + WELLNESS PLAN -->
+<section class="slide">
+  <div class="eyebrow">Features 02–03 · Core</div>
+  <h2>Wellness Dashboard + Personalised Plan</h2>
+  <div class="cols cols-top" style="margin-top:.3rem;">
+    <div>
+      <div class="tiers"><span class="tier-bal">⚖️ Balance</span><span class="tier-thr">🌟 Thrive</span><span class="tier-gui">🩺 Guided</span></div>
+      <h3 style="margin-bottom:.5rem;">Dashboard</h3>
+      <p style="font-size:1rem;color:var(--charcoal);margin-bottom:.9rem;">First screen every time you open Dr. D. At a glance: where you stand across all 5 pillars today, your current streak, and one thing to act on. All numbers come from your own data. It gets more useful the more consistently you check in.</p>
+      <div class="ex-box" style="margin-top:0;margin-bottom:1rem;">
+        <div class="ex-label">What you see</div>
+        <div class="ex-text">Today's Wellness Score (out of 100) · Weight vs goal · Last night's sleep · Step count · Stress level · Streak counter</div>
+      </div>
+      <h3 style="margin-bottom:.5rem;">Personalised Wellness Plan</h3>
+      <p style="font-size:1rem;color:var(--charcoal);">Built from your assessment results. Tells you what to eat, how to move, how to sleep better, and how to manage stress — specific and practical, not generic. Knee pain? No jogging. PCOS? Nutrition targets adjust for insulin sensitivity. Refreshes every month after your re-assessment.</p>
+      <div class="ex-box" style="margin-top:.8rem;">
+        <div class="ex-label">Example nutrition section</div>
+        <div class="ex-text">Target: 1,650 kcal · Protein: 95g (prioritise at breakfast) · Avoid refined carbs after 6 PM · Main meal before 7 PM</div>
+      </div>
+    </div>
+    <div class="screen-mock">
+      <div class="sm-bar"><span>Dr. D</span><span>9:41 AM</span></div>
+      <div class="sm-greet">Good morning, Priya 🌿</div>
+      <div class="sm-sub">Day 23 · Week 4 streak · Score: 72/100</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:7px;">
+        <div class="sm-card"><div class="sm-label">⚖️ Weight</div><div class="sm-val">83.2 kg ↓</div></div>
+        <div class="sm-card"><div class="sm-label">😴 Sleep</div><div class="sm-val">6.5 hrs</div></div>
+        <div class="sm-card"><div class="sm-label">🧠 Stress</div><div class="sm-val">3 / 5</div></div>
+        <div class="sm-card"><div class="sm-label">🏃 Steps</div><div class="sm-val">4,820</div></div>
+      </div>
+      <div style="background:rgba(255,255,255,.07);border-radius:8px;padding:.6rem .8rem;font-size:.82rem;">
+        <div style="font-size:.62rem;opacity:.55;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.3rem;">Today's Focus</div>
+        Walk 5,000 steps — you're 180 away. Shift dinner before 7 PM.
+      </div>
+      <div class="sm-cta">✏️ Morning Check-in</div>
+    </div>
+  </div>
+  <div class="footnote"><span>Dr. D</span><span>The dashboard and plan are what users open Dr. D for. The check-in is what keeps them coming back.</span></div>
+</section>
+
+<!-- 04 · MORNING CHECK-IN -->
+<section class="slide sand">
+  <div class="eyebrow">Feature 04 · Daily</div>
+  <h2>Morning Check-in</h2>
+  <div class="feat-layout">
+    <div>
+      <div class="tiers"><span class="tier-bal">⚖️ Balance</span><span class="tier-thr">🌟 Thrive</span><span class="tier-gui">🩺 Guided</span></div>
+      <p class="feat-desc">Three questions, all taps, under 2 minutes. You tell Dr. D how you slept, your energy level, and optionally your weight. In return you get a coaching message built from exactly that — not a generic health tip written for nobody in particular.</p>
+      <p class="feat-desc" style="font-size:1rem;color:var(--muted);">Nothing to type. It should feel like checking in with someone who remembers yesterday and adjusts what they say accordingly.</p>
+      <div class="screen-mock" style="margin-top:1rem;">
+        <div class="sm-bar"><span>Morning Check-in</span><span>8:03 AM</span></div>
+        <div class="sm-card"><div class="sm-label">How did you sleep?</div><div class="sm-val">① ② ③ ④ ⑤</div></div>
+        <div class="sm-card"><div class="sm-label">Today's weight (optional)</div><div class="sm-val">83.2 kg</div></div>
+        <div class="sm-card"><div class="sm-label">Energy level?</div><div class="sm-val">😴 Low &nbsp; ⚡ Good &nbsp; 🔥 Great</div></div>
+        <div class="sm-msg">You rated sleep 2/5 — ghrelin will be elevated today. High-protein breakfast within the hour. Skip the chai until after eating.</div>
+      </div>
+    </div>
+    <div>
+      <div class="how-head">How it works</div>
+      <div class="how-step"><span class="how-num">1</span><span class="how-text">Open the app between 6–11 AM. The morning check-in card is front and centre on your dashboard.</span></div>
+      <div class="how-step"><span class="how-num">2</span><span class="how-text">Answer 3 questions: Sleep quality (1–5 tap), Weight (optional), Energy level (4-option tap).</span></div>
+      <div class="how-step"><span class="how-num">3</span><span class="how-text">Tap Done — under 2 minutes total.</span></div>
+      <div class="how-step"><span class="how-num">4</span><span class="how-text">Dr. D immediately generates a personalised morning insight — 2–3 sentences based on what you logged and your full profile. Not a generic tip.</span></div>
+      <div class="how-step"><span class="how-num">5</span><span class="how-text">Your check-in data feeds into your dashboard score, progress charts, and the AI Coach's context for the rest of the day.</span></div>
+      <div class="note-strip">💬 You can also complete your morning check-in by replying to the Dr. D WhatsApp message — no need to open the app.</div>
+    </div>
+  </div>
+  <div class="footnote"><span>Dr. D</span><span>Two minutes every morning. A personalised insight the moment you're done.</span></div>
+</section>
+
+<!-- 05 · EVENING LOG + WHATSAPP -->
+<section class="slide">
+  <div class="eyebrow">Features 05–06 · Daily</div>
+  <h2>Evening Log + WhatsApp Daily Nudge</h2>
+  <div class="cols-2" style="margin-top:.5rem;align-items:start;">
+    <div class="card" style="height:100%;">
+      <div class="tiers"><span class="tier-bal">⚖️ Balance</span><span class="tier-thr">🌟 Thrive</span><span class="tier-gui">🩺 Guided</span></div>
+      <h3 style="margin:0.6rem 0 .5rem;">🌙 Evening Log</h3>
+      <p style="font-size:1rem;margin-bottom:.8rem;">About 3 minutes at the end of your day. How did eating go, how much did you move, how are you feeling. This is what lets Dr. D spot patterns across days and weeks — the kind a doctor would normally only catch after months of follow-up appointments.</p>
+      <p style="font-size:1rem;margin-bottom:.8rem;color:var(--muted);">Everything is tap-based. No food diary, no calorie counting. Broad honest questions, because honest data beats precise-but-fake data every time.</p>
+      <div class="ex-box">
+        <div class="ex-label">Example evening response</div>
+        <div class="ex-text">"7,200 steps — great. You mentioned a large dinner. Shift your main meal before 7 PM tomorrow. That's Priority #1 in your plan."</div>
+      </div>
+      <div style="margin-top:.9rem;"><strong style="color:var(--g700);font-size:.95rem;">4 tap-inputs:</strong><br/><span style="font-size:.9rem;color:var(--muted);">Eating quality (Great/Good/Okay/Struggled) · Movement (steps or Active/Light/Sedentary) · Mood (1–5) · Stress (1–5)</span></div>
+    </div>
+    <div class="card" style="height:100%;">
+      <div class="tiers"><span class="tier-bal">⚖️ Balance</span><span class="tier-thr">🌟 Thrive</span><span class="tier-gui">🩺 Guided</span></div>
+      <h3 style="margin:.6rem 0 .5rem;">💬 WhatsApp Daily Nudge</h3>
+      <p style="font-size:1rem;margin-bottom:.8rem;">Once a day, at a time you set, Dr. D sends one coaching message on WhatsApp. Not a generic wellness tip — a message built from your profile, your recent check-ins, and what your plan says matters most right now.</p>
+      <p style="font-size:1rem;margin-bottom:.8rem;color:var(--muted);">Most people check WhatsApp before they ever open a health app. That's why the coaching comes there. You can complete your morning check-in by replying to the message — no need to open Dr. D at all.</p>
+      <div class="screen-mock">
+        <div class="sm-bar"><span>Dr. D · 8:05 AM</span></div>
+        <div class="sm-msg">Good morning Priya! High-meeting day today — stress-eating risk is elevated. Plan your lunch before noon. Try: curd + dal + katori sabzi. How did you sleep? Reply 1 (well) to 5 (poorly).</div>
+        <div class="sm-msg-user">3</div>
+        <div class="sm-msg">Logged ✓ — Sleep okay. Still get that protein-heavy lunch in. See you this evening! 🌱</div>
+      </div>
+      <div class="note-strip" style="margin-top:.9rem;">Max 2 messages per day. Reply STOP to pause, START to resume.</div>
+    </div>
+  </div>
+  <div class="footnote"><span>Dr. D</span><span>The daily loop — morning, midday, evening — is what builds the health picture over time.</span></div>
+</section>
+
+<!-- 06 · PROGRESS TRACKING -->
+<section class="slide sand">
+  <div class="eyebrow">Feature 07 · Insights</div>
+  <h2>Progress Tracking</h2>
+  <div class="feat-layout">
+    <div>
+      <div class="tiers"><span class="tier-bal">⚖️ Balance</span><span class="tier-thr">🌟 Thrive</span><span class="tier-gui">🩺 Guided</span></div>
+      <p class="feat-desc">Your daily check-ins become charts and trend lines. Weight, sleep, stress, movement — all tracked over time so you can see what's actually changing. That visible connection between what you're doing and what's happening is what keeps most people going.</p>
+      <p class="feat-desc" style="font-size:1rem;color:var(--muted);">Dr. D tracks more than just weight. You can see sleep quality, stress levels, and movement patterns shift over 7, 30, or 90 days. This often reveals things you didn't notice yourself — like your weight plateauing the same weeks your sleep was worst.</p>
+      <div class="cols-2" style="margin-top:.8rem;">
+        <div class="stat"><div class="big">5<span class="unit"> pillars</span></div><div class="lbl">Tracked with trend charts — Weight, Nutrition, Movement, Sleep, Mind</div></div>
+        <div class="stat feature"><div class="big">7/30<span class="unit">/90</span></div><div class="lbl">Day view toggles — short-term and long-term progress in one screen</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="how-head">How it works</div>
+      <div class="how-step"><span class="how-num">1</span><span class="how-text">Navigate to the Progress tab. Five pillar tabs — Weight, Nutrition, Movement, Sleep, Mind.</span></div>
+      <div class="how-step"><span class="how-num">2</span><span class="how-text">Each pillar shows a trend chart. Toggle between 7-day, 30-day, and 90-day views.</span></div>
+      <div class="how-step"><span class="how-num">3</span><span class="how-text">Your Day 1 assessment baseline shows as a reference line on every chart — so you always see how far you've come.</span></div>
+      <div class="how-step"><span class="how-num">4</span><span class="how-text">Milestone badges appear at key markers — first 1kg lost, 7-day check-in streak, sleep average crossing your target.</span></div>
+      <div class="how-step"><span class="how-num">5</span><span class="how-text">A "Best Day" card shows your most balanced day of the past week — the day all 5 pillar scores were most evenly positive.</span></div>
+      <div class="note-strip">🏅 Streaks and milestones also show on the dashboard — not buried in a separate section.</div>
+    </div>
+  </div>
+  <div class="footnote"><span>Dr. D</span><span>See your trends across all 5 pillars — weekly, monthly, and over your whole journey.</span></div>
+</section>
+
+<!-- 07 · WEEKLY + MONTHLY -->
+<section class="slide">
+  <div class="eyebrow">Features 08–09 · Insights</div>
+  <h2>Weekly Insight Report + Monthly Re-Assessment</h2>
+  <div class="cols-2" style="margin-top:.5rem;align-items:start;">
+    <div class="card">
+      <div class="tiers"><span class="tier-bal">⚖️ Balance</span><span class="tier-thr">🌟 Thrive</span><span class="tier-gui">🩺 Guided</span></div>
+      <h3 style="margin:.6rem 0 .5rem;">📊 Weekly Insight Report</h3>
+      <p style="font-size:1rem;margin-bottom:.8rem;">Every Sunday evening, Dr. D compiles your past 7 days into a short report — pillar scores, what went well, what didn't, one thing to focus on next week. In your email and in the app. Readable in 2 minutes.</p>
+      <p style="font-size:1rem;margin-bottom:.8rem;color:var(--muted);">The most useful part is the cross-pillar insight — a pattern the AI found in your data that you probably didn't notice yourself. Specific to you, not recycled wellness advice.</p>
+      <div class="ex-box">
+        <div class="ex-label">Real cross-pillar insight</div>
+        <div class="ex-text">"Your 3 worst sleep nights (Mon, Wed, Fri) all followed days where you rated stress 4/5+. Stress management on work-heavy days is your #1 leverage point for better sleep — and better weight outcomes."</div>
+      </div>
+      <ul class="feat" style="margin-top:.8rem;">
+        <li>5-pillar scorecard vs last week</li>
+        <li>Best day of the week highlighted</li>
+        <li>One cross-pillar AI insight</li>
+        <li>Next week's focus recommendation</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="tiers"><span class="tier-bal">⚖️ Balance</span><span class="tier-thr">🌟 Thrive</span><span class="tier-gui">🩺 Guided</span></div>
+      <h3 style="margin:.6rem 0 .5rem;">🔄 Monthly Re-Assessment</h3>
+      <p style="font-size:1rem;margin-bottom:.8rem;">Once a month, Dr. D walks you through a shorter version of the original assessment — about 20 questions on the metrics that matter most. Your answers go side by side with your Day 1 baseline: what improved, what's unchanged, what needs work.</p>
+      <p style="font-size:1rem;margin-bottom:.8rem;color:var(--muted);">Your plan updates automatically from the results. Sleep improved? Plan shifts to the next priority. Stress spiked this month? Plan adjusts. It never stays stuck in month-one mode.</p>
+      <ul class="feat" style="margin-top:.8rem;">
+        <li>20-question shortened re-assessment</li>
+        <li>Side-by-side vs Month 1 baseline</li>
+        <li>Wellness plan auto-updates from results</li>
+        <li>Progress Report PDF generated</li>
+        <li>Subscription renewal anchor — seeing progress = renewal</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footnote"><span>Dr. D</span><span>Sunday reports and monthly re-assessments are the two biggest retention anchors in the product.</span></div>
+</section>
+
+<!-- 08 · AI COACHING CHAT -->
+<section class="slide sand">
+  <div class="eyebrow">Feature 10 · AI</div>
+  <h2>AI Coaching Chat</h2>
+  <div class="feat-layout">
+    <div>
+      <div class="tiers"><span class="tier-thr">🌟 Thrive</span><span class="tier-gui">🩺 Guided</span></div>
+      <p class="feat-desc">A chat interface you can use anytime inside the app. What makes it different from any generic health chatbot: it already knows you. Your assessment, your logs, your goals, your medical background — all of it loaded in before you type your first question.</p>
+      <p class="feat-desc" style="font-size:1rem;color:var(--muted);">Ask it anything — why the scale hasn't moved, what to eat before a workout, why 3 PM hits you hard every day. It answers from your data, using Dr. Deshmukh's clinical protocols. Not a Google search result. Not a generic FAQ.</p>
+      <div class="screen-mock" style="margin-top:1rem;">
+        <div class="sm-bar"><span>Dr. D Coach</span><span>Ask me anything</span></div>
+        <div style="background:rgba(255,255,255,.08);border-radius:8px;padding:.55rem .7rem;font-size:.8rem;margin-bottom:.4rem;">Why am I so hungry at 3 PM every day?</div>
+        <div class="sm-msg">Your lunch has averaged 350 kcal this week — below your 550 kcal target. Your PCOS means you're more insulin-sensitive, so the blood sugar dip hits harder by 3 PM.<br/><br/>Add 30g protein to lunch: a boiled egg, paneer, or curd. This will flatten the 3 PM crash.</div>
+      </div>
+    </div>
+    <div>
+      <div class="how-head">How it works</div>
+      <div class="how-step"><span class="how-num">1</span><span class="how-text">Tap the Coach icon to open the chat. Type in plain language — like texting a knowledgeable friend.</span></div>
+      <div class="how-step"><span class="how-num">2</span><span class="how-text">The AI references your assessment profile, recent check-in data, and wellness plan before generating a response. Automatically — you don't supply context.</span></div>
+      <div class="how-step"><span class="how-num">3</span><span class="how-text">Every response includes a brief disclaimer: "Personalised guidance based on your profile — consult your doctor for medical decisions."</span></div>
+      <div class="how-step"><span class="how-num">4</span><span class="how-text">The Coach proactively flags concerns — if mood and stress scores have been consistently high for 2 weeks, it acknowledges this and suggests professional support.</span></div>
+      <div class="how-step"><span class="how-num">5</span><span class="how-text">All conversations are private and stored securely in your account. Never shared with third parties.</span></div>
+      <div class="card" style="margin-top:1rem;border:2px solid var(--gold-100);background:var(--gold-50);">
+        <h3 class="accent" style="margin-bottom:.4rem;">Cost to run</h3>
+        <p style="font-size:.95rem;">~₹2–4 per user per month in Claude API costs at typical daily usage. Fully covered within the ₹299 Balance tier margin. claude-sonnet-5 for deep coaching; claude-haiku-4-5 for nudges.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footnote"><span>Dr. D</span><span>Ask anything about your health — and get an answer that's actually about you.</span></div>
+</section>
+
+<!-- 09 · CONTENT + COMMUNITY -->
+<section class="slide">
+  <div class="eyebrow">Features 11–12 · AI & Community</div>
+  <h2>Content Library + Community Groups</h2>
+  <div class="cols-2" style="margin-top:.5rem;align-items:start;">
+    <div class="card">
+      <div class="tiers"><span class="tier-thr">🌟 Thrive</span><span class="tier-gui">🩺 Guided</span></div>
+      <h3 style="margin:.6rem 0 .5rem;">🎥 Content Library</h3>
+      <p style="font-size:1rem;margin-bottom:.8rem;">Dr. Deshmukh's content in one place — short videos, clinical articles, meal plan templates, and guides, all organised by wellness pillar. Everything is evidence-based and written in plain language. Nothing published without Dr. Deshmukh's review.</p>
+      <p style="font-size:1rem;margin-bottom:.8rem;color:var(--muted);">What you see first is filtered by your profile. PCOS? PCOS-specific nutrition content comes up first. Sleep score low? Sleep content moves to the top. A library, not a generic wellness feed.</p>
+      <ul class="feat" style="margin-top:.5rem;">
+        <li>Recommended for You — filtered by your pillar scores</li>
+        <li>Videos: 3–7 min · Articles: 400–600 words</li>
+        <li>Browse by pillar or format</li>
+        <li>Save content to your library</li>
+        <li>New content added weekly</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="tiers"><span class="tier-thr">🌟 Thrive</span><span class="tier-gui">🩺 Guided</span></div>
+      <h3 style="margin:.6rem 0 .5rem;">👥 Community Groups</h3>
+      <p style="font-size:1rem;margin-bottom:.8rem;">Community Groups put you with other Dr. D members dealing with the same things — PCOS, metabolic health, weight loss after 40, post-bariatric recovery, general wellness. Small and focused, not a social feed. Members share progress, ask questions, keep each other accountable.</p>
+      <p style="font-size:1rem;margin-bottom:.8rem;color:var(--muted);">Every group has a weekly challenge — one small, practical action the whole group tries together. Moderated, so it stays useful rather than turning into noise.</p>
+      <ul class="feat" style="margin-top:.5rem;">
+        <li>Groups matched to your assessment profile</li>
+        <li>Post updates, share progress, ask questions</li>
+        <li>Weekly group challenge every Monday</li>
+        <li>Moderated — misinformation removed promptly</li>
+        <li>First name + city only — no medical details shared</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footnote"><span>Dr. D</span><span>Content builds knowledge. Community builds accountability. Both improve retention.</span></div>
+</section>
+
+<!-- 10 · GLP-1 + REPORT -->
+<section class="slide sand">
+  <div class="eyebrow">Features 13–14 · Health</div>
+  <h2>GLP-1 Eligibility Check + Health Report PDF</h2>
+  <div class="cols-2" style="margin-top:.5rem;align-items:start;">
+    <div class="card">
+      <div class="tiers"><span class="tier-thr">🌟 Thrive</span><span class="tier-gui">🩺 Guided</span></div>
+      <h3 style="margin:.6rem 0 .5rem;">💊 GLP-1 Eligibility Check</h3>
+      <p style="font-size:1rem;margin-bottom:.8rem;">GLP-1 medications — Ozempic, Wegovy, Mounjaro — are now available in India and they work. But figuring out whether you qualify, and how to start that conversation with a doctor, is confusing for most people.</p>
+      <p style="font-size:1rem;margin-bottom:.8rem;color:var(--muted);">This module uses your Dr. D assessment data to give you a plain-language eligibility indicator — whether you likely qualify based on standard clinical criteria, and what the next step looks like.</p>
+      <div class="ex-box">
+        <div class="ex-label">Example output</div>
+        <div class="ex-text">"Based on your BMI of 34.2, Type 2 Diabetes flag, and two previous weight-loss attempts, you may be a candidate for GLP-1 therapy. A formal evaluation by a specialist is recommended."</div>
+      </div>
+      <div class="note-strip" style="margin-top:.8rem;">⚕️ An eligibility indicator only — not a prescription. A qualified doctor makes all final clinical decisions.</div>
+    </div>
+    <div class="card">
+      <div class="tiers"><span class="tier-thr">🌟 Thrive</span><span class="tier-gui">🩺 Guided</span></div>
+      <h3 style="margin:.6rem 0 .5rem;">📑 Health Report PDF</h3>
+      <p style="font-size:1rem;margin-bottom:.8rem;">A formatted summary of your Dr. D journey — baseline assessment, progress across all 5 pillars, current wellness plan, trend charts. Built to share with any doctor, not just Dr. D specialists.</p>
+      <p style="font-size:1rem;margin-bottom:.8rem;color:var(--muted);">Walk into any doctor's appointment with this instead of trying to reconstruct your history from memory. They get a clear picture of what's been happening. Saves time, makes for a better conversation.</p>
+      <ul class="feat" style="margin-top:.5rem;">
+        <li>Generate from Reports → choose date range</li>
+        <li>Ready in under 30 seconds</li>
+        <li>Downloads to your device as PDF</li>
+        <li>Share via secure link (expires 30 days)</li>
+        <li>Doctor receives a view-only web version — no Dr. D account needed</li>
+        <li>Auto-generated after every monthly re-assessment</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footnote"><span>Dr. D</span><span>GLP-1 eligibility is a high-intent acquisition hook. The PDF makes Dr. D useful beyond the app itself.</span></div>
+</section>
+
+<!-- 11 · DOCTOR CONSULT -->
+<section class="slide">
+  <div class="eyebrow">Feature 15 · Health</div>
+  <h2>Doctor Consult Access</h2>
+  <div class="feat-layout">
+    <div>
+      <div class="tiers"><span class="tier-gui">🩺 Guided — ₹999/mo</span></div>
+      <p class="feat-desc">On the Guided plan, you can message Dr. Deshmukh or a specialist in the network directly. When your message arrives, your full Dr. D profile is already in front of them — assessment results, monthly progress, current plan. You don't explain your history from scratch.</p>
+      <p class="feat-desc" style="font-size:1rem;color:var(--muted);">This isn't a substitute for a clinic visit when something is serious. It's for everything in between — questions too specific for the AI Coach, too minor to book a formal appointment. The kind of thing you'd ask a doctor if they were actually reachable.</p>
+      <div class="ex-box">
+        <div class="ex-label">Use case example</div>
+        <div class="ex-text">User asks: "My knee pain has been worse this week — should I change my exercise plan?" → Dr. D pre-shares their movement assessment + recent check-in logs. Specialist responds within 24 hours with a specific modification.</div>
+      </div>
+    </div>
+    <div>
+      <div class="how-head">How it works</div>
+      <div class="how-step"><span class="how-num">1</span><span class="how-text">On Guided plan, "Ask a Doctor" button appears on the dashboard and AI Coach screen.</span></div>
+      <div class="how-step"><span class="how-num">2</span><span class="how-text">Type your question as specifically as possible. Your full Dr. D health profile is automatically attached.</span></div>
+      <div class="how-step"><span class="how-num">3</span><span class="how-text">Dr. Deshmukh or an assigned specialist reviews your profile and responds within 24 hours on business days.</span></div>
+      <div class="how-step"><span class="how-num">4</span><span class="how-text">Guided members also receive one live group Q&A per month — a video call where Dr. D answers submitted questions live.</span></div>
+      <div class="how-step"><span class="how-num">5</span><span class="how-text">If a formal in-person consultation is needed, the doctor recommends it and you can book a priority appointment directly through Dr. D.</span></div>
+      <div class="card" style="margin-top:1rem;border:2px solid var(--g100);background:var(--g50);">
+        <h3 class="grn" style="margin-bottom:.4rem;">All responses saved</h3>
+        <p style="font-size:.95rem;">Past doctor advice is stored in your account history — referable at any time, shareable with other doctors you see.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footnote"><span>Dr. D</span><span>Direct access to Dr. Deshmukh — with your full profile already shared.</span></div>
+</section>
+
+<!-- 12 · ALL 15 FEATURES OVERVIEW -->
+<section class="slide sand">
+  <div class="eyebrow">All 15 features</div>
+  <h2>The full Dr. D feature set.</h2>
+  <div class="cols-3" style="margin-top:.5rem;">
+    <div class="card" style="border-left:4px solid var(--g700);">
+      <h3 style="font-size:.9rem;margin-bottom:.6rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;">Core</h3>
+      <ul class="feat">
+        <li>Wellness Assessment</li>
+        <li>Wellness Dashboard</li>
+        <li>Personalised Wellness Plan</li>
+      </ul>
+    </div>
+    <div class="card" style="border-left:4px solid var(--gold);">
+      <h3 style="font-size:.9rem;margin-bottom:.6rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;">Daily</h3>
+      <ul class="feat">
+        <li>Morning Check-in</li>
+        <li>Evening Log</li>
+        <li>WhatsApp Daily Nudge</li>
+      </ul>
+    </div>
+    <div class="card" style="border-left:4px solid var(--g400);">
+      <h3 style="font-size:.9rem;margin-bottom:.6rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;">Insights</h3>
+      <ul class="feat">
+        <li>Progress Tracking</li>
+        <li>Weekly Insight Report</li>
+        <li>Monthly Re-Assessment</li>
+      </ul>
+    </div>
+    <div class="card" style="border-left:4px solid #6d28d9;">
+      <h3 style="font-size:.9rem;margin-bottom:.6rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;">AI & Community</h3>
+      <ul class="feat">
+        <li>AI Coaching Chat</li>
+        <li>Content Library</li>
+        <li>Community Groups</li>
+      </ul>
+    </div>
+    <div class="card" style="border-left:4px solid #0369a1;">
+      <h3 style="font-size:.9rem;margin-bottom:.6rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;">Health</h3>
+      <ul class="feat">
+        <li>GLP-1 Eligibility Check</li>
+        <li>Health Report PDF</li>
+        <li>Doctor Consult Access</li>
+      </ul>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:.8rem;">
+      <div class="stat feature"><div class="big">15</div><div class="lbl">Total features across 5 categories</div></div>
+      <div class="stat"><div class="big">5<span class="unit"> pillars</span></div><div class="lbl">Weight · Nutrition · Movement · Sleep · Mind</div></div>
+    </div>
+  </div>
+  <div class="footnote"><span>Dr. D</span><span>The features are the product. The habit is the moat.</span></div>
+</section>
+
+<!-- 13 · CLOSING -->
+<section class="slide hero">
+  <div class="logo" style="margin-bottom:auto;"><span class="mark">⚕</span> Dr.<span class="acc"> D</span></div>
+  <div style="margin:auto 0;">
+    <div class="eyebrow">The promise</div>
+    <h1>Your health.<br/><span class="grn">Your doctor.<br/>Your daily.</span></h1>
+    <p class="tag">15 features. One daily habit. A clinical foundation that makes every interaction feel like it was built for you — because it was.</p>
+    <div class="badge-row">
+      <span class="pill">📋 Assessment on Day 1</span>
+      <span class="pill">☀️ Check-in every morning</span>
+      <span class="pill">🤖 AI coach that knows you</span>
+      <span class="pill">📈 Progress you can see</span>
+    </div>
+  </div>
+  <div class="footnote"><span>Your health. Your doctor. Your daily.</span><span>Dr. Prashant Deshmukh · Pratik Gade · July 2026</span></div>
+</section>
+
+</div>
+
+<div class="counter" id="ctr">1 / 13</div>
+<div class="nav">
+  <button id="prev">‹</button>
+  <button id="next">›</button>
+</div>
+
+<script>
+  const slides=Array.from(document.querySelectorAll('.slide'));
+  let i=0;
+  const ctr=document.getElementById('ctr'),prog=document.getElementById('prog');
+  function show(n){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach((s,idx)=>s.classList.toggle('active',idx===i));
+    ctr.textContent=(i+1)+' / '+slides.length;
+    prog.style.width=((i+1)/slides.length*100)+'%';
+  }
+  document.getElementById('next').onclick=()=>show(i+1);
+  document.getElementById('prev').onclick=()=>show(i-1);
+  document.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();show(i+1);}
+    if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(i-1);}
+    if(e.key==='Home')show(0);
+    if(e.key==='End')show(slides.length-1);
+  });
+  show(0);
+</script>
+</body>
+</html>

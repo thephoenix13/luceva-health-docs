@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dr. D — Competitor Branding Reference</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --ink:     #0d2b1a;
+  --forest:  #0d2b1a;
+  --green:   #1b5e3b;
+  --accent:  #4caf7d;
+  --gold:    #c8952a;
+  --gold-l:  #fdf3dc;
+  --muted:   #6b7280;
+  --border:  #e5e7eb;
+  --surface: #f9fafb;
+  --white:   #ffffff;
+  --f-serif: 'DM Serif Display', Georgia, serif;
+  --f-sans:  'Inter', system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--f-sans); background: var(--surface); color: var(--ink); -webkit-font-smoothing: antialiased; }
+
+.page { max-width: 1100px; margin: 0 auto; padding: 64px 40px 120px; }
+
+/* Cover */
+.cover { border-bottom: 2px solid var(--ink); padding-bottom: 40px; margin-bottom: 56px; }
+.cover__label { font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; display: block; }
+.cover__title { font-family: var(--f-serif); font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.1; color: var(--ink); margin-bottom: 10px; }
+.cover__title em { font-style: italic; color: var(--gold); }
+.cover__sub { font-size: 15px; color: var(--muted); line-height: 1.75; max-width: 64ch; margin-bottom: 28px; }
+.cover__meta { display: flex; gap: 28px; flex-wrap: wrap; }
+.cover__meta-item { font-size: 12px; color: var(--muted); }
+.cover__meta-item strong { display: block; font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 2px; }
+
+/* Legend */
+.legend { display: flex; gap: 24px; flex-wrap: wrap; margin-bottom: 40px; padding: 16px 20px; background: var(--white); border: 1px solid var(--border); }
+.legend__item { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+.legend__dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.legend__dot--confirmed { background: #059669; }
+.legend__dot--approx { background: #c8952a; }
+
+/* Grid */
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+
+/* App card */
+.card { background: var(--white); border: 1px solid var(--border); overflow: hidden; }
+
+.card__hero { padding: 24px; position: relative; }
+.card__rank { position: absolute; top: 16px; right: 16px; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; color: rgba(255,255,255,0.55); text-transform: uppercase; }
+.card__app-name { font-family: var(--f-serif); font-size: 1.5rem; line-height: 1.1; margin-bottom: 4px; }
+.card__category { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; opacity: 0.65; }
+
+/* Swatches */
+.swatches { display: flex; height: 48px; }
+.swatch { flex: 1; position: relative; cursor: default; }
+.swatch__hex { position: absolute; bottom: 4px; left: 0; right: 0; text-align: center; font-size: 9px; font-weight: 600; letter-spacing: .3px; opacity: 0; transition: opacity .15s; font-family: monospace; }
+.swatch:hover .swatch__hex { opacity: 1; }
+.swatch__label { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); font-size: 9px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; opacity: 0.7; white-space: nowrap; }
+
+/* Color name row */
+.color-row { padding: 12px 20px; display: flex; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid var(--border); background: var(--surface); }
+.color-chip { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--muted); }
+.color-chip__dot { width: 12px; height: 12px; border-radius: 2px; border: 1px solid rgba(0,0,0,0.08); flex-shrink: 0; }
+.color-chip__info { display: flex; flex-direction: column; }
+.color-chip__hex { font-family: monospace; font-size: 10px; font-weight: 600; color: var(--ink); }
+.color-chip__name { font-size: 9.5px; color: var(--muted); }
+.confidence { font-size: 9px; font-weight: 700; letter-spacing: 1px; padding: 2px 6px; border-radius: 2px; margin-left: auto; align-self: flex-start; }
+.confidence--confirmed { background: #ecfdf5; color: #059669; }
+.confidence--approx { background: var(--gold-l); color: #92400e; }
+
+/* Stats */
+.stats { padding: 16px 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; border-bottom: 1px solid var(--border); }
+.stat { }
+.stat__label { font-size: 9px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
+.stat__value { font-size: 13px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+.stat__value--muted { color: var(--muted); font-weight: 400; font-style: italic; font-size: 12px; }
+
+/* Notes */
+.notes { padding: 14px 20px; }
+.notes__model { font-size: 11px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+.notes__text { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+/* Footer */
+.doc-footer { margin-top: 80px; padding-top: 20px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.doc-footer p { font-size: 11px; color: #c4beb5; }
+
+/* Sources */
+.sources { margin-top: 48px; padding: 24px; background: var(--white); border: 1px solid var(--border); }
+.sources__title { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+.sources__list { display: flex; flex-direction: column; gap: 6px; }
+.sources__list a { font-size: 12px; color: var(--green); text-decoration: none; }
+.sources__list a:hover { text-decoration: underline; }
+
+@media (max-width: 700px) {
+  .page { padding: 32px 16px 80px; }
+  .grid { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- COVER -->
+  <div class="cover">
+    <span class="cover__label">Competitor Reference &nbsp;·&nbsp; v1.0 &nbsp;·&nbsp; July 2026 &nbsp;·&nbsp; Dr. D / Satva</span>
+    <h1 class="cover__title">Top 10 Health Apps —<br/><em>Brand & Color Reference</em></h1>
+    <p class="cover__sub">Primary brand palettes for the 10 most-downloaded health and fitness apps globally, based on download and revenue data from Sensor Tower, AppTweak, and Business of Apps (2024–25). Hover over any swatch to see the hex code.</p>
+    <div class="cover__meta">
+      <div class="cover__meta-item"><strong>Data Source</strong>AppTweak, Business of Apps, BrandPalettes</div>
+      <div class="cover__meta-item"><strong>Period</strong>2024–2025</div>
+      <div class="cover__meta-item"><strong>Color Confidence</strong>Confirmed = sourced · Approx = well-known but unverified hex</div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <div class="legend__item"><div class="legend__dot legend__dot--confirmed"></div> Confirmed — sourced from BrandPalettes, Mobbin, or official brand hub</div>
+    <div class="legend__item"><div class="legend__dot legend__dot--approx"></div> Approximate — well-documented in public references, hex may vary slightly from live brand</div>
+  </div>
+
+  <div class="grid">
+
+    <!-- 1. FLO -->
+    <div class="card">
+      <div class="card__hero" style="background: linear-gradient(135deg, #6B2D8B 0%, #9B59B6 100%);">
+        <div class="card__rank">#1 by downloads</div>
+        <div class="card__app-name" style="color:#fff;">Flo</div>
+        <div class="card__category" style="color:#fff;">Women's Health · Period & Fertility</div>
+      </div>
+      <div class="swatches">
+        <div class="swatch" style="background:#6B2D8B;"><span class="swatch__hex" style="color:#fff;">#6B2D8B</span></div>
+        <div class="swatch" style="background:#9B59B6;"><span class="swatch__hex" style="color:#fff;">#9B59B6</span></div>
+        <div class="swatch" style="background:#D7BDE2;"><span class="swatch__hex" style="color:#4a4a4a;">#D7BDE2</span></div>
+        <div class="swatch" style="background:#F5EDFD;"><span class="swatch__hex" style="color:#4a4a4a;">#F5EDFD</span></div>
+        <div class="swatch" style="background:#FFFFFF; border-top:1px solid #e5e7eb;"><span class="swatch__hex" style="color:#888;">#FFFFFF</span></div>
+      </div>
+      <div class="color-row">
+        <div class="color-chip"><div class="color-chip__dot" style="background:#6B2D8B;"></div><div class="color-chip__info"><span class="color-chip__hex">#6B2D8B</span><span class="color-chip__name">Deep Purple — Primary</span></div></div>
+        <div class="color-chip"><div class="color-chip__dot" style="background:#9B59B6;"></div><div class="color-chip__info"><span class="color-chip__hex">#9B59B6</span><span class="color-chip__name">Amethyst — Secondary</span></div></div>
+        <div class="color-chip"><div class="color-chip__dot" style="background:#F5EDFD;"></div><div class="color-chip__info"><span class="color-chip__hex">#F5EDFD</span><span class="color-chip__name">Lavender Tint — Background</span></div></div>
+        <span class="confidence confidence--approx">Approx</span>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="stat__label">Downloads (2025)</div><div class="stat__value">55.6M</div></div>
+        <div class="stat"><div class="stat__label">Active Users</div><div class="stat__value">77M</div></div>
+        <div class="stat"><div class="stat__label">Revenue (2024)</div><div class="stat__value">$168M</div></div>
+      </div>
+      <div class="notes">
+        <div class="notes__model">Freemium subscription · ~5M paying subscribers</div>
+        <div class="notes__text">Dominant in women's health globally. 300M registered users. Revenue up 50% YoY in 2024. Raised $200M from General Atlantic. Purple is consistent across all brand touchpoints — ownable in the category.</div>
+      </div>
+    </div>
+
+    <!-- 2. SWEATCOIN -->
+    <div class="card">
+      <div class="card__hero" style="background: linear-gradient(135deg, #0F002B 0%, #2D0A5C 100%);">
+        <div class="card__rank">#1 Google Play Jun 2024</div>
+        <div class="card__app-name" style="color:#F68237;">Sweatcoin</div>
+        <div class="card__category" style="color:rgba(255,255,255,0.6);">Move-to-Earn · Step Rewards</div>
+      </div>
+      <div class="swatches">
+        <div class="swatch" style="background:#0F002B;"><span class="swatch__hex" style="color:#F68237;">#0F002B</span></div>
+        <div class="swatch" style="background:#2D0A5C;"><span class="swatch__hex" style="color:#F68237;">#2D0A5C</span></div>
+        <div class="swatch" style="background:#F68237;"><span class="swatch__hex" style="color:#fff;">#F68237</span></div>
+        <div class="swatch" style="background:#C06779;"><span class="swatch__hex" style="color:#fff;">#C06779</span></div>
+        <div class="swatch" style="background:#FFD580;"><span class="swatch__hex" style="color:#4a4a4a;">#FFD580</span></div>
+      </div>
+      <div class="color-row">
+        <div class="color-chip"><div class="color-chip__dot" style="background:#0F002B;"></div><div class="color-chip__info"><span class="color-chip__hex">#0F002B</span><span class="color-chip__name">Black Russian — Primary</span></div></div>
+        <div class="color-chip"><div class="color-chip__dot" style="background:#F68237;"></div><div class="color-chip__info"><span class="color-chip__hex">#F68237</span><span class="color-chip__name">Crusta — Accent</span></div></div>
+        <div class="color-chip"><div class="color-chip__dot" style="background:#C06779;"></div><div class="color-chip__info"><span class="color-chip__hex">#C06779</span><span class="color-chip__name">Contessa — Rose</span></div></div>
+        <span class="confidence confidence--confirmed">Confirmed</span>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="stat__label">Registered Users</div><div class="stat__value">150M+</div></div>
+        <div class="stat"><div class="stat__label">Monthly Active</div><div class="stat__value">3M</div></div>
+        <div class="stat"><div class="stat__label">Revenue (2025)</div><div class="stat__value">$10M</div></div>
+      </div>
+      <div class="notes">
+        <div class="notes__model">Rewarded ads + crypto coin (SWEAT)</div>
+        <div class="notes__text">Massive install base, weak monetisation. Pays users in Sweatcoins per 1,000 steps. Revenue is mostly ads. The deep purple-black paired with electric orange is one of the more distinctive palettes in fitness.</div>
+      </div>
+    </div>
+
+    <!-- 3. MYFITNESSPAL -->
+    <div class="card">
+      <div class="card__hero" style="background: linear-gradient(135deg, #005594 0%, #0077CC 100%);">
+        <div class="card__rank">#3 by downloads (2025)</div>
+        <div class="card__app-name" style="color:#fff;">MyFitnessPal</div>
+        <div class="card__category" style="color:rgba(255,255,255,0.6);">Nutrition · Calorie Tracking</div>
+      </div>
+      <div class="swatches">
+        <div class="swatch" style="background:#005594;"><span class="swatch__hex" style="color:#fff;">#005594</span></div>
+        <div class="swatch" style="background:#0077CC;"><span class="swatch__hex" style="color:#fff;">#0077CC</span></div>
+        <div class="swatch" style="background:#00B3E3;"><span class="swatch__hex" style="color:#fff;">#00B3E3</span></div>
+        <div class="swatch" style="background:#E8F4FD;"><span class="swatch__hex" style="color:#4a4a4a;">#E8F4FD</span></div>
+        <div class="swatch" style="background:#FFFFFF; border-top:1px solid #e5e7eb;"><span class="swatch__hex" style="color:#888;">#FFFFFF</span></div>
+      </div>
+      <div class="color-row">
+        <div class="color-chip"><div class="color-chip__dot" style="background:#005594;"></div><div class="color-chip__info"><span class="color-chip__hex">#005594</span><span class="color-chip__name">Navy Blue — Primary</span></div></div>
+        <div class="color-chip"><div class="color-chip__dot" style="background:#0077CC;"></div><div class="color-chip__info"><span class="color-chip__hex">#0077CC</span><span class="color-chip__name">Royal Blue — Secondary</span></div></div>
+        <div class="color-chip"><div class="color-chip__dot" style="background:#00B3E3;"></div><div class="color-chip__info"><span class="color-chip__hex">#00B3E3</span><span class="color-chip__name">Sky Blue — Accent</span></div></div>
+        <span class="confidence confidence--approx">Approx</span>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="stat__label">Downloads (2025)</div><div class="stat__value">23.3M</div></div>
+        <div class="stat"><div class="stat__label">Monthly Active</div><div class="stat__value">30M</div></div>
+        <div class="stat"><div class="stat__label">Revenue (2025)</div><div class="stat__value">$310M</div></div>
+      </div>
+      <div class="notes">
+        <div class="notes__model">Freemium subscription · Premium ~$19.99/mo</div>
+        <div class="notes__text">220M registered users. Largest food database globally. The category benchmark for nutrition logging. Navy-to-blue palette conveys clinical trust — deliberately not warm or playful. Strong B2B health plan partnerships.</div>
+      </div>
+    </div>
+
+    <!-- 4. STRAVA -->
+    <div class="card">
+      <div class="card__hero" style="background: linear-gradient(135deg, #FC4C02 0%, #FF7D45 100%);">
+        <div class="card__rank">$2.2B valuation · 2025</div>
+        <div class="card__app-name" style="color:#fff;">Strava</div>
+        <div class="card__category" style="color:rgba(255,255,255,0.7);">Fitness Tracking · Social · Runners & Cyclists</div>
+      </div>
+      <div class="swatches">
+        <div class="swatch" style="background:#FC4C02;"><span class="swatch__hex" style="color:#fff;">#FC4C02</span></div>
+        <div class="swatch" style="background:#FF7D45;"><span class="swatch__hex" style="color:#fff;">#FF7D45</span></div>
+        <div class="swatch" style="background:#FFB89A;"><span class="swatch__hex" style="color:#4a4a4a;">#FFB89A</span></div>
+        <div class="swatch" style="background:#1A1A1A;"><span class="swatch__hex" style="color:#fff;">#1A1A1A</span></div>
+        <div class="swatch" style="background:#FFFFFF; border-top:1px solid #e5e7eb;"><span class="swatch__hex" style="color:#888;">#FFFFFF</span></div>
+      </div>
+      <div class="color-row">
+        <div class="color-chip"><div class="color-chip__dot" style="background:#FC4C02;"></div><div class="color-chip__info"><span class="color-chip__hex">#FC4C02</span><span class="color-chip__name">Tangelo — Primary (PMS 1655 C)</span></div></div>
+        <div class="color-chip"><div class="color-chip__dot" style="background:#1A1A1A;"></div><div class="color-chip__info"><span class="color-chip__hex">#1A1A1A</span><span class="color-chip__name">Near Black — Secondary</span></div></div>
+        <span class="confidence confidence--confirmed">Confirmed</span>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="stat__label">Registered Users</div><div class="stat__value">180M</div></div>
+        <div class="stat"><div class="stat__label">New Users/Month</div><div class="stat__value">+3M</div></div>
+        <div class="stat"><div class="stat__label">Revenue (2025)</div><div class="stat__value">$415M</div></div>
+      </div>
+      <div class="notes">
+        <div class="notes__model">Premium subscription · Sponsored challenges · City data licensing</div>
+        <div class="notes__text">90% revenue from subscriptions. Tangelo orange is one of the most recognised fitness brand colors globally — updated in 2016. Strong social layer drives organic retention. IPO trajectory in 2025–26.</div>
+      </div>
+    </div>
+
+    <!-- 5. NOOM -->
+    <div class="card">
+      <div class="card__hero" style="background: linear-gradient(135deg, #1D3A44 0%, #2A5262 100%);">
+        <div class="card__rank">$500M+ revenue</div>
+        <div class="card__app-name" style="color:#FB513B;">Noom</div>
+        <div class="card__category" style="color:rgba(255,255,255,0.6);">Weight Loss · Behavioural Coaching</div>
+      </div>
+      <div class="swatches">
+        <div class="swatch" style="background:#FB513B;"><span class="swatch__hex" style="color:#fff;">#FB513B</span></div>
+        <div class="swatch" style="background:#1D3A44;"><span class="swatch__hex" style="color:#fff;">#1D3A44</span></div>
+        <div class="swatch" style="background:#2A5262;"><span class="swatch__hex" style="color:#fff;">#2A5262</span></div>
+        <div class="swatch" style="background:#F6F4EE;"><span class="swatch__hex" style="color:#4a4a4a;">#F6F4EE</span></div>
+        <div class="swatch" style="background:#E8B84B;"><span class="swatch__hex" style="color:#4a4a4a;">#E8B84B</span></div>
+      </div>
+      <div class="color-row">
+        <div class="color-chip"><div class="color-chip__dot" style="background:#FB513B;"></div><div class="color-chip__info"><span class="color-chip__hex">#FB513B</span><span class="color-chip__name">Sunset Orange — Primary</span></div></div>
+        <div class="color-chip"><div class="color-chip__dot" style="background:#1D3A44;"></div><div class="color-chip__info"><span class="color-chip__hex">#1D3A44</span><span class="color-chip__name">Blue Dianne — Secondary</span></div></div>
+        <div class="color-chip"><div class="color-chip__dot" style="background:#F6F4EE;"></div><div class="color-chip__info"><span class="color-chip__hex">#F6F4EE</span><span class="color-chip__name">Spring Wood — Background</span></div></div>
+        <span class="confidence confidence--confirmed">Confirmed</span>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="stat__label">Revenue</div><div class="stat__value">$500M+</div></div>
+        <div class="stat"><div class="stat__label">Active Users</div><div class="stat__value class="stat__value--muted">Not disclosed</div></div>
+        <div class="stat"><div class="stat__label">Model</div><div class="stat__value">Subscription</div></div>
+      </div>
+      <div class="notes">
+        <div class="notes__model">High-ticket subscription · ~$70/mo · AI + human coaching</div>
+        <div class="notes__text">More of a direct-response business than product-led. $500M+ revenue with no published MAU suggests heavy paid acquisition. The warm orange on deep teal/navy creates a premium, clinical feel — less playful than Strava, more urgent than Calm.</div>
+      </div>
+    </div>
+
+    <!-- 6. MI FITNESS (XIAOMI) -->
+    <div class="card">
+      <div class="card__hero" style="background: linear-gradient(135deg, #FF6900 0%, #FF8C42 100%);">
+        <div class="card__rank">#2 by downloads · +22.9% YoY</div>
+        <div class="card__app-name" style="color:#fff;">Mi Fitness</div>
+        <div class="card__category" style="color:rgba(255,255,255,0.7);">Wearables · Activity Tracking · Xiaomi</div>
+      </div>
+      <div class="swatches">
+        <div class="swatch" style="background:#FF6900;"><span class="swatch__hex" style="color:#fff;">#FF6900</span></div>
+        <div class="swatch" style="background:#FF8C42;"><span class="swatch__hex" style="color:#fff;">#FF8C42</span></div>
+        <div class="swatch" style="background:#1A1A1A;"><span class="swatch__hex" style="color:#fff;">#1A1A1A</span></div>
+        <div class="swatch" style="background:#F5F5F5;"><span class="swatch__hex" style="color:#888;">#F5F5F5</span></div>
+        <div class="swatch" style="background:#FFFFFF; border-top:1px solid #e5e7eb;"><span class="swatch__hex" style="color:#888;">#FFFFFF</span></div>
+      </div>
+      <div class="color-row">
+        <div class="color-chip"><div class="color-chip__dot" style="background:#FF6900;"></div><div class="color-chip__info"><span class="color-chip__hex">#FF6900</span><span class="color-chip__name">Xiaomi Orange — Primary</span></div></div>
+        <div class="color-chip"><div class="color-chip__dot" style="background:#1A1A1A;"></div><div class="color-chip__info"><span class="color-chip__hex">#1A1A1A</span><span class="color-chip__name">Near Black — Secondary</span></div></div>
+        <div class="color-chip"><div class="color-chip__dot" style="background:#F5F5F5;"></div><div class="color-chip__info"><span class="color-chip__hex">#F5F5F5</span><span class="color-chip__name">Off White — Background</span></div></div>
+        <span class="confidence confidence--confirmed">Confirmed</span>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="stat__label">Downloads (2025)</div><div class="stat__value">36.8M</div></div>
+        <div class="stat"><div class="stat__label">YoY Growth</div><div class="stat__value">+22.9%</div></div>
+        <div class="stat"><div class="stat__label">Model</div><div class="stat__value">Hardware-bundled</div></div>
+      </div>
+      <div class="notes">
+        <div class="notes__model">Free app — drives Xiaomi band/watch hardware sales</div>
+        <div class="notes__text">Downloads driven entirely by Xiaomi wearable sales, not organic health app discovery. Not a direct competitor in the coaching or nutrition space. High download count is misleading — it's a companion app, not a standalone health product.</div>
+      </div>
+    </div>
+
+    <!-- 7. HOME WORKOUT -->
+    <div class="card">
+      <div class="card__hero" style="background: linear-gradient(135deg, #E53935 0%, #FF7043 100%);">
+        <div class="card__rank">#3 by downloads (2025)</div>
+        <div class="card__app-name" style="color:#fff;">Home Workout</div>
+        <div class="card__category" style="color:rgba(255,255,255,0.7);">Fitness · No Equipment Workouts</div>
+      </div>
+      <div class="swatches">
+        <div class="swatch" style="background:#E53935;"><span class="swatch__hex" style="color:#fff;">#E53935</span></div>
+        <div class="swatch" style="background:#FF7043;"><span class="swatch__hex" style="color:#fff;">#FF7043</span></div>
+        <div class="swatch" style="background:#FFF3E0;"><span class="swatch__hex" style="color:#4a4a4a;">#FFF3E0</span></div>
+        <div class="swatch" style="background:#212121;"><span class="swatch__hex" style="color:#fff;">#212121</span></div>
+        <div class="swatch" style="background:#FFFFFF; border-top:1px solid #e5e7eb;"><span class="swatch__hex" style="color:#888;">#FFFFFF</span></div>
+      </div>
+      <div class="color-row">
+        <div class="color-chip"><div class="color-chip__dot" style="background:#E53935;"></div><div class="color-chip__info"><span class="color-chip__hex">#E53935</span><span class="color-chip__name">Red — Primary</span></div></div>
+        <div class="color-chip"><div class="color-chip__dot" style="background:#FF7043;"></div><div class="color-chip__info"><span class="color-chip__hex">#FF7043</span><span class="color-chip__name">Deep Orange — Secondary</span></div></div>
+        <div class="color-chip"><div class="color-chip__dot" style="background:#212121;"></div><div class="color-chip__info"><span class="color-chip__hex">#212121</span><span class="color-chip__name">Dark — Text</span></div></div>
+        <span class="confidence confidence--approx">Approx</span>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="stat__label">Downloads (2025)</div><div class="stat__value">27M</div></div>
+        <div class="stat"><div class="stat__label">YoY Growth</div><div class="stat__value">−16.7%</div></div>
+        <div class="stat"><div class="stat__label">Model</div><div class="stat__value">Freemium</div></div>
+      </div>
+      <div class="notes">
+        <div class="notes__model">Free with in-app purchases · Premium plans</div>
+        <div class="notes__text">Declining downloads despite high install base. Targets users who want structured workouts without gym access. Red/orange palette is energetic and generic — common across workout apps. No standout brand differentiation.</div>
+      </div>
+    </div>
+
+    <!-- 8. CALM -->
+    <div class="card">
+      <div class="card__hero" style="background: linear-gradient(135deg, #213A6E 0%, #4B7BE5 50%, #5BA8E5 100%);">
+        <div class="card__rank">Mental health · Top 5 globally</div>
+        <div class="card__app-name" style="color:#fff;">Calm</div>
+        <div class="card__category" style="color:rgba(255,255,255,0.7);">Mental Wellness · Sleep · Meditation</div>
+      </div>
+      <div class="swatches">
+        <div class="swatch" style="background:#213A6E;"><span class="swatch__hex" style="color:#fff;">#213A6E</span></div>
+        <div class="swatch" style="background:#4B7BE5;"><span class="swatch__hex" style="color:#fff;">#4B7BE5</span></div>
+        <div class="swatch" style="background:#5BA8E5;"><span class="swatch__hex" style="color:#fff;">#5BA8E5</span></div>
+        <div class="swatch" style="background:#A8D8EA;"><span class="swatch__hex" style="color:#4a4a4a;">#A8D8EA</span></div>
+        <div class="swatch" style="background:#EAF4FB;"><span class="swatch__hex" style="color:#4a4a4a;">#EAF4FB</span></div>
+      </div>
+      <div class="color-row">
+        <div class="color-chip"><div class="color-chip__dot" style="background:#213A6E;"></div><div class="color-chip__info"><span class="color-chip__hex">#213A6E</span><span class="color-chip__name">Cloud Burst — Primary</span></div></div>
+        <div class="color-chip"><div class="color-chip__dot" style="background:#4B7BE5;"></div><div class="color-chip__info"><span class="color-chip__hex">#4B7BE5</span><span class="color-chip__name">Havelock Blue — Secondary</span></div></div>
+        <div class="color-chip"><div class="color-chip__dot" style="background:#A8D8EA;"></div><div class="color-chip__info"><span class="color-chip__hex">#A8D8EA</span><span class="color-chip__name">Light Blue — Accent</span></div></div>
+        <span class="confidence confidence--approx">Approx · Named colors confirmed via Mobbin</span>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="stat__label">Category</div><div class="stat__value">Mental Health</div></div>
+        <div class="stat"><div class="stat__label">Market Position</div><div class="stat__value">Top 2 globally</div></div>
+        <div class="stat"><div class="stat__label">Model</div><div class="stat__value">Subscription</div></div>
+      </div>
+      <div class="notes">
+        <div class="notes__model">Freemium subscription · B2B enterprise wellness</div>
+        <div class="notes__text">Mental health apps grew 67% YoY (2025). Calm competes with Headspace on essentially identical feature sets — brand palette and content library are the differentiators. Deep blue gradient signals calm and trust without clinical coldness.</div>
+      </div>
+    </div>
+
+    <!-- 9. HEADSPACE -->
+    <div class="card">
+      <div class="card__hero" style="background: linear-gradient(135deg, #F06E1D 0%, #F58B44 100%);">
+        <div class="card__rank">Mental health · Global top 5</div>
+        <div class="card__app-name" style="color:#fff;">Headspace</div>
+        <div class="card__category" style="color:rgba(255,255,255,0.7);">Meditation · Sleep · Stress</div>
+      </div>
+      <div class="swatches">
+        <div class="swatch" style="background:#F06E1D;"><span class="swatch__hex" style="color:#fff;">#F06E1D</span></div>
+        <div class="swatch" style="background:#F58B44;"><span class="swatch__hex" style="color:#fff;">#F58B44</span></div>
+        <div class="swatch" style="background:#52B6DE;"><span class="swatch__hex" style="color:#fff;">#52B6DE</span></div>
+        <div class="swatch" style="background:#4B5161;"><span class="swatch__hex" style="color:#fff;">#4B5161</span></div>
+        <div class="swatch" style="background:#FDF5EB;"><span class="swatch__hex" style="color:#4a4a4a;">#FDF5EB</span></div>
+      </div>
+      <div class="color-row">
+        <div class="color-chip"><div class="color-chip__dot" style="background:#F06E1D;"></div><div class="color-chip__info"><span class="color-chip__hex">#F06E1D</span><span class="color-chip__name">Burnt Orange — Primary</span></div></div>
+        <div class="color-chip"><div class="color-chip__dot" style="background:#52B6DE;"></div><div class="color-chip__info"><span class="color-chip__hex">#52B6DE</span><span class="color-chip__name">Sky Blue — Secondary</span></div></div>
+        <div class="color-chip"><div class="color-chip__dot" style="background:#FDF5EB;"></div><div class="color-chip__info"><span class="color-chip__hex">#FDF5EB</span><span class="color-chip__name">Cream — Background</span></div></div>
+        <div class="color-chip"><div class="color-chip__dot" style="background:#4B5161;"></div><div class="color-chip__info"><span class="color-chip__hex">#4B5161</span><span class="color-chip__name">Slate — Text</span></div></div>
+        <span class="confidence confidence--confirmed">Confirmed</span>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="stat__label">Category</div><div class="stat__value">Meditation</div></div>
+        <div class="stat"><div class="stat__label">Mental Health Growth</div><div class="stat__value">+67% YoY</div></div>
+        <div class="stat"><div class="stat__label">Model</div><div class="stat__value">Sub + B2B</div></div>
+      </div>
+      <div class="notes">
+        <div class="notes__model">Freemium subscription · Strong B2B / employer wellness</div>
+        <div class="notes__text">The warm orange on cream is the most distinctive palette in the mental wellness category — friendly and approachable vs. Calm's clinical blue. Merged with Ginger (mental health coaching) in 2021. Now combining meditation with on-demand therapy.</div>
+      </div>
+    </div>
+
+    <!-- 10. WEIGHT LOSS FOR WOMEN -->
+    <div class="card">
+      <div class="card__hero" style="background: linear-gradient(135deg, #AD1457 0%, #E91E8C 100%);">
+        <div class="card__rank">#10 by downloads (2025)</div>
+        <div class="card__app-name" style="color:#fff;">Weight Loss for Women</div>
+        <div class="card__category" style="color:rgba(255,255,255,0.7);">Women's Fitness · Home Workout</div>
+      </div>
+      <div class="swatches">
+        <div class="swatch" style="background:#AD1457;"><span class="swatch__hex" style="color:#fff;">#AD1457</span></div>
+        <div class="swatch" style="background:#E91E8C;"><span class="swatch__hex" style="color:#fff;">#E91E8C</span></div>
+        <div class="swatch" style="background:#F8BBD0;"><span class="swatch__hex" style="color:#4a4a4a;">#F8BBD0</span></div>
+        <div class="swatch" style="background:#FCE4EC;"><span class="swatch__hex" style="color:#4a4a4a;">#FCE4EC</span></div>
+        <div class="swatch" style="background:#FFFFFF; border-top:1px solid #e5e7eb;"><span class="swatch__hex" style="color:#888;">#FFFFFF</span></div>
+      </div>
+      <div class="color-row">
+        <div class="color-chip"><div class="color-chip__dot" style="background:#AD1457;"></div><div class="color-chip__info"><span class="color-chip__hex">#AD1457</span><span class="color-chip__name">Deep Pink — Primary</span></div></div>
+        <div class="color-chip"><div class="color-chip__dot" style="background:#E91E8C;"></div><div class="color-chip__info"><span class="color-chip__hex">#E91E8C</span><span class="color-chip__name">Hot Pink — Secondary</span></div></div>
+        <div class="color-chip"><div class="color-chip__dot" style="background:#FCE4EC;"></div><div class="color-chip__info"><span class="color-chip__hex">#FCE4EC</span><span class="color-chip__name">Blush — Background</span></div></div>
+        <span class="confidence confidence--approx">Approx</span>
+      </div>
+      <div class="stats">
+        <div class="stat"><div class="stat__label">Downloads (2025)</div><div class="stat__value">18.9M</div></div>
+        <div class="stat"><div class="stat__label">YoY Growth</div><div class="stat__value">−5.1%</div></div>
+        <div class="stat"><div class="stat__label">Model</div><div class="stat__value">Freemium</div></div>
+      </div>
+      <div class="notes">
+        <div class="notes__model">Free with in-app purchase premium plans</div>
+        <div class="notes__text">Declining downloads. Targets women with home workout routines. The pink palette is the most genericised in the category — the default "women's health" visual language. Offers no differentiation against Flo (which owns purple) or broader platforms.</div>
+      </div>
+    </div>
+
+  </div><!-- end grid -->
+
+  <!-- SOURCES -->
+  <div class="sources" style="margin-top:48px;">
+    <div class="sources__title">Sources</div>
+    <div class="sources__list">
+      <a href="https://www.apptweak.com/en/reports/most-downloaded-health-fitness-apps" target="_blank">AppTweak — Most Downloaded Health & Fitness Apps 2025</a>
+      <a href="https://sensortower.com/blog/state-of-mobile-health-and-fitness-in-2025" target="_blank">Sensor Tower — State of Mobile Health & Fitness 2025</a>
+      <a href="https://www.businessofapps.com/data/health-app-market/" target="_blank">Business of Apps — Health App Market Data</a>
+      <a href="https://www.businessofapps.com/data/myfitnesspal-statistics/" target="_blank">Business of Apps — MyFitnessPal Revenue & Usage Statistics</a>
+      <a href="https://www.businessofapps.com/data/strava-statistics/" target="_blank">Business of Apps — Strava Revenue & Usage Statistics</a>
+      <a href="https://www.businessofapps.com/data/flo-statistics/" target="_blank">Business of Apps — Flo Revenue & Usage Statistics</a>
+      <a href="https://www.businessofapps.com/data/sweatcoin-statistics/" target="_blank">Business of Apps — Sweatcoin Revenue & Usage Statistics</a>
+      <a href="https://brandpalettes.com/strava-colors/" target="_blank">BrandPalettes — Strava Colors (confirmed #FC4C02)</a>
+      <a href="https://brand.noom.com/design/color" target="_blank">Noom Brand Hub — Official Color Palette</a>
+      <a href="https://www.color-hex.com/color-palette/100387" target="_blank">Color-Hex — Headspace Foundations Palette</a>
+      <a href="https://mobbin.com/colors/brand/sweatco-ltd" target="_blank">Mobbin — Sweatcoin Brand Colors (confirmed #0F002B, #F68237)</a>
+      <a href="https://www.brandcolorcode.com/xiaomi-corporation" target="_blank">BrandColorCode — Xiaomi Brand Colors (confirmed #FF6900)</a>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="doc-footer">
+    <p>Dr. D — Competitor Branding Reference v1.0 &nbsp;·&nbsp; July 2026 &nbsp;·&nbsp; Confidential</p>
+    <p>Pratik Gade / PrakritAI &nbsp;·&nbsp; July 2026</p>
+  </div>
+
+</div>
+</body>
+</html>

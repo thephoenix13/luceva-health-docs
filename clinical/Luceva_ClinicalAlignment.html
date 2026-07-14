@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dr. D — Clinical Alignment Document</title>
+<style>
+:root {
+  --forest: #0d2b1a;
+  --green:  #1b5e3b;
+  --mid:    #2e7d52;
+  --accent: #4caf7d;
+  --gold:   #c8952a;
+  --gold-l: #fdf3dc;
+  --gold-m: #e8b84b;
+  --red:    #dc2626;
+  --red-l:  #fef2f2;
+  --blue:   #1e40af;
+  --blue-l: #eff6ff;
+  --text:   #1a1a2e;
+  --muted:  #6b7280;
+  --border: #e5e7eb;
+  --surf:   #f9fafb;
+  --white:  #ffffff;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', system-ui, sans-serif; background: #fafaf7; color: var(--text); font-size: 14px; line-height: 1.75; }
+
+/* ── Cover ── */
+.cover { background: linear-gradient(145deg, #0d2b1a 0%, #1b5e3b 55%, #0f3d24 100%); color: white; padding: 60px 56px 48px; }
+.cover-eye { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; opacity: .5; margin-bottom: 12px; }
+.cover-title { font-size: 42px; font-weight: 900; letter-spacing: -1.5px; line-height: 1.05; margin-bottom: 8px; }
+.cover-title span { color: var(--gold-m); }
+.cover-sub { font-size: 15px; opacity: .65; max-width: 540px; line-height: 1.7; margin-bottom: 28px; }
+.cover-chips { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 28px; }
+.chip { background: rgba(200,149,42,.18); border: 1px solid rgba(200,149,42,.35); color: var(--gold-m); padding: 4px 14px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+.cover-meta { display: flex; gap: 36px; flex-wrap: wrap; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.12); }
+.cm-item .lbl { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; opacity: .45; margin-bottom: 2px; }
+.cm-item .val { font-size: 13px; font-weight: 600; }
+
+/* ── Page ── */
+.page { max-width: 980px; margin: 0 auto; padding: 52px 36px 100px; }
+
+/* ── Status badges ── */
+.status { display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: .5px; padding: 3px 10px; border-radius: 20px; vertical-align: middle; margin-left: 8px; }
+.s-confirmed  { background: #d1fae5; color: #065f46; }
+.s-review     { background: var(--gold-l); color: #78350f; }
+.s-draft      { background: var(--blue-l); color: var(--blue); }
+.s-open       { background: var(--red-l); color: var(--red); }
+
+/* ── Section headings ── */
+.sec-label { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 2.5px; color: var(--gold); margin-bottom: 8px; display: block; }
+.sec-title { font-size: 22px; font-weight: 800; color: var(--forest); margin-bottom: 8px; }
+.sec-intro { font-size: 13.5px; color: var(--muted); line-height: 1.75; max-width: 68ch; margin-bottom: 24px; }
+
+.sec-block { margin-bottom: 56px; }
+
+hr.rule { border: none; border-top: 1px solid var(--border); margin: 48px 0; }
+
+/* ── Callouts ── */
+.callout { border-left: 3px solid var(--gold); background: var(--gold-l); padding: 14px 18px; font-size: 13px; color: #78350f; line-height: 1.7; margin: 16px 0; }
+.callout-blue { border-left-color: #60a5fa; background: var(--blue-l); color: #1e3a8a; }
+.callout-green { border-left-color: var(--accent); background: #f0fdf4; color: #14532d; }
+
+/* ── Pillar grid ── */
+.pillar-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin: 20px 0; }
+.pillar-card { border: 1px solid var(--border); background: var(--white); padding: 18px 14px; text-align: center; }
+.pillar-icon { font-size: 26px; margin-bottom: 8px; }
+.pillar-name { font-size: 13px; font-weight: 800; color: var(--forest); margin-bottom: 4px; }
+.pillar-desc { font-size: 11px; color: var(--muted); line-height: 1.55; }
+.pillar-tags { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; margin-top: 8px; }
+.pillar-tag { background: var(--gold-l); color: var(--gold); font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 10px; }
+
+/* ── Module overview table ── */
+.mod-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 20px 0; }
+.mod-table th { text-align: left; padding: 9px 14px; background: var(--forest); color: white; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; }
+.mod-table td { padding: 11px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.mod-table tr:last-child td { border-bottom: none; }
+.mod-table td:first-child { font-weight: 700; color: var(--forest); white-space: nowrap; }
+.mod-num { display: inline-block; background: var(--forest); color: white; font-size: 10px; font-weight: 800; padding: 2px 7px; margin-right: 6px; }
+
+/* ── Module question blocks ── */
+.mod-block { border: 1px solid var(--border); margin-bottom: 28px; overflow: hidden; }
+.mod-header { background: var(--forest); color: white; padding: 16px 22px; display: flex; align-items: center; gap: 14px; }
+.mod-header-num { font-size: 22px; font-weight: 900; opacity: .3; line-height: 1; min-width: 36px; }
+.mod-header-info { flex: 1; }
+.mod-header-label { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; opacity: .5; margin-bottom: 3px; }
+.mod-header-title { font-size: 16px; font-weight: 800; }
+.mod-header-count { font-size: 11px; opacity: .55; margin-top: 2px; }
+.mod-body { padding: 0; }
+
+/* ── Question table ── */
+.q-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.q-table th { text-align: left; padding: 8px 14px; background: var(--surf); color: var(--muted); font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; border-bottom: 1px solid var(--border); }
+.q-table td { padding: 11px 14px; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.6; }
+.q-table tr:last-child td { border-bottom: none; }
+.q-table td:first-child { width: 30px; font-size: 11px; font-weight: 800; color: var(--muted); text-align: center; }
+.q-text { color: var(--text); }
+.q-note { font-size: 11px; color: var(--muted); margin-top: 4px; font-style: italic; }
+.q-type { font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 10px; white-space: nowrap; }
+.qt-scale  { background: #ede9fe; color: #5b21b6; }
+.qt-single { background: #dbeafe; color: #1e40af; }
+.qt-multi  { background: #d1fae5; color: #065f46; }
+.qt-text   { background: #f3f4f6; color: #374151; }
+.qt-yn     { background: var(--gold-l); color: #78350f; }
+.q-confirm { width: 180px; }
+.confirm-box { border: 1px solid var(--border); background: #fff8e7; min-height: 36px; padding: 6px 8px; font-size: 11px; color: var(--muted); font-style: italic; }
+
+/* ── Plan rules ── */
+.rules-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+.rule-card { border: 1px solid var(--border); overflow: hidden; }
+.rule-pillar { background: var(--forest); color: white; padding: 10px 16px; font-size: 12px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+.rule-pillar-icon { font-size: 16px; }
+.rule-body { padding: 0; }
+.rule-row { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--border); }
+.rule-row:last-child { border-bottom: none; }
+.rule-cell { padding: 10px 12px; font-size: 12px; line-height: 1.55; }
+.rule-cell:first-child { border-right: 1px solid var(--border); background: var(--surf); color: var(--muted); font-style: italic; }
+.rule-cell:last-child { color: var(--text); background: #fff8e7; font-size: 11px; color: var(--muted); font-style: italic; }
+.rule-head { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 2px solid var(--border); }
+.rule-head div { padding: 7px 12px; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .8px; color: var(--muted); background: var(--surf); }
+.rule-head div:first-child { border-right: 1px solid var(--border); }
+
+/* ── Daily check-in ── */
+.checkin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 16px; }
+.checkin-card { border: 1px solid var(--border); overflow: hidden; }
+.checkin-header { padding: 12px 18px; color: white; font-size: 13px; font-weight: 800; }
+.ch-morning { background: var(--forest); }
+.ch-evening { background: #92400e; }
+.checkin-body { padding: 0; }
+.ci-row { display: grid; grid-template-columns: 120px 1fr 100px; align-items: start; border-bottom: 1px solid var(--border); font-size: 12px; }
+.ci-row:last-child { border-bottom: none; }
+.ci-label { padding: 10px 12px; font-weight: 700; color: var(--forest); background: var(--surf); border-right: 1px solid var(--border); }
+.ci-desc { padding: 10px 12px; color: var(--muted); }
+.ci-scale { padding: 10px 12px; font-size: 11px; color: var(--muted); border-left: 1px solid var(--border); font-style: italic; }
+
+/* ── Score table ── */
+.score-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 16px; }
+.score-table th { text-align: left; padding: 8px 14px; background: var(--forest); color: white; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; }
+.score-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.score-table tr:last-child td { border-bottom: none; }
+.score-table td:first-child { font-weight: 700; color: var(--forest); width: 120px; }
+.fill-box { border: 1px solid var(--border); background: #fff8e7; min-height: 30px; padding: 5px 8px; font-size: 11px; color: var(--muted); font-style: italic; }
+
+/* ── GLP-1 ── */
+.glp-q { border: 1px solid var(--border); margin-bottom: 10px; overflow: hidden; }
+.glp-q-num { background: #92400e; color: white; padding: 8px 14px; font-size: 11px; font-weight: 800; display: flex; justify-content: space-between; align-items: center; }
+.glp-q-body { padding: 12px 14px; display: grid; grid-template-columns: 1fr 200px; gap: 16px; }
+.glp-q-text { font-size: 13px; color: var(--text); }
+.glp-q-note { font-size: 11px; color: var(--muted); margin-top: 4px; font-style: italic; }
+
+/* ── Content plan ── */
+.content-table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin-top: 16px; }
+.content-table th { text-align: left; padding: 8px 14px; background: var(--forest); color: white; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .8px; }
+.content-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; font-size: 12.5px; }
+.content-table tr:last-child td { border-bottom: none; }
+.content-table td:first-child { font-weight: 700; color: var(--forest); white-space: nowrap; }
+
+/* ── Footer ── */
+.doc-footer { margin-top: 80px; padding-top: 20px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; }
+.doc-footer p { font-size: 11px; color: #c4beb5; }
+
+.legend { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 28px; padding: 12px 16px; border: 1px solid var(--border); background: var(--white); font-size: 12px; align-items: center; }
+.legend-label { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-right: 4px; }
+
+@media (max-width: 700px) {
+  .pillar-grid { grid-template-columns: 1fr 1fr; }
+  .rules-grid, .checkin-grid { grid-template-columns: 1fr; }
+  .q-confirm { display: none; }
+  .glp-q-body { grid-template-columns: 1fr; }
+}
+@media print {
+  .cover { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-eye">Clinical Alignment Document &nbsp;·&nbsp; Working Draft &nbsp;·&nbsp; July 2026</div>
+  <div class="cover-title">Dr. <span>D</span><br/>Clinical &amp; Product Alignment</div>
+  <div class="cover-sub">A working document for Dr. Deshmukh and the product team to finalise — question text, clinical flags, plan rules, daily inputs, and scoring logic before build begins.</div>
+  <div class="cover-chips">
+    <span class="chip">8 Assessment Modules</span>
+    <span class="chip">~70 Questions</span>
+    <span class="chip">5 Wellness Pillars</span>
+    <span class="chip">Plan Rules</span>
+    <span class="chip">Clinical Flags</span>
+  </div>
+  <div class="cover-meta">
+    <div class="cm-item"><div class="lbl">Document Type</div><div class="val">Clinical Alignment — Working Draft</div></div>
+    <div class="cm-item"><div class="lbl">Version</div><div class="val">v1.0 · July 2026</div></div>
+    <div class="cm-item"><div class="lbl">Clinical Lead</div><div class="val">Dr. Prashant Deshmukh</div></div>
+    <div class="cm-item"><div class="lbl">Product Lead</div><div class="val">Pratik Gade / PrakritAI</div></div>
+    <div class="cm-item"><div class="lbl">Status</div><div class="val">Awaiting Dr. D Review</div></div>
+  </div>
+</div>
+
+<div class="page">
+
+<!-- STATUS LEGEND -->
+<div class="legend">
+  <span class="legend-label">Status key:</span>
+  <span class="status s-confirmed">Confirmed</span> <span style="font-size:12px;color:var(--muted)">Decided, no input needed</span>
+  <span class="status s-review" style="margin-left:12px;">Needs Review</span> <span style="font-size:12px;color:var(--muted)">Draft shown — please confirm or edit</span>
+  <span class="status s-open" style="margin-left:12px;">Open</span> <span style="font-size:12px;color:var(--muted)">Blank — Dr. D input required</span>
+</div>
+
+
+<!-- ── SECTION 1: PILLARS ── -->
+<div class="sec-block">
+  <span class="sec-label">01 &nbsp;·&nbsp; The 5 Wellness Pillars</span>
+  <h2 class="sec-title">What Dr. D tracks and coaches across. <span class="status s-review">Needs Review</span></h2>
+  <p class="sec-intro">The five pillars are the core of the product. Every assessment module, daily check-in input, pillar score, and coaching message maps back to one or more of these. Please confirm the pillar names, what each covers, and whether any overlap or dependency is missing.</p>
+
+  <div class="pillar-grid">
+    <div class="pillar-card">
+      <div class="pillar-icon">⚖️</div>
+      <div class="pillar-name">Weight</div>
+      <div class="pillar-desc">BMI, body composition, visceral fat risk, goal weight tracking</div>
+      <div class="pillar-tags"><span class="pillar-tag">BMI</span><span class="pillar-tag">Waist</span><span class="pillar-tag">Goal</span></div>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-icon">🍽️</div>
+      <div class="pillar-name">Nutrition</div>
+      <div class="pillar-desc">Caloric targets, macros, meal timing, eating behaviour patterns</div>
+      <div class="pillar-tags"><span class="pillar-tag">Macros</span><span class="pillar-tag">Timing</span><span class="pillar-tag">Habits</span></div>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-icon">🏃</div>
+      <div class="pillar-name">Movement</div>
+      <div class="pillar-desc">Activity level, joint-safe exercise prescription, steps, strength</div>
+      <div class="pillar-tags"><span class="pillar-tag">Steps</span><span class="pillar-tag">Exercise</span><span class="pillar-tag">Joints</span></div>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-icon">😴</div>
+      <div class="pillar-name">Sleep</div>
+      <div class="pillar-desc">Hours, quality, OSA risk, sleep hygiene coaching</div>
+      <div class="pillar-tags"><span class="pillar-tag">Quality</span><span class="pillar-tag">OSA</span><span class="pillar-tag">Hygiene</span></div>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-icon">🧠</div>
+      <div class="pillar-name">Mind</div>
+      <div class="pillar-desc">Stress, mood, emotional eating, self-efficacy, mental wellness</div>
+      <div class="pillar-tags"><span class="pillar-tag">Stress</span><span class="pillar-tag">Mood</span><span class="pillar-tag">Emotional eating</span></div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>Dr. D to confirm:</strong> Are these 5 pillar names final? Are there specific sub-domains you'd add or remove under any pillar? Is there a sixth pillar we should consider (e.g. Gut Health / Hormones)?
+  </div>
+</div>
+
+<hr class="rule"/>
+
+
+<!-- ── SECTION 2: MODULE OVERVIEW ── -->
+<div class="sec-block">
+  <span class="sec-label">02 &nbsp;·&nbsp; Assessment Module Overview</span>
+  <h2 class="sec-title">8 modules, ~70 questions. <span class="status s-review">Needs Review</span></h2>
+  <p class="sec-intro">The onboarding assessment runs across 8 modules shown as short sections with a progress bar. The question counts below are drafts — Dr. D should confirm whether each module is the right length and has the right scope.</p>
+
+  <table class="mod-table">
+    <thead>
+      <tr><th>#</th><th>Module</th><th>Domains Covered</th><th>Draft Q Count</th><th>Pillar(s)</th><th>Dr. D Confirms?</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="mod-num">M1</span></td>
+        <td>About You</td>
+        <td>Age, gender, height, weight, occupation, primary goal, motivation</td>
+        <td>8</td>
+        <td>All</td>
+        <td><div class="fill-box">Confirmed / changes:</div></td>
+      </tr>
+      <tr>
+        <td><span class="mod-num">M2</span></td>
+        <td>Weight History</td>
+        <td>Highest/lowest adult weight, weight pattern, triggers, past attempts</td>
+        <td>6</td>
+        <td>Weight</td>
+        <td><div class="fill-box">Confirmed / changes:</div></td>
+      </tr>
+      <tr>
+        <td><span class="mod-num">M3</span></td>
+        <td>Medical Background</td>
+        <td>Comorbidities, medications, family history, reproductive health, substance use</td>
+        <td>10</td>
+        <td>All</td>
+        <td><div class="fill-box">Confirmed / changes:</div></td>
+      </tr>
+      <tr>
+        <td><span class="mod-num">M4</span></td>
+        <td>Nutrition &amp; Eating</td>
+        <td>Meal patterns, food quality, eating behaviours, cravings, hydration, dietary type</td>
+        <td>14</td>
+        <td>Nutrition</td>
+        <td><div class="fill-box">Confirmed / changes:</div></td>
+      </tr>
+      <tr>
+        <td><span class="mod-num">M5</span></td>
+        <td>Movement &amp; Body</td>
+        <td>Activity level, exercise type/frequency, joint pain, steps, sitting time</td>
+        <td>10</td>
+        <td>Movement</td>
+        <td><div class="fill-box">Confirmed / changes:</div></td>
+      </tr>
+      <tr>
+        <td><span class="mod-num">M6</span></td>
+        <td>Sleep &amp; Stress</td>
+        <td>Sleep hours, quality, OSA risk, stress level, stressors, coping</td>
+        <td>8</td>
+        <td>Sleep · Mind</td>
+        <td><div class="fill-box">Confirmed / changes:</div></td>
+      </tr>
+      <tr>
+        <td><span class="mod-num">M7</span></td>
+        <td>Mind &amp; Mood</td>
+        <td>PHQ-2 screen, emotional eating, self-efficacy, motivation, support system</td>
+        <td>8</td>
+        <td>Mind</td>
+        <td><div class="fill-box">Confirmed / changes:</div></td>
+      </tr>
+      <tr>
+        <td><span class="mod-num">M8</span></td>
+        <td>Goals &amp; Readiness</td>
+        <td>Target weight, timeline, readiness score, time commitment, success definition</td>
+        <td>6</td>
+        <td>All</td>
+        <td><div class="fill-box">Confirmed / changes:</div></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <strong>Dr. D to confirm:</strong> Is the module sequence right (M1 → M8)? Should Medical Background come earlier? Should Sleep &amp; Stress be split into two modules? Should Reproductive Health (PCOS, hormones) be a standalone module?
+  </div>
+</div>
+
+<hr class="rule"/>
+
+
+<!-- ── SECTION 3: QUESTIONS ── -->
+<div class="sec-block">
+  <span class="sec-label">03 &nbsp;·&nbsp; Question-by-Question Draft</span>
+  <h2 class="sec-title">Draft questions for each module. <span class="status s-review">Needs Review</span></h2>
+  <p class="sec-intro">All questions below are drafts in patient-friendly language. For each question, please confirm: (a) the text is clinically accurate, (b) the answer type and options are right, (c) anything to add or remove. The "Dr. D Note" column is for annotations.</p>
+
+  <!-- M1 -->
+  <div class="mod-block">
+    <div class="mod-header">
+      <div class="mod-header-num">01</div>
+      <div class="mod-header-info">
+        <div class="mod-header-label">Module 1</div>
+        <div class="mod-header-title">About You</div>
+        <div class="mod-header-count">8 questions &nbsp;·&nbsp; ~2 min &nbsp;·&nbsp; Captures: demographics, goal, motivation</div>
+      </div>
+    </div>
+    <div class="mod-body">
+      <table class="q-table">
+        <thead><tr><th>#</th><th>Draft Question Text</th><th>Type</th><th>Options / Scale</th><th class="q-confirm">Dr. D Note</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td class="q-text">What is your date of birth?<div class="q-note">Used to calculate age for BMI interpretation and risk stratification.</div></td>
+            <td><span class="q-type qt-text">Date</span></td>
+            <td style="font-size:12px;color:var(--muted)">Date picker (DD/MM/YYYY)</td>
+            <td><div class="confirm-box"></div></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td class="q-text">What is your biological sex?<div class="q-note">Used for BMI norms, caloric targets, hormonal context. Show reassurance: "Used only for health calculations."</div></td>
+            <td><span class="q-type qt-single">Single</span></td>
+            <td style="font-size:12px;color:var(--muted)">Male / Female / Prefer not to say</td>
+            <td><div class="confirm-box"></div></td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td class="q-text">What is your current height and weight?<div class="q-note">BMI shown instantly after this answer as a micro-insight.</div></td>
+            <td><span class="q-type qt-text">Numeric</span></td>
+            <td style="font-size:12px;color:var(--muted)">Height (cm / ft-in toggle) + Weight (kg / lbs toggle)</td>
+            <td><div class="confirm-box"></div></td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td class="q-text">What is your occupation type?</td>
+            <td><span class="q-type qt-single">Single</span></td>
+            <td style="font-size:12px;color:var(--muted)">Desk job / Field/on-feet work / Irregular hours / Homemaker / Student / Retired</td>
+            <td><div class="confirm-box"></div></td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td class="q-text">What is your main health goal?</td>
+            <td><span class="q-type qt-single">Single</span></td>
+            <td style="font-size:12px;color:var(--muted)">Lose weight / Manage a health condition / Build fitness / Sleep better / Reduce stress / Feel more energetic / Overall wellbeing</td>
+            <td><div class="confirm-box"></div></td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td class="q-text">How long have you been working on this goal?</td>
+            <td><span class="q-type qt-single">Single</span></td>
+            <td style="font-size:12px;color:var(--muted)">Just starting / A few months / 1–2 years / More than 2 years</td>
+            <td><div class="confirm-box"></div></td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td class="q-text">Where are you based? (City)</td>
+            <td><span class="q-type qt-text">Text</span></td>
+            <td style="font-size:12px;color:var(--muted)">Free text (city name) — used for localised meal suggestions</td>
+            <td><div class="confirm-box"></div></td>
+          </tr>
+          <tr>
+            <td>8</td>
+            <td class="q-text">What is motivating you to start now?<div class="q-note">Open text — used to personalise early AI coach messaging. Example: "A wedding in 3 months" → coach references this.</div></td>
+            <td><span class="q-type qt-text">Text</span></td>
+            <td style="font-size:12px;color:var(--muted)">Free text (optional, 200 char max)</td>
+            <td><div class="confirm-box"></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- M2 -->
+  <div class="mod-block">
+    <div class="mod-header">
+      <div class="mod-header-num">02</div>
+      <div class="mod-header-info">
+        <div class="mod-header-label">Module 2</div>
+        <div class="mod-header-title">Weight History</div>
+        <div class="mod-header-count">6 questions &nbsp;·&nbsp; ~2 min &nbsp;·&nbsp; Captures: weight pattern, triggers, past attempts</div>
+      </div>
+    </div>
+    <div class="mod-body">
+      <table class="q-table">
+        <thead><tr><th>#</th><th>Draft Question Text</th><th>Type</th><th>Options / Scale</th><th class="q-confirm">Dr. D Note</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td class="q-text">What is the highest weight you have reached as an adult?</td>
+            <td><span class="q-type qt-text">Numeric</span></td>
+            <td style="font-size:12px;color:var(--muted)">kg / lbs toggle</td>
+            <td><div class="confirm-box"></div></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td class="q-text">How would you describe your weight pattern over the past 3 years?</td>
+            <td><span class="q-type qt-single">Single</span></td>
+            <td style="font-size:12px;color:var(--muted)">Gradually increasing / Yo-yo (up and down) / Fairly stable / Gradually decreasing</td>
+            <td><div class="confirm-box"></div></td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td class="q-text">When do you tend to gain weight most? (Select all that apply)</td>
+            <td><span class="q-type qt-multi">Multi</span></td>
+            <td style="font-size:12px;color:var(--muted)">During stress / During festivals/holidays / After illness / After stopping exercise / When working long hours / No clear pattern</td>
+            <td><div class="confirm-box"></div></td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td class="q-text">Have you tried any weight management programme before?</td>
+            <td><span class="q-type qt-yn">Yes/No</span></td>
+            <td style="font-size:12px;color:var(--muted)">Yes → follow-up: Which ones? (Diet / Gym / App / Doctor-supervised / Surgery) · No</td>
+            <td><div class="confirm-box"></div></td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td class="q-text">What typically got in the way of sticking to past efforts?</td>
+            <td><span class="q-type qt-multi">Multi</span></td>
+            <td style="font-size:12px;color:var(--muted)">Too restrictive / Didn't see results / Life got in the way / Too expensive / Lack of support / Never tried / Other</td>
+            <td><div class="confirm-box"></div></td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td class="q-text">At what weight do you feel your best?<div class="q-note">Used to set the initial goal weight if user hasn't specified one explicitly.</div></td>
+            <td><span class="q-type qt-text">Numeric</span></td>
+            <td style="font-size:12px;color:var(--muted)">kg / lbs toggle (optional)</td>
+            <td><div class="confirm-box"></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- M3 -->
+  <div class="mod-block">
+    <div class="mod-header">
+      <div class="mod-header-num">03</div>
+      <div class="mod-header-info">
+        <div class="mod-header-label">Module 3</div>
+        <div class="mod-header-title">Medical Background</div>
+        <div class="mod-header-count">10 questions &nbsp;·&nbsp; ~3 min &nbsp;·&nbsp; Captures: comorbidities, meds, family history, reproductive health</div>
+      </div>
+    </div>
+    <div class="mod-body">
+      <div class="callout callout-blue" style="margin: 0; border-radius: 0; border-left: none; border-top: none; border-right: none; border-bottom: 1px solid var(--border);">
+        <strong>Note:</strong> This module shows a consent notice before it begins: "This section is completely private. Your answers help us build your personalised health plan — nothing is shared with anyone without your permission."
+      </div>
+      <table class="q-table">
+        <thead><tr><th>#</th><th>Draft Question Text</th><th>Type</th><th>Options / Scale</th><th class="q-confirm">Dr. D Note</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td class="q-text">Do you currently have any of the following conditions? (Select all that apply)</td>
+            <td><span class="q-type qt-multi">Multi</span></td>
+            <td style="font-size:12px;color:var(--muted)">Type 2 diabetes / Pre-diabetes / Hypertension / PCOS / Thyroid disorder (hypo/hyper) / High cholesterol / Fatty liver / Sleep apnoea / None of the above</td>
+            <td><div class="confirm-box"></div></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td class="q-text">Are you currently taking any medications or supplements regularly?<div class="q-note">If yes: free text entry. Used to flag potential interactions and adjust coaching.</div></td>
+            <td><span class="q-type qt-yn">Yes/No</span></td>
+            <td style="font-size:12px;color:var(--muted)">Yes → text field (medication names) · No</td>
+            <td><div class="confirm-box"></div></td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td class="q-text">Do you have any joint pain, injury, or physical condition that limits your movement?</td>
+            <td><span class="q-type qt-yn">Yes/No</span></td>
+            <td style="font-size:12px;color:var(--muted)">Yes → which joints? (Knee / Hip / Back / Shoulder / Other) · No</td>
+            <td><div class="confirm-box"></div></td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td class="q-text">Do you have any known food allergies or intolerances?</td>
+            <td><span class="q-type qt-multi">Multi</span></td>
+            <td style="font-size:12px;color:var(--muted)">Lactose / Gluten / Nuts / Eggs / Soy / None / Other (text)</td>
+            <td><div class="confirm-box"></div></td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td class="q-text">Have you had any bariatric or weight-related surgery?</td>
+            <td><span class="q-type qt-single">Single</span></td>
+            <td style="font-size:12px;color:var(--muted)">No / Sleeve gastrectomy / Gastric bypass / Lap band / Other</td>
+            <td><div class="confirm-box"></div></td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td class="q-text">Is there a family history of any of the following? (Select all that apply)</td>
+            <td><span class="q-type qt-multi">Multi</span></td>
+            <td style="font-size:12px;color:var(--muted)">Type 2 diabetes / Heart disease / Obesity / Hypertension / Cancer / None / Not sure</td>
+            <td><div class="confirm-box"></div></td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td class="q-text"><em>(For women only)</em> Are you currently pregnant, breastfeeding, or trying to conceive?<div class="q-note">If yes, plan adjusts significantly — caloric deficit contraindicated.</div></td>
+            <td><span class="q-type qt-single">Single</span></td>
+            <td style="font-size:12px;color:var(--muted)">Yes, pregnant / Yes, breastfeeding / Trying to conceive / No / Not applicable</td>
+            <td><div class="confirm-box"></div></td>
+          </tr>
+          <tr>
+            <td>8</td>
+            <td class="q-text"><em>(For women only)</em> Do you have irregular periods or have you been diagnosed with PCOS?<div class="q-note">Triggers PCOS-specific coaching track and content feed.</div></td>
+            <td><span class="q-type qt-single">Single</span></td>
+            <td style="font-size:12px;color:var(--muted)">Yes, diagnosed PCOS / Irregular periods, undiagnosed / Regular periods / Not applicable</td>
+            <td><div class="confirm-box"></div></td>
+          </tr>
+          <tr>
+            <td>9</td>
+            <td class="q-text">Do you smoke or use tobacco?</td>
+            <td><span class="q-type qt-single">Single</span></td>
+            <td style="font-size:12px;color:var(--muted)">No / Occasionally / Daily (fewer than 10/day) / Daily (10 or more/day) / Used to, quit</td>
+            <td><div class="confirm-box"></div></td>
+          </tr>
+          <tr>
+            <td>10</td>
+            <td class="q-text">How much alcohol do you consume in a typical week?</td>
+            <td><span class="q-type qt-single">Single</span></td>
+            <td style="font-size:12px;color:var(--muted)">None / 1–2 drinks / 3–7 drinks / 8–14 drinks / More than 14 drinks</td>
+            <td><div class="confirm-box"></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- M4 -->
+  <div class="mod-block">
+    <div class="mod-header">
+      <div class="mod-header-num">04</div>
+      <div class="mod-header-info">
+        <div class="mod-header-label">Module 4</div>
+        <div class="mod-header-title">Nutrition &amp; Eating</div>
+        <div class="mod-header-count">14 questions &nbsp;·&nbsp; ~4 min &nbsp;·&nbsp; Captures: meal patterns, food quality, eating behaviours, triggers</div>
+      </div>
+    </div>
+    <div class="mod-body">
+      <table class="q-table">
+        <thead><tr><th>#</th><th>Draft Question Text</th><th>Type</th><th>Options / Scale</th><th class="q-confirm">Dr. D Note</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td class="q-text">How many meals do you eat per day (including snacks)?</td><td><span class="q-type qt-single">Single</span></td><td style="font-size:12px;color:var(--muted)">1 / 2 / 3 / 4+ / Varies a lot</td><td><div class="confirm-box"></div></td></tr>
+          <tr><td>2</td><td class="q-text">What time do you typically have your first meal of the day?</td><td><span class="q-type qt-single">Single</span></td><td style="font-size:12px;color:var(--muted)">Before 8 AM / 8–10 AM / 10 AM–12 PM / After 12 PM / I skip breakfast most days</td><td><div class="confirm-box"></div></td></tr>
+          <tr><td>3</td><td class="q-text">What time do you typically have your last meal?</td><td><span class="q-type qt-single">Single</span></td><td style="font-size:12px;color:var(--muted)">Before 7 PM / 7–8 PM / 8–9 PM / After 9 PM / Very inconsistent</td><td><div class="confirm-box"></div></td></tr>
+          <tr><td>4</td><td class="q-text">How often do you eat outside or order in?</td><td><span class="q-type qt-single">Single</span></td><td style="font-size:12px;color:var(--muted)">Rarely (1–2x/week) / Occasionally (3–4x/week) / Most meals / Almost all meals</td><td><div class="confirm-box"></div></td></tr>
+          <tr><td>5</td><td class="q-text">How would you describe your overall diet quality?</td><td><span class="q-type qt-scale">Scale</span></td><td style="font-size:12px;color:var(--muted)">1 (Very poor — lots of processed, fried, or fast food) → 5 (Very healthy — mostly home-cooked, balanced meals)</td><td><div class="confirm-box"></div></td></tr>
+          <tr><td>6</td><td class="q-text">Do you follow a specific diet or eating pattern?</td><td><span class="q-type qt-single">Single</span></td><td style="font-size:12px;color:var(--muted)">No specific diet / Vegetarian / Vegan / Jain / Keto/Low carb / Intermittent fasting / Doctor-prescribed diet / Other</td><td><div class="confirm-box"></div></td></tr>
+          <tr><td>7</td><td class="q-text">Do you experience strong food cravings? If so, what kind?</td><td><span class="q-type qt-multi">Multi</span></td><td style="font-size:12px;color:var(--muted)">Sweet / Salty/fried / Carbs (bread, rice) / Late-night snacking / No significant cravings</td><td><div class="confirm-box"></div></td></tr>
+          <tr><td>8</td><td class="q-text">Do you eat when you're not physically hungry? (e.g. out of boredom, stress, habit)</td><td><span class="q-type qt-scale">Scale</span></td><td style="font-size:12px;color:var(--muted)">1 (Rarely) → 5 (Almost daily)</td><td><div class="confirm-box"></div></td></tr>
+          <tr><td>9</td><td class="q-text">Do you eat differently when you're stressed, anxious, or upset?</td><td><span class="q-type qt-single">Single</span></td><td style="font-size:12px;color:var(--muted)">I eat more / I eat less / I eat the same / It depends</td><td><div class="confirm-box"></div></td></tr>
+          <tr><td>10</td><td class="q-text">How much water do you drink per day?</td><td><span class="q-type qt-single">Single</span></td><td style="font-size:12px;color:var(--muted)">Fewer than 4 glasses / 4–6 glasses / 7–8 glasses / More than 8 glasses</td><td><div class="confirm-box"></div></td></tr>
+          <tr><td>11</td><td class="q-text">How often do you drink sugary beverages? (sodas, packaged juices, chai with sugar, etc.)</td><td><span class="q-type qt-single">Single</span></td><td style="font-size:12px;color:var(--muted)">Rarely / 1–2x/week / Most days / Multiple times per day</td><td><div class="confirm-box"></div></td></tr>
+          <tr><td>12</td><td class="q-text">Do you regularly experience bloating, acidity, or digestive discomfort?</td><td><span class="q-type qt-scale">Scale</span></td><td style="font-size:12px;color:var(--muted)">1 (Never) → 5 (Almost daily)</td><td><div class="confirm-box"></div></td></tr>
+          <tr><td>13</td><td class="q-text">Do you currently take any dietary supplements?</td><td><span class="q-type qt-multi">Multi</span></td><td style="font-size:12px;color:var(--muted)">Multivitamin / Vitamin D / Protein powder / Omega-3 / Iron / B12 / None / Other</td><td><div class="confirm-box"></div></td></tr>
+          <tr><td>14</td><td class="q-text">How often do you eat a proper sit-down breakfast?<div class="q-note">Breakfast timing is clinically linked to PCOS and metabolic outcomes. Key signal for the plan.</div></td><td><span class="q-type qt-single">Single</span></td><td style="font-size:12px;color:var(--muted)">Every day / Most days / Occasionally / Almost never</td><td><div class="confirm-box"></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- M5 -->
+  <div class="mod-block">
+    <div class="mod-header">
+      <div class="mod-header-num">05</div>
+      <div class="mod-header-info">
+        <div class="mod-header-label">Module 5</div>
+        <div class="mod-header-title">Movement &amp; Body</div>
+        <div class="mod-header-count">10 questions &nbsp;·&nbsp; ~3 min &nbsp;·&nbsp; Captures: activity level, exercise habits, joint limitations</div>
+      </div>
+    </div>
+    <div class="mod-body">
+      <table class="q-table">
+        <thead><tr><th>#</th><th>Draft Question Text</th><th>Type</th><th>Options / Scale</th><th class="q-confirm">Dr. D Note</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td class="q-text">How would you describe your overall activity level right now?</td><td><span class="q-type qt-single">Single</span></td><td style="font-size:12px;color:var(--muted)">Mostly sedentary (desk, car, couch) / Lightly active (short walks, some movement) / Moderately active (exercise 2–3x/week) / Very active (daily exercise or physical job)</td><td><div class="confirm-box"></div></td></tr>
+          <tr><td>2</td><td class="q-text">Do you have a regular exercise routine at the moment?</td><td><span class="q-type qt-yn">Yes/No</span></td><td style="font-size:12px;color:var(--muted)">Yes / No / I used to but stopped</td><td><div class="confirm-box"></div></td></tr>
+          <tr><td>3</td><td class="q-text">What types of exercise do you do or enjoy? (Select all that apply)</td><td><span class="q-type qt-multi">Multi</span></td><td style="font-size:12px;color:var(--muted)">Walking / Running / Cycling / Swimming / Yoga / Weight training / Sports / None currently</td><td><div class="confirm-box"></div></td></tr>
+          <tr><td>4</td><td class="q-text">How many days per week do you exercise?</td><td><span class="q-type qt-single">Single</span></td><td style="font-size:12px;color:var(--muted)">0 / 1–2 / 3–4 / 5+ / Varies</td><td><div class="confirm-box"></div></td></tr>
+          <tr><td>5</td><td class="q-text">How long is a typical exercise session?</td><td><span class="q-type qt-single">Single</span></td><td style="font-size:12px;color:var(--muted)">Less than 20 min / 20–30 min / 30–45 min / 45–60 min / Over 60 min / I don't exercise regularly</td><td><div class="confirm-box"></div></td></tr>
+          <tr><td>6</td><td class="q-text">Do you have joint pain, injury, or any physical limitation we should know about?<div class="q-note">Triggers joint-safe exercise modifications in the plan. Key for post-bariatric users too.</div></td><td><span class="q-type qt-multi">Multi</span></td><td style="font-size:12px;color:var(--muted)">Knee pain / Hip pain / Lower back pain / Shoulder issue / Post-surgical restriction / None</td><td><div class="confirm-box"></div></td></tr>
+          <tr><td>7</td><td class="q-text">Roughly how many steps do you take per day?</td><td><span class="q-type qt-single">Single</span></td><td style="font-size:12px;color:var(--muted)">Fewer than 3,000 / 3,000–6,000 / 6,000–10,000 / More than 10,000 / I don't track steps</td><td><div class="confirm-box"></div></td></tr>
+          <tr><td>8</td><td class="q-text">How many hours per day do you spend sitting (at a desk, in a car, watching TV)?</td><td><span class="q-type qt-single">Single</span></td><td style="font-size:12px;color:var(--muted)">Fewer than 4 hours / 4–6 hours / 6–8 hours / More than 8 hours</td><td><div class="confirm-box"></div></td></tr>
+          <tr><td>9</td><td class="q-text">Do you have access to a gym, park, or dedicated exercise space?</td><td><span class="q-type qt-multi">Multi</span></td><td style="font-size:12px;color:var(--muted)">Gym membership / Park or open space nearby / Exercise equipment at home / None of the above</td><td><div class="confirm-box"></div></td></tr>
+          <tr><td>10</td><td class="q-text">What has most often stopped you from exercising consistently?</td><td><span class="q-type qt-multi">Multi</span></td><td style="font-size:12px;color:var(--muted)">No time / Too tired / Pain or injury / No motivation / Don't know where to start / Nothing — I'm fairly consistent</td><td><div class="confirm-box"></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- M6 -->
+  <div class="mod-block">
+    <div class="mod-header">
+      <div class="mod-header-num">06</div>
+      <div class="mod-header-info">
+        <div class="mod-header-label">Module 6</div>
+        <div class="mod-header-title">Sleep &amp; Stress</div>
+        <div class="mod-header-count">8 questions &nbsp;·&nbsp; ~2 min &nbsp;·&nbsp; Captures: sleep quality, OSA risk, stress load, coping style</div>
+      </div>
+    </div>
+    <div class="mod-body">
+      <table class="q-table">
+        <thead><tr><th>#</th><th>Draft Question Text</th><th>Type</th><th>Options / Scale</th><th class="q-confirm">Dr. D Note</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td class="q-text">How many hours of sleep do you typically get on a weeknight?</td><td><span class="q-type qt-single">Single</span></td><td style="font-size:12px;color:var(--muted)">Fewer than 5 / 5–6 / 6–7 / 7–8 / More than 8</td><td><div class="confirm-box"></div></td></tr>
+          <tr><td>2</td><td class="q-text">How would you rate your sleep quality overall?</td><td><span class="q-type qt-scale">Scale</span></td><td style="font-size:12px;color:var(--muted)">1 (Very poor — I feel exhausted most mornings) → 5 (Excellent — I wake up rested and refreshed)</td><td><div class="confirm-box"></div></td></tr>
+          <tr><td>3</td><td class="q-text">Do you have trouble falling asleep or staying asleep?</td><td><span class="q-type qt-single">Single</span></td><td style="font-size:12px;color:var(--muted)">No issues / Trouble falling asleep / Wake up in the night / Both / Varies</td><td><div class="confirm-box"></div></td></tr>
+          <tr><td>4</td><td class="q-text">Do you snore loudly, or has anyone told you that you stop breathing during sleep?<div class="q-note">OSA screening — positive answers flag for OSA risk in the plan and may suggest specialist referral.</div></td><td><span class="q-type qt-single">Single</span></td><td style="font-size:12px;color:var(--muted)">Yes, I've been told I stop breathing / I snore loudly but no breathing issues noted / I snore occasionally / No / Not sure / I sleep alone</td><td><div class="confirm-box"></div></td></tr>
+          <tr><td>5</td><td class="q-text">Do you feel rested when you wake up most mornings?</td><td><span class="q-type qt-single">Single</span></td><td style="font-size:12px;color:var(--muted)">Yes, usually / Sometimes / Rarely / Almost never</td><td><div class="confirm-box"></div></td></tr>
+          <tr><td>6</td><td class="q-text">How would you rate your overall stress level in the past month?</td><td><span class="q-type qt-scale">Scale</span></td><td style="font-size:12px;color:var(--muted)">1 (Very low — life feels manageable) → 10 (Very high — overwhelmed most of the time)</td><td><div class="confirm-box"></div></td></tr>
+          <tr><td>7</td><td class="q-text">What are your main sources of stress right now? (Select all that apply)</td><td><span class="q-type qt-multi">Multi</span></td><td style="font-size:12px;color:var(--muted)">Work / Financial / Relationships / Health (mine or family) / Parenting / No significant stress / Prefer not to say</td><td><div class="confirm-box"></div></td></tr>
+          <tr><td>8</td><td class="q-text">When you are under stress, what do you tend to do? (Select all that apply)</td><td><span class="q-type qt-multi">Multi</span></td><td style="font-size:12px;color:var(--muted)">Eat more / Eat less / Skip meals / Drink more / Exercise / Sleep more or less / Withdraw socially / I manage it well</td><td><div class="confirm-box"></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- M7 -->
+  <div class="mod-block">
+    <div class="mod-header">
+      <div class="mod-header-num">07</div>
+      <div class="mod-header-info">
+        <div class="mod-header-label">Module 7</div>
+        <div class="mod-header-title">Mind &amp; Mood</div>
+        <div class="mod-header-count">8 questions &nbsp;·&nbsp; ~2 min &nbsp;·&nbsp; Captures: PHQ-2 screen, emotional eating, motivation, readiness to change</div>
+      </div>
+    </div>
+    <div class="mod-body">
+      <div class="callout callout-blue" style="margin: 0; border-radius: 0; border-left: none; border-top: none; border-right: none; border-bottom: 1px solid var(--border);">
+        <strong>Sensitive section:</strong> Show a reassurance banner before this module — "This is completely private. There are no right or wrong answers. Your responses help us support you better."
+      </div>
+      <table class="q-table">
+        <thead><tr><th>#</th><th>Draft Question Text</th><th>Type</th><th>Options / Scale</th><th class="q-confirm">Dr. D Note</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td class="q-text">Over the past 2 weeks, how often have you felt down, depressed, or hopeless?<div class="q-note">PHQ-2 item 1. Score ≥3 combined with Q2 flags for possible depression — needs clinical action from Dr. D.</div></td>
+            <td><span class="q-type qt-scale">Scale</span></td>
+            <td style="font-size:12px;color:var(--muted)">0 = Not at all / 1 = Several days / 2 = More than half the days / 3 = Nearly every day</td>
+            <td><div class="confirm-box"></div></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td class="q-text">Over the past 2 weeks, how often have you had little interest or pleasure in doing things?<div class="q-note">PHQ-2 item 2. PHQ-2 score ≥3 = further assessment recommended. What action should Dr. D take in-app?</div></td>
+            <td><span class="q-type qt-scale">Scale</span></td>
+            <td style="font-size:12px;color:var(--muted)">0 = Not at all / 1 = Several days / 2 = More than half the days / 3 = Nearly every day</td>
+            <td><div class="confirm-box"></div></td>
+          </tr>
+          <tr><td>3</td><td class="q-text">Do you ever eat in response to emotions — stress, boredom, loneliness, or anxiety?</td><td><span class="q-type qt-scale">Scale</span></td><td style="font-size:12px;color:var(--muted)">1 (Never) → 5 (Very often)</td><td><div class="confirm-box"></div></td></tr>
+          <tr><td>4</td><td class="q-text">How confident are you that you can make sustainable lifestyle changes?</td><td><span class="q-type qt-scale">Scale</span></td><td style="font-size:12px;color:var(--muted)">1 (Not confident at all) → 10 (Completely confident)</td><td><div class="confirm-box"></div></td></tr>
+          <tr><td>5</td><td class="q-text">How do you usually respond when you fall off track on a health goal?</td><td><span class="q-type qt-single">Single</span></td><td style="font-size:12px;color:var(--muted)">I give up easily / I struggle but try again / I get back on track fairly quickly / Setbacks don't affect me much</td><td><div class="confirm-box"></div></td></tr>
+          <tr><td>6</td><td class="q-text">Do you have people around you who support your health goals?</td><td><span class="q-type qt-single">Single</span></td><td style="font-size:12px;color:var(--muted)">Strong support (family / partner actively helps) / Some support / Neutral (no pushback, no help) / It's harder with people around me</td><td><div class="confirm-box"></div></td></tr>
+          <tr><td>7</td><td class="q-text">Have you ever sought help for emotional eating, anxiety, or low mood from a professional?</td><td><span class="q-type qt-single">Single</span></td><td style="font-size:12px;color:var(--muted)">Yes, currently getting support / Yes, in the past / No, but I feel I could benefit / No</td><td><div class="confirm-box"></div></td></tr>
+          <tr><td>8</td><td class="q-text">On a scale of 1–10, how motivated are you to make changes right now?</td><td><span class="q-type qt-scale">Scale</span></td><td style="font-size:12px;color:var(--muted)">1 (Not at all motivated) → 10 (Completely committed)</td><td><div class="confirm-box"></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- M8 -->
+  <div class="mod-block">
+    <div class="mod-header">
+      <div class="mod-header-num">08</div>
+      <div class="mod-header-info">
+        <div class="mod-header-label">Module 8</div>
+        <div class="mod-header-title">Goals &amp; Readiness</div>
+        <div class="mod-header-count">6 questions &nbsp;·&nbsp; ~2 min &nbsp;·&nbsp; Captures: target weight, timeline, time availability, success definition</div>
+      </div>
+    </div>
+    <div class="mod-body">
+      <table class="q-table">
+        <thead><tr><th>#</th><th>Draft Question Text</th><th>Type</th><th>Options / Scale</th><th class="q-confirm">Dr. D Note</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td class="q-text">What is your target weight? (If applicable)<div class="q-note">If blank or unrealistic (BMI &lt; 18.5 for target), flag gently and suggest a healthy range.</div></td><td><span class="q-type qt-text">Numeric</span></td><td style="font-size:12px;color:var(--muted)">kg / lbs (optional)</td><td><div class="confirm-box"></div></td></tr>
+          <tr><td>2</td><td class="q-text">By when would you like to reach this goal?</td><td><span class="q-type qt-single">Single</span></td><td style="font-size:12px;color:var(--muted)">1–3 months / 3–6 months / 6–12 months / More than a year / I don't have a deadline</td><td><div class="confirm-box"></div></td></tr>
+          <tr><td>3</td><td class="q-text">How much time per day are you realistically willing to commit to your health?</td><td><span class="q-type qt-single">Single</span></td><td style="font-size:12px;color:var(--muted)">15 minutes / 30 minutes / 45–60 minutes / More than an hour / It varies a lot</td><td><div class="confirm-box"></div></td></tr>
+          <tr><td>4</td><td class="q-text">On a scale of 1–10, how ready are you to start making changes today?<div class="q-note">Readiness score ≤ 4 triggers a more supportive, less prescriptive plan.</div></td><td><span class="q-type qt-scale">Scale</span></td><td style="font-size:12px;color:var(--muted)">1 (Just exploring) → 10 (Ready to start immediately)</td><td><div class="confirm-box"></div></td></tr>
+          <tr><td>5</td><td class="q-text">What would success look like for you in 3 months?<div class="q-note">Free text — used to personalise plan summary and 3-month goal framing in the AI coach.</div></td><td><span class="q-type qt-text">Text</span></td><td style="font-size:12px;color:var(--muted)">Free text (optional, 200 char max)</td><td><div class="confirm-box"></div></td></tr>
+          <tr><td>6</td><td class="q-text">Is there anything else you'd like your health coach to know before we start?<div class="q-note">Free text. Used as a prompt context injection into the AI's first coaching message.</div></td><td><span class="q-type qt-text">Text</span></td><td style="font-size:12px;color:var(--muted)">Free text (optional, 400 char max)</td><td><div class="confirm-box"></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<hr class="rule"/>
+
+
+<!-- ── SECTION 4: CLINICAL FLAGS ── -->
+<div class="sec-block">
+  <span class="sec-label">04 &nbsp;·&nbsp; Clinical Flags</span>
+  <h2 class="sec-title">When should the app escalate or flag a concern? <span class="status s-open">Open</span></h2>
+  <p class="sec-intro">Some assessment answers require action beyond a standard wellness plan — a clinical flag shown to the user, a doctor referral prompt, or a modified plan. Dr. D needs to define the thresholds below. This is where clinical judgment is non-negotiable and cannot be guessed by the product team.</p>
+
+  <table class="score-table">
+    <thead>
+      <tr><th>Signal</th><th>Trigger Condition (Draft)</th><th>Proposed In-App Action</th><th>Dr. D Confirms / Edits</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>OSA risk</td>
+        <td style="font-size:12px;">M6 Q4: "told I stop breathing" + BMI &gt; 30</td>
+        <td style="font-size:12px;color:var(--muted);">Show: "Based on your answers, you may be at risk for sleep apnoea. We recommend discussing this with your doctor before starting an intensive exercise programme."</td>
+        <td><div class="fill-box"></div></td>
+      </tr>
+      <tr>
+        <td>PHQ-2 positive</td>
+        <td style="font-size:12px;">M7 Q1+Q2 combined score ≥ 3</td>
+        <td style="font-size:12px;color:var(--muted);">Show: "We noticed you may be going through a difficult time emotionally. Your plan will be gentler to start. We recommend speaking with a mental health professional alongside your wellness journey."</td>
+        <td><div class="fill-box"></div></td>
+      </tr>
+      <tr>
+        <td>Pregnancy / Breastfeeding</td>
+        <td style="font-size:12px;">M3 Q7: pregnant or breastfeeding</td>
+        <td style="font-size:12px;color:var(--muted);">No caloric deficit in plan. Exercise modified to low-impact only. Note shown: "Your plan is adapted for your current stage. Please consult your OB/GYN before starting any new exercise."</td>
+        <td><div class="fill-box"></div></td>
+      </tr>
+      <tr>
+        <td>Post-bariatric user</td>
+        <td style="font-size:12px;">M3 Q5: bariatric surgery</td>
+        <td style="font-size:12px;color:var(--muted);">Nutrition plan uses post-bariatric macros. Community group = Post-bariatric segment. Exercise modified.</td>
+        <td><div class="fill-box"></div></td>
+      </tr>
+      <tr>
+        <td>Unrealistic weight goal</td>
+        <td style="font-size:12px;">M8 Q1: target weight would put BMI &lt; 18.5</td>
+        <td style="font-size:12px;color:var(--muted);">Gentle note: "Your target weight is below the healthy range for your height. We've set an initial goal of [X kg] — a healthy and achievable milestone. We can revisit later."</td>
+        <td><div class="fill-box"></div></td>
+      </tr>
+      <tr>
+        <td>Very high BMI (&gt; 40)</td>
+        <td style="font-size:12px;">M1 Q3: BMI calculation &gt; 40</td>
+        <td style="font-size:12px;color:var(--muted);">Show Dr. D's specialist referral prompt. GLP-1 eligibility check surfaced early.</td>
+        <td><div class="fill-box"></div></td>
+      </tr>
+      <tr>
+        <td>Type 2 diabetes on insulin</td>
+        <td style="font-size:12px;">M3 Q1: diabetes + M3 Q2: insulin listed</td>
+        <td style="font-size:12px;color:var(--muted);">Exercise plan modifications. Note: "Since you're on insulin, monitor blood glucose before and after exercise. Discuss any new plan with your endocrinologist."</td>
+        <td><div class="fill-box"></div></td>
+      </tr>
+      <tr>
+        <td style="color:var(--muted);font-style:italic;" colspan="2">Add flag:</td>
+        <td><div class="fill-box"></div></td>
+        <td><div class="fill-box"></div></td>
+      </tr>
+      <tr>
+        <td style="color:var(--muted);font-style:italic;" colspan="2">Add flag:</td>
+        <td><div class="fill-box"></div></td>
+        <td><div class="fill-box"></div></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<hr class="rule"/>
+
+
+<!-- ── SECTION 5: PLAN RULES ── -->
+<div class="sec-block">
+  <span class="sec-label">05 &nbsp;·&nbsp; Wellness Plan Rules</span>
+  <h2 class="sec-title">Which answers generate which plan priorities? <span class="status s-open">Open</span></h2>
+  <p class="sec-intro">The wellness plan generates 3 priority actions per pillar based on the user's assessment answers. The logic must be deterministic — not AI-generated. This section is the most critical clinical input in the entire build. For each pillar, please define: what answer combinations trigger what priority recommendations.</p>
+
+  <div class="callout">
+    <strong>Format:</strong> For each pillar, we need a table of conditions (answer patterns) → priority action (the specific text shown to the user). Aim for 5–8 rules per pillar — each producing one priority action sentence. Actions should be specific and actionable ("Eat a high-protein breakfast within 1 hour of waking") not generic ("Eat well").
+  </div>
+
+  <div class="rules-grid">
+    <!-- WEIGHT PILLAR -->
+    <div class="rule-card">
+      <div class="rule-pillar"><span class="rule-pillar-icon">⚖️</span> Weight Pillar</div>
+      <div class="rule-body">
+        <div class="rule-head"><div>If this is true (assessment signal)</div><div>Then this priority action goes into the plan</div></div>
+        <div class="rule-row"><div class="rule-cell">BMI 25–30 + goal = weight loss</div><div class="rule-cell">Dr. D to fill in priority action text →</div></div>
+        <div class="rule-row"><div class="rule-cell">BMI 30–35 + goal = weight loss</div><div class="rule-cell">Dr. D to fill in →</div></div>
+        <div class="rule-row"><div class="rule-cell">BMI &gt; 35</div><div class="rule-cell">Dr. D to fill in →</div></div>
+        <div class="rule-row"><div class="rule-cell">Yo-yo weight pattern</div><div class="rule-cell">Dr. D to fill in →</div></div>
+        <div class="rule-row"><div class="rule-cell">Post-bariatric surgery</div><div class="rule-cell">Dr. D to fill in →</div></div>
+        <div class="rule-row"><div class="rule-cell">Add rule →</div><div class="rule-cell"></div></div>
+      </div>
+    </div>
+
+    <!-- NUTRITION PILLAR -->
+    <div class="rule-card">
+      <div class="rule-pillar"><span class="rule-pillar-icon">🍽️</span> Nutrition Pillar</div>
+      <div class="rule-body">
+        <div class="rule-head"><div>If this is true (assessment signal)</div><div>Then this priority action goes into the plan</div></div>
+        <div class="rule-row"><div class="rule-cell">Skips breakfast most days</div><div class="rule-cell">Dr. D to fill in →</div></div>
+        <div class="rule-row"><div class="rule-cell">Eats after 9 PM most nights</div><div class="rule-cell">Dr. D to fill in →</div></div>
+        <div class="rule-row"><div class="rule-cell">Diet quality score 1–2</div><div class="rule-cell">Dr. D to fill in →</div></div>
+        <div class="rule-row"><div class="rule-cell">Emotional eating score ≥ 4</div><div class="rule-cell">Dr. D to fill in →</div></div>
+        <div class="rule-row"><div class="rule-cell">PCOS diagnosed</div><div class="rule-cell">Dr. D to fill in →</div></div>
+        <div class="rule-row"><div class="rule-cell">Sugar cravings + skips breakfast</div><div class="rule-cell">Dr. D to fill in →</div></div>
+        <div class="rule-row"><div class="rule-cell">Add rule →</div><div class="rule-cell"></div></div>
+      </div>
+    </div>
+
+    <!-- MOVEMENT PILLAR -->
+    <div class="rule-card">
+      <div class="rule-pillar"><span class="rule-pillar-icon">🏃</span> Movement Pillar</div>
+      <div class="rule-body">
+        <div class="rule-head"><div>If this is true (assessment signal)</div><div>Then this priority action goes into the plan</div></div>
+        <div class="rule-row"><div class="rule-cell">Sedentary + no exercise routine</div><div class="rule-cell">Dr. D to fill in →</div></div>
+        <div class="rule-row"><div class="rule-cell">Knee or hip pain flagged</div><div class="rule-cell">Dr. D to fill in →</div></div>
+        <div class="rule-row"><div class="rule-cell">Steps &lt; 3,000/day</div><div class="rule-cell">Dr. D to fill in →</div></div>
+        <div class="rule-row"><div class="rule-cell">Sitting &gt; 8 hours/day</div><div class="rule-cell">Dr. D to fill in →</div></div>
+        <div class="rule-row"><div class="rule-cell">Already exercises 3+ days/week</div><div class="rule-cell">Dr. D to fill in →</div></div>
+        <div class="rule-row"><div class="rule-cell">BMI &gt; 35 + no joint pain</div><div class="rule-cell">Dr. D to fill in →</div></div>
+        <div class="rule-row"><div class="rule-cell">Add rule →</div><div class="rule-cell"></div></div>
+      </div>
+    </div>
+
+    <!-- SLEEP PILLAR -->
+    <div class="rule-card">
+      <div class="rule-pillar"><span class="rule-pillar-icon">😴</span> Sleep Pillar</div>
+      <div class="rule-body">
+        <div class="rule-head"><div>If this is true (assessment signal)</div><div>Then this priority action goes into the plan</div></div>
+        <div class="rule-row"><div class="rule-cell">Sleep &lt; 6 hours most nights</div><div class="rule-cell">Dr. D to fill in →</div></div>
+        <div class="rule-row"><div class="rule-cell">Quality score 1–2 + not rested</div><div class="rule-cell">Dr. D to fill in →</div></div>
+        <div class="rule-row"><div class="rule-cell">OSA risk flagged</div><div class="rule-cell">Dr. D to fill in →</div></div>
+        <div class="rule-row"><div class="rule-cell">Eats after 9 PM + poor sleep</div><div class="rule-cell">Dr. D to fill in →</div></div>
+        <div class="rule-row"><div class="rule-cell">High stress + sleep trouble</div><div class="rule-cell">Dr. D to fill in →</div></div>
+        <div class="rule-row"><div class="rule-cell">Add rule →</div><div class="rule-cell"></div></div>
+      </div>
+    </div>
+
+    <!-- MIND PILLAR -->
+    <div class="rule-card" style="grid-column: 1 / -1;">
+      <div class="rule-pillar"><span class="rule-pillar-icon">🧠</span> Mind Pillar</div>
+      <div class="rule-body">
+        <div class="rule-head"><div>If this is true (assessment signal)</div><div>Then this priority action goes into the plan</div></div>
+        <div class="rule-row"><div class="rule-cell">Stress score ≥ 7</div><div class="rule-cell">Dr. D to fill in →</div></div>
+        <div class="rule-row"><div class="rule-cell">Emotional eating score ≥ 4</div><div class="rule-cell">Dr. D to fill in →</div></div>
+        <div class="rule-row"><div class="rule-cell">PHQ-2 ≥ 3 (mild depression risk)</div><div class="rule-cell">Dr. D to fill in →</div></div>
+        <div class="rule-row"><div class="rule-cell">Confidence score ≤ 4 (low self-efficacy)</div><div class="rule-cell">Dr. D to fill in →</div></div>
+        <div class="rule-row"><div class="rule-cell">Motivation score ≤ 5</div><div class="rule-cell">Dr. D to fill in →</div></div>
+        <div class="rule-row"><div class="rule-cell">"Gives up easily" on setbacks</div><div class="rule-cell">Dr. D to fill in →</div></div>
+        <div class="rule-row"><div class="rule-cell">No support system + high stress</div><div class="rule-cell">Dr. D to fill in →</div></div>
+        <div class="rule-row"><div class="rule-cell">Add rule →</div><div class="rule-cell"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="rule"/>
+
+
+<!-- ── SECTION 6: DAILY CHECK-IN ── -->
+<div class="sec-block">
+  <span class="sec-label">06 &nbsp;·&nbsp; Daily Check-in Inputs</span>
+  <h2 class="sec-title">What users log every day. <span class="status s-review">Needs Review</span></h2>
+  <p class="sec-intro">The daily check-in is two short moments — morning and evening. The inputs below are the draft. Please confirm whether each input is clinically necessary, whether the scale anchors are right, and if any inputs should be added or removed.</p>
+
+  <div class="checkin-grid">
+    <div class="checkin-card">
+      <div class="checkin-header ch-morning">Morning Check-in &nbsp;·&nbsp; ~1 min &nbsp;·&nbsp; 3 inputs</div>
+      <div class="checkin-body">
+        <div class="ci-row">
+          <div class="ci-label">Sleep quality</div>
+          <div class="ci-desc">How well did you sleep last night? Tap 1–5.</div>
+          <div class="ci-scale">1 = Very poor<br/>5 = Excellent</div>
+        </div>
+        <div class="ci-row">
+          <div class="ci-label">Weight</div>
+          <div class="ci-desc">Today's weight (kg). Optional — skip if not tracking daily.</div>
+          <div class="ci-scale">Numeric entry<br/>Optional</div>
+        </div>
+        <div class="ci-row">
+          <div class="ci-label">Energy level</div>
+          <div class="ci-desc">How is your energy this morning? Tap 1–5.</div>
+          <div class="ci-scale">1 = Exhausted<br/>5 = Energised</div>
+        </div>
+      </div>
+      <div class="callout callout-blue" style="border-radius:0; border-left:none; border-right:none; border-bottom:none; font-size:12px;">
+        <strong>Dr. D:</strong> Should we add a fasting glucose reading here (optional) for diabetic users? Any other morning input that's clinically high-value but quick to enter?
+      </div>
+    </div>
+    <div class="checkin-card">
+      <div class="checkin-header ch-evening">Evening Log &nbsp;·&nbsp; ~1 min &nbsp;·&nbsp; 4 inputs</div>
+      <div class="checkin-body">
+        <div class="ci-row">
+          <div class="ci-label">Eating quality</div>
+          <div class="ci-desc">How well did you eat today? Tap 1–5.</div>
+          <div class="ci-scale">1 = Very poor<br/>5 = On plan</div>
+        </div>
+        <div class="ci-row">
+          <div class="ci-label">Movement</div>
+          <div class="ci-desc">Did you exercise or move intentionally today? Tap 1–5.</div>
+          <div class="ci-scale">1 = Sedentary<br/>5 = Full workout</div>
+        </div>
+        <div class="ci-row">
+          <div class="ci-label">Mood</div>
+          <div class="ci-desc">How was your mood today overall? Tap 1–5.</div>
+          <div class="ci-scale">1 = Low/down<br/>5 = Great</div>
+        </div>
+        <div class="ci-row">
+          <div class="ci-label">Stress</div>
+          <div class="ci-desc">How stressed did you feel today? Tap 1–5.</div>
+          <div class="ci-scale">1 = Very stressed<br/>5 = Calm</div>
+        </div>
+      </div>
+      <div class="callout callout-blue" style="border-radius:0; border-left:none; border-right:none; border-bottom:none; font-size:12px;">
+        <strong>Dr. D:</strong> Should water intake be a fifth evening input? Is a 1–5 scale sufficient for clinical insight or should any input be more granular?
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="rule"/>
+
+
+<!-- ── SECTION 7: PILLAR SCORING ── -->
+<div class="sec-block">
+  <span class="sec-label">07 &nbsp;·&nbsp; Pillar Score Calculation</span>
+  <h2 class="sec-title">How daily inputs map to a pillar score (0–100). <span class="status s-open">Open</span></h2>
+  <p class="sec-intro">Each pillar gets a daily score (0–100) computed from the daily log inputs. These drive the dashboard score cards and progress charts. The weighting logic needs clinical input — which inputs matter most for each pillar?</p>
+
+  <table class="score-table">
+    <thead>
+      <tr><th>Pillar</th><th>Inputs that feed into it</th><th>Proposed Weighting</th><th>Dr. D Confirms / Edits</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Weight ⚖️</td>
+        <td style="font-size:12px;color:var(--muted);">Weight (vs goal trend), eating quality, movement</td>
+        <td style="font-size:12px;color:var(--muted);">Weight trend 50% + Eating quality 30% + Movement 20%</td>
+        <td><div class="fill-box"></div></td>
+      </tr>
+      <tr>
+        <td>Nutrition 🍽️</td>
+        <td style="font-size:12px;color:var(--muted);">Eating quality (evening log)</td>
+        <td style="font-size:12px;color:var(--muted);">Eating quality 100% (simple to start)</td>
+        <td><div class="fill-box"></div></td>
+      </tr>
+      <tr>
+        <td>Movement 🏃</td>
+        <td style="font-size:12px;color:var(--muted);">Movement input (evening log)</td>
+        <td style="font-size:12px;color:var(--muted);">Movement 100% (simple to start)</td>
+        <td><div class="fill-box"></div></td>
+      </tr>
+      <tr>
+        <td>Sleep 😴</td>
+        <td style="font-size:12px;color:var(--muted);">Sleep quality (morning check-in), energy level</td>
+        <td style="font-size:12px;color:var(--muted);">Sleep quality 70% + Energy 30%</td>
+        <td><div class="fill-box"></div></td>
+      </tr>
+      <tr>
+        <td>Mind 🧠</td>
+        <td style="font-size:12px;color:var(--muted);">Mood, stress (evening log)</td>
+        <td style="font-size:12px;color:var(--muted);">Mood 50% + Stress (inverted) 50%</td>
+        <td><div class="fill-box"></div></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout">
+    <strong>Dr. D to confirm:</strong> Are these the right inputs per pillar? Should any pillar pull from assessment data as a baseline modifier (e.g. a user with active PCOS has a lower starting Nutrition score)? Should pillar scores be visible to the user as a number or just as a trend direction?
+  </div>
+</div>
+
+<hr class="rule"/>
+
+
+<!-- ── SECTION 8: MONTHLY RE-ASSESSMENT ── -->
+<div class="sec-block">
+  <span class="sec-label">08 &nbsp;·&nbsp; Monthly Re-Assessment</span>
+  <h2 class="sec-title">20 questions to track change each month. <span class="status s-open">Open</span></h2>
+  <p class="sec-intro">At the end of each month, users complete a shorter 20-question re-assessment. It replaces the full 70 but captures enough to show meaningful change vs Day 1 and update the wellness plan. Dr. D needs to pick which 20 questions from the original 70 are the highest-signal indicators of progress.</p>
+
+  <div class="callout">
+    <strong>Dr. D to select:</strong> Which 20 questions (by module and question number, e.g. M1-Q3, M4-Q5) should appear in the monthly re-assessment? Suggested criteria: (a) questions with quantifiable answers that can show improvement, (b) questions whose answers directly affect the plan, (c) clinical markers you'd track in a follow-up consultation.
+  </div>
+
+  <table class="score-table">
+    <thead>
+      <tr><th>#</th><th>Module</th><th>Suggested Re-Assessment Question</th><th>Dr. D: Include? / Replace with?</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>M1</td><td>Current weight (Q3)</td><td><div class="fill-box"></div></td></tr>
+      <tr><td>2</td><td>M4</td><td>Diet quality self-rating (Q5)</td><td><div class="fill-box"></div></td></tr>
+      <tr><td>3</td><td>M4</td><td>Breakfast frequency (Q14)</td><td><div class="fill-box"></div></td></tr>
+      <tr><td>4</td><td>M4</td><td>Emotional eating frequency (Q8)</td><td><div class="fill-box"></div></td></tr>
+      <tr><td>5</td><td>M5</td><td>Exercise days per week (Q4)</td><td><div class="fill-box"></div></td></tr>
+      <tr><td>6</td><td>M5</td><td>Daily steps estimate (Q7)</td><td><div class="fill-box"></div></td></tr>
+      <tr><td>7</td><td>M5</td><td>Overall activity level (Q1)</td><td><div class="fill-box"></div></td></tr>
+      <tr><td>8</td><td>M6</td><td>Sleep hours (Q1)</td><td><div class="fill-box"></div></td></tr>
+      <tr><td>9</td><td>M6</td><td>Sleep quality rating (Q2)</td><td><div class="fill-box"></div></td></tr>
+      <tr><td>10</td><td>M6</td><td>Stress level (Q6)</td><td><div class="fill-box"></div></td></tr>
+      <tr><td>11</td><td>M7</td><td>PHQ-2 Q1 (low mood frequency)</td><td><div class="fill-box"></div></td></tr>
+      <tr><td>12</td><td>M7</td><td>PHQ-2 Q2 (loss of interest)</td><td><div class="fill-box"></div></td></tr>
+      <tr><td>13</td><td>M7</td><td>Confidence to change (Q4)</td><td><div class="fill-box"></div></td></tr>
+      <tr><td>14</td><td>M7</td><td>Motivation score (Q8)</td><td><div class="fill-box"></div></td></tr>
+      <tr><td>15</td><td>M8</td><td>Readiness score (Q4)</td><td><div class="fill-box"></div></td></tr>
+      <tr><td style="color:var(--muted);font-style:italic;" colspan="2">Questions 16–20</td><td style="color:var(--muted);font-style:italic;">Dr. D to add 5 more →</td><td><div class="fill-box"></div></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<hr class="rule"/>
+
+
+<!-- ── SECTION 9: GLP-1 MODULE ── -->
+<div class="sec-block">
+  <span class="sec-label">09 &nbsp;·&nbsp; GLP-1 Eligibility Module</span>
+  <h2 class="sec-title">5 questions to assess GLP-1 candidate fit. <span class="status s-open">Open</span></h2>
+  <p class="sec-intro">Users on the Thrive tier can run a GLP-1 eligibility check — a short 5-question module beyond the main assessment. It outputs one of three results: Likely Eligible / Possibly Eligible / Not Indicated. The questions and the thresholds for each result must come from Dr. D.</p>
+
+  <div class="callout">
+    <strong>Dr. D to define:</strong> What are the 5 questions? What answer combinations produce each result? What does "Likely Eligible" look like in the app — does it provide a referral, a phone number, a next-step prompt?
+  </div>
+
+  <div class="glp-q">
+    <div class="glp-q-num">Question 1 <span class="status s-open" style="margin:0;">Open</span></div>
+    <div class="glp-q-body">
+      <div><div class="glp-q-text">Dr. D to write question text →</div><div class="glp-q-note">Answer type and options also needed.</div></div>
+      <div><div class="fill-box" style="min-height:50px;"></div></div>
+    </div>
+  </div>
+  <div class="glp-q">
+    <div class="glp-q-num">Question 2 <span class="status s-open" style="margin:0;">Open</span></div>
+    <div class="glp-q-body">
+      <div><div class="glp-q-text">Dr. D to write question text →</div></div>
+      <div><div class="fill-box" style="min-height:50px;"></div></div>
+    </div>
+  </div>
+  <div class="glp-q">
+    <div class="glp-q-num">Question 3 <span class="status s-open" style="margin:0;">Open</span></div>
+    <div class="glp-q-body">
+      <div><div class="glp-q-text">Dr. D to write question text →</div></div>
+      <div><div class="fill-box" style="min-height:50px;"></div></div>
+    </div>
+  </div>
+  <div class="glp-q">
+    <div class="glp-q-num">Question 4 <span class="status s-open" style="margin:0;">Open</span></div>
+    <div class="glp-q-body">
+      <div><div class="glp-q-text">Dr. D to write question text →</div></div>
+      <div><div class="fill-box" style="min-height:50px;"></div></div>
+    </div>
+  </div>
+  <div class="glp-q">
+    <div class="glp-q-num">Question 5 <span class="status s-open" style="margin:0;">Open</span></div>
+    <div class="glp-q-body">
+      <div><div class="glp-q-text">Dr. D to write question text →</div></div>
+      <div><div class="fill-box" style="min-height:50px;"></div></div>
+    </div>
+  </div>
+
+  <table class="score-table" style="margin-top:16px;">
+    <thead><tr><th>Result</th><th>Answer Combination That Produces It</th><th>What the User Sees In-App</th><th>Dr. D Confirms</th></tr></thead>
+    <tbody>
+      <tr><td>Likely Eligible</td><td><div class="fill-box"></div></td><td><div class="fill-box"></div></td><td><div class="fill-box"></div></td></tr>
+      <tr><td>Possibly Eligible</td><td><div class="fill-box"></div></td><td><div class="fill-box"></div></td><td><div class="fill-box"></div></td></tr>
+      <tr><td>Not Indicated</td><td><div class="fill-box"></div></td><td><div class="fill-box"></div></td><td><div class="fill-box"></div></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<hr class="rule"/>
+
+
+<!-- ── SECTION 10: CONTENT PLAN ── -->
+<div class="sec-block">
+  <span class="sec-label">10 &nbsp;·&nbsp; Content Library — Phase 4 Seeding</span>
+  <h2 class="sec-title">What Dr. D needs to create for launch. <span class="status s-open">Open</span></h2>
+  <p class="sec-intro">The content library launches in Phase 4 with Dr. Deshmukh's own content — short videos, articles, and meal plan templates curated by pillar. We need at least 10 pieces to seed the library at launch. The table below is a suggested starting set — Dr. D to confirm titles, format preference, and any additions.</p>
+
+  <table class="content-table">
+    <thead>
+      <tr><th>#</th><th>Suggested Title / Topic</th><th>Format</th><th>Pillar</th><th>Segment</th><th>Dr. D: Confirm / Replace</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>Why breakfast matters more than you think (PCOS focus)</td><td>Video, 3 min</td><td>Nutrition</td><td>PCOS</td><td><div class="fill-box"></div></td></tr>
+      <tr><td>2</td><td>The right way to start walking for weight loss</td><td>Video, 4 min</td><td>Movement</td><td>All</td><td><div class="fill-box"></div></td></tr>
+      <tr><td>3</td><td>7 foods that spike blood sugar (without you realising)</td><td>Article</td><td>Nutrition</td><td>Metabolic Health</td><td><div class="fill-box"></div></td></tr>
+      <tr><td>4</td><td>Sleep and weight — the connection most people miss</td><td>Article</td><td>Sleep / Weight</td><td>All</td><td><div class="fill-box"></div></td></tr>
+      <tr><td>5</td><td>A week of post-bariatric meals (soft diet, week 6+)</td><td>Meal Plan</td><td>Nutrition</td><td>Post-bariatric</td><td><div class="fill-box"></div></td></tr>
+      <tr><td>6</td><td>How to handle a bad day without it becoming a bad week</td><td>Video, 3 min</td><td>Mind</td><td>All</td><td><div class="fill-box"></div></td></tr>
+      <tr><td>7</td><td>Joint-safe exercises you can do at home</td><td>Video, 5 min</td><td>Movement</td><td>All</td><td><div class="fill-box"></div></td></tr>
+      <tr><td>8</td><td>Understanding your PCOS — what it actually means for your weight</td><td>Article</td><td>Weight / Nutrition</td><td>PCOS</td><td><div class="fill-box"></div></td></tr>
+      <tr><td>9</td><td>3 things that make more difference than cutting calories</td><td>Video, 4 min</td><td>Nutrition</td><td>All</td><td><div class="fill-box"></div></td></tr>
+      <tr><td>10</td><td>A simple high-protein Indian meal plan (vegetarian)</td><td>Meal Plan</td><td>Nutrition</td><td>All</td><td><div class="fill-box"></div></td></tr>
+      <tr><td style="color:var(--muted);font-style:italic;" colspan="2">Add content idea →</td><td><div class="fill-box"></div></td><td></td><td></td><td><div class="fill-box"></div></td></tr>
+      <tr><td style="color:var(--muted);font-style:italic;" colspan="2">Add content idea →</td><td><div class="fill-box"></div></td><td></td><td></td><td><div class="fill-box"></div></td></tr>
+    </tbody>
+  </table>
+</div>
+
+
+<!-- FOOTER -->
+<div class="doc-footer">
+  <p>Dr. D — Clinical Alignment Document v1.0 &nbsp;·&nbsp; July 2026 &nbsp;·&nbsp; Working Draft</p>
+  <p>Pratik Gade / PrakritAI &nbsp;+&nbsp; Dr. Prashant Deshmukh</p>
+</div>
+
+</div>
+</body>
+</html>

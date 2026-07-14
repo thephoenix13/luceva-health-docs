@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luceva Health — Clinical Protocols</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --amber: #D4892C; --amber-pale: #F5D9A8; --coral: #E8756A; --coral-pale: #FADADD;
+      --espresso: #2D1E14; --taupe: #7A6358; --warm-grey: #B0A099;
+      --cream: #FDF8F1; --surface: #F7F0E6; --success: #4CAF82;
+      --font: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+    body { font-family: 'Inter', sans-serif; background: var(--cream); color: var(--espresso); line-height: 1.6; }
+    .page { max-width: 900px; margin: 0 auto; padding: 60px 32px 120px; }
+
+    .cover { background: var(--espresso); border-radius: 20px; padding: 60px; margin-bottom: 72px; position: relative; overflow: hidden; }
+    .cover::before { content:''; position:absolute; top:-60px; right:-60px; width:280px; height:280px; border-radius:50%; background:radial-gradient(circle,rgba(232,117,106,.2) 0%,transparent 70%); }
+    .cover-label { font-family:var(--font); font-size:11px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--coral); margin-bottom:16px; }
+    .cover-title { font-family:var(--font); font-size:48px; font-weight:800; color:#fff; letter-spacing:-1px; }
+    .cover-title span { color:var(--amber); }
+    .cover-sub { font-family:var(--font); font-size:16px; font-weight:300; color:rgba(255,255,255,.5); margin-top:8px; }
+    .cover-warning { margin-top:40px; background:rgba(232,117,106,.15); border:1px solid rgba(232,117,106,.3); border-radius:12px; padding:16px 20px; font-size:13px; color:rgba(255,255,255,.7); line-height:1.6; }
+    .cover-warning strong { color:var(--coral); }
+    .cover-meta { margin-top:24px; display:flex; gap:40px; }
+    .cover-meta-label { font-size:10px; font-weight:700; letter-spacing:.15em; text-transform:uppercase; color:rgba(255,255,255,.3); margin-bottom:4px; font-family:var(--font); }
+    .cover-meta-val { font-size:14px; color:rgba(255,255,255,.65); font-family:var(--font); font-weight:500; }
+
+    .section { margin-bottom: 64px; }
+    .section-label { font-family:var(--font); font-size:11px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--amber); margin-bottom:8px; }
+    .section-title { font-family:var(--font); font-size:26px; font-weight:800; color:var(--espresso); margin-bottom:6px; letter-spacing:-.3px; }
+    .section-desc { font-size:14px; color:var(--taupe); margin-bottom:28px; line-height:1.7; }
+    hr.div { border:none; border-top:1.5px solid var(--surface); margin-bottom:64px; }
+
+    /* Protocol card */
+    .protocol { background:#fff; border:1.5px solid var(--surface); border-radius:14px; padding:24px 28px; margin-bottom:16px; }
+    .protocol-header { display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:16px; }
+    .protocol-title { font-family:var(--font); font-size:16px; font-weight:700; color:var(--espresso); }
+    .protocol-id { font-size:11px; font-weight:700; letter-spacing:.1em; color:var(--warm-grey); font-family:var(--font); }
+    .protocol-body p, .protocol-body li { font-size:13px; color:var(--taupe); line-height:1.6; margin-bottom:6px; }
+    .protocol-body ul { padding-left:18px; }
+    .protocol-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:12px; }
+    .protocol-col h5 { font-family:var(--font); font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--taupe); margin-bottom:10px; }
+
+    /* Alert box */
+    .alert { border-radius:12px; padding:20px 24px; margin-bottom:16px; }
+    .alert.red { background:var(--coral-pale); border:1.5px solid var(--coral); }
+    .alert.amber { background:var(--amber-pale); border:1.5px solid var(--amber); }
+    .alert.green { background:#d6f5e6; border:1.5px solid var(--success); }
+    .alert h5 { font-family:var(--font); font-size:13px; font-weight:700; margin-bottom:8px; }
+    .alert.red h5 { color:#8a3830; }
+    .alert.amber h5 { color:#7a4a0a; }
+    .alert.green h5 { color:#1f6640; }
+    .alert p, .alert li { font-size:13px; line-height:1.6; }
+    .alert.red p, .alert.red li { color:#8a3830; }
+    .alert.amber p, .alert.amber li { color:#7a4a0a; }
+    .alert.green p, .alert.green li { color:#1f6640; }
+    .alert ul { padding-left:18px; }
+
+    /* Threshold table */
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th { text-align:left; padding:10px 14px; background:var(--surface); color:var(--taupe); font-family:var(--font); font-weight:600; font-size:11px; letter-spacing:.06em; text-transform:uppercase; }
+    td { padding:9px 14px; border-bottom:1px solid var(--surface); vertical-align:top; line-height:1.5; }
+    tr:last-child td { border-bottom:none; }
+    .good { color:var(--success); font-weight:600; }
+    .warn { color:var(--amber); font-weight:600; }
+    .danger { color:var(--coral); font-weight:600; }
+
+    /* Sign-off box */
+    .signoff { background:var(--espresso); border-radius:14px; padding:32px; margin-top:32px; }
+    .signoff h4 { font-family:var(--font); font-size:16px; font-weight:700; color:#fff; margin-bottom:16px; }
+    .signoff-grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+    .signoff-item { border:1px solid rgba(255,255,255,.1); border-radius:10px; padding:16px 20px; }
+    .signoff-label { font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:rgba(255,255,255,.3); margin-bottom:8px; font-family:var(--font); }
+    .signoff-val { font-size:14px; color:rgba(255,255,255,.7); }
+    .signoff-status { display:inline-block; font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:3px 10px; border-radius:50px; background:rgba(232,117,106,.2); color:var(--coral); margin-top:8px; }
+    .signoff-status.approved { background:rgba(76,175,130,.2); color:#4CAF82; }
+
+    .footer { background:var(--espresso); border-radius:14px; padding:32px 40px; display:flex; justify-content:space-between; align-items:center; margin-top:80px; }
+    .footer-brand { font-family:var(--font); font-size:20px; font-weight:800; color:#fff; }
+    .footer-brand span { color:var(--amber); }
+    .footer-right { font-size:12px; color:rgba(255,255,255,.3); text-align:right; line-height:1.8; }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <div class="cover">
+    <div class="cover-label">Clinical Protocols & Safety Rules</div>
+    <div class="cover-title">Luce<span>va</span> Health</div>
+    <div class="cover-sub">Dr. Prashant Deshmukh — Clinical Decision Framework</div>
+    <div class="cover-warning"><strong>Important:</strong> This document defines the clinical rules the app enforces. Every threshold, flag, and constraint in this document must be explicitly approved by Dr. Prashant Deshmukh before it is implemented in code. This is both a product and a legal document.</div>
+    <div class="cover-meta">
+      <div class="cover-meta-item"><div class="cover-meta-label">Status</div><div class="cover-meta-val">⚠ Pending Dr. D Sign-off</div></div>
+      <div class="cover-meta-item"><div class="cover-meta-label">Version</div><div class="cover-meta-val">v1.0 Draft · July 2026</div></div>
+      <div class="cover-meta-item"><div class="cover-meta-label">Next review</div><div class="cover-meta-val">Before Phase 1 build</div></div>
+    </div>
+  </div>
+
+
+  <!-- Absolute limits -->
+  <div class="section">
+    <div class="section-label">01 — Hard Limits</div>
+    <div class="section-title">Non-negotiable constraints</div>
+    <div class="section-desc">These are enforced at the code level. No user action, plan rule, or AI output can override them.</div>
+
+    <div class="alert red">
+      <h5>These constraints cannot be overridden — ever</h5>
+      <ul>
+        <li>Minimum calorie target: <strong>1,200 kcal/day</strong>. Plan-generation and daily adjustments cannot go below this.</li>
+        <li>Maximum calorie reduction per day: <strong>−150 kcal</strong> from current target. Never cut more in a single adjustment.</li>
+        <li>Cumulative calorie reduction cap: <strong>−300 kcal</strong> from original plan baseline over any rolling 7-day period.</li>
+        <li>Protein: <strong>never reduce</strong> protein target regardless of any other signal.</li>
+        <li>Hunger gate: if <code>hunger_level ≥ 4</code>, do not reduce calories that day — regardless of calorie overage.</li>
+        <li>Weight loss rate: if user loses more than <strong>1 kg in 7 days</strong>, flag and reduce deficit by 100 kcal.</li>
+        <li>Pregnant / breastfeeding users: <strong>no plan generated</strong>. Refer to OB-GYN.</li>
+        <li>Users under 18: <strong>access blocked</strong> at account creation.</li>
+      </ul>
+    </div>
+  </div>
+  <hr class="div" />
+
+
+  <!-- Calorie thresholds -->
+  <div class="section">
+    <div class="section-label">02 — Calorie Targets</div>
+    <div class="section-title">Calorie range by profile</div>
+    <div class="section-desc">Starting calorie targets by goal and base metabolic profile. Dr. D to validate and adjust these ranges. All values in kcal/day.</div>
+
+    <table style="background:#fff;border:1.5px solid var(--surface);border-radius:14px;overflow:hidden;margin-bottom:20px;">
+      <thead><tr><th>Goal</th><th>Sedentary</th><th>Lightly Active</th><th>Moderately Active</th><th>Very Active</th></tr></thead>
+      <tbody>
+        <tr><td>Lose weight</td><td>1,300–1,450</td><td>1,450–1,600</td><td>1,600–1,750</td><td>1,750–1,900</td></tr>
+        <tr><td>Manage PCOS</td><td>1,400–1,550</td><td>1,550–1,700</td><td>1,700–1,850</td><td>1,850–2,000</td></tr>
+        <tr><td>Improve energy</td><td>1,500–1,650</td><td>1,650–1,800</td><td>1,800–1,950</td><td>1,950–2,100</td></tr>
+        <tr><td>Maintain</td><td>1,600–1,800</td><td>1,800–2,000</td><td>2,000–2,200</td><td>2,200–2,400</td></tr>
+      </tbody>
+    </table>
+
+    <div class="alert amber">
+      <h5>Dr. D to validate</h5>
+      <p>The ranges above are initial estimates. Dr. D must confirm or adjust before plan-rules.ts is written. PCOS-specific metabolic considerations (insulin resistance, cortisol patterns) may require lower starting calories and slower reduction curves.</p>
+    </div>
+  </div>
+  <hr class="div" />
+
+
+  <!-- DMS thresholds -->
+  <div class="section">
+    <div class="section-label">03 — DMS Bands & Actions</div>
+    <div class="section-title">Daily Metabolic Score response rules</div>
+    <div class="section-desc">When the DMS falls into each band, the app must respond in a specific way. These rules govern both the in-app messaging and the plan adjustment signals.</div>
+
+    <table style="background:#fff;border:1.5px solid var(--surface);border-radius:14px;overflow:hidden;margin-bottom:20px;">
+      <thead><tr><th>Band</th><th>Score range</th><th>In-app response</th><th>Adjustment action</th><th>Escalation</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="good">Excellent</td><td>85–100</td>
+          <td>Celebration message. "Outstanding day." Streak reinforced.</td>
+          <td>No change. Maintain targets.</td><td>None</td>
+        </tr>
+        <tr>
+          <td class="warn">Good</td><td>70–84</td>
+          <td>Positive reinforcement. Note what went well.</td>
+          <td>No change. Maintain targets.</td><td>None</td>
+        </tr>
+        <tr>
+          <td style="color:#f59e0b;font-weight:600;">Moderate</td><td>55–69</td>
+          <td>Neutral, specific. "Protein was low today — adjust tomorrow."</td>
+          <td>Minor adjustment: highlight weakest signal.</td><td>None</td>
+        </tr>
+        <tr>
+          <td class="danger">Needs attention</td><td>&lt;55</td>
+          <td>Calm, non-alarmist. "A tough day — here's what to focus on tomorrow."</td>
+          <td>Conservative adjustment. No aggressive cuts.</td><td>Flag if 3 consecutive days</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="protocol">
+      <div class="protocol-header"><div class="protocol-title">Consecutive low DMS protocol</div><span style="font-size:11px;font-weight:700;color:var(--coral);font-family:var(--font);">ESCALATION</span></div>
+      <div class="protocol-body">
+        <div class="protocol-grid">
+          <div class="protocol-col">
+            <h5>Triggers</h5>
+            <ul>
+              <li>3 consecutive days with DMS &lt; 55</li>
+              <li>5 consecutive days with DMS &lt; 65</li>
+              <li>Sudden 20-point drop from prior 7-day average</li>
+            </ul>
+          </div>
+          <div class="protocol-col">
+            <h5>Response</h5>
+            <ul>
+              <li>In-app message from "Dr. D" persona: "I noticed your scores have been lower this week — let's check in."</li>
+              <li>Prompt user to open coaching chat</li>
+              <li>Do not reduce calories further during escalation window</li>
+              <li>Flag in admin dashboard for Dr. D review (if applicable)</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <hr class="div" />
+
+
+  <!-- PCOS protocols -->
+  <div class="section">
+    <div class="section-label">04 — PCOS-Specific Rules</div>
+    <div class="section-title">Modified protocols for PCOS users</div>
+    <div class="section-desc">Users who identify as having PCOS receive a modified plan and adjusted thresholds throughout the app. All PCOS rules require Dr. D's specific sign-off.</div>
+
+    <div class="protocol">
+      <div class="protocol-header"><div class="protocol-title">Plan generation — PCOS modifications</div><div class="protocol-id">PCOS-01</div></div>
+      <div class="protocol-body">
+        <ul>
+          <li>Lower GI foods prioritised in meal plan (low glycaemic index to manage insulin resistance)</li>
+          <li>Higher protein target than equivalent non-PCOS user (Dr. D to specify exact delta — e.g. +10–15g)</li>
+          <li>Anti-inflammatory foods emphasised: omega-3, turmeric, leafy greens</li>
+          <li>Avoid calorie restriction below 1,400 kcal regardless of goal (PCOS floor — vs standard 1,200)</li>
+          <li>Exercise: resistance training prioritised over cardio for insulin sensitivity</li>
+          <li>Meal timing: distribute calories evenly across day — no skipping breakfast</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="protocol">
+      <div class="protocol-header"><div class="protocol-title">Cycle-aware adjustments</div><div class="protocol-id">PCOS-02</div></div>
+      <div class="protocol-body">
+        <p style="margin-bottom:12px;">Phase 1 does not implement cycle tracking. Deferred to Phase 2 consideration. Dr. D to advise whether cycle phase should modify daily targets.</p>
+        <div class="alert amber" style="margin-top:0;">
+          <h5>Dr. D input needed</h5>
+          <p>Should calorie or exercise targets shift based on cycle phase (follicular vs luteal)? If yes, which signals should the app collect and how should targets adjust?</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="protocol">
+      <div class="protocol-header"><div class="protocol-title">PCOS symptom monitoring</div><div class="protocol-id">PCOS-03</div></div>
+      <div class="protocol-body">
+        <ul>
+          <li>If user reports bloating, fatigue, or mood changes consistently for 5+ days — surface a gentle message: "Some PCOS symptoms can be influenced by your diet. Let's look at what's happening."</li>
+          <li>Prompt coaching chat, do not diagnose</li>
+          <li>Never suggest the app is treating PCOS — only supporting metabolic health</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <hr class="div" />
+
+
+  <!-- Safety flags -->
+  <div class="section">
+    <div class="section-label">05 — Safety Flags</div>
+    <div class="section-title">Assessment red flags</div>
+    <div class="section-desc">Certain assessment answers must trigger a response before plan generation proceeds. These are non-negotiable safety gates.</div>
+
+    <table style="background:#fff;border:1.5px solid var(--surface);border-radius:14px;overflow:hidden;">
+      <thead><tr><th>Flag</th><th>Trigger condition</th><th>App response</th><th>Plan generated?</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Pregnancy</strong></td><td>User selects pregnant or trying to conceive</td><td>Block plan. "Luceva Health is not designed for pregnancy. Please consult your OB-GYN."</td><td class="danger">No</td></tr>
+        <tr><td><strong>Breastfeeding</strong></td><td>User selects currently breastfeeding</td><td>Block plan. Redirect to doctor.</td><td class="danger">No</td></tr>
+        <tr><td><strong>Active eating disorder</strong></td><td>User reports active ED history or current restrictive behaviour</td><td>Block plan. Show ANAD / iCall resources. "We recommend working with a specialist."</td><td class="danger">No</td></tr>
+        <tr><td><strong>Severe symptoms</strong></td><td>Chest pain, fainting, extreme fatigue + shortness of breath</td><td>Show emergency message. "Please seek immediate medical attention." Link: 108 emergency.</td><td class="danger">No</td></tr>
+        <tr><td><strong>Uncontrolled diabetes</strong></td><td>Type 1 diabetes OR recent hospitalisation for diabetes</td><td>Proceed with warning. "Your plan will be conservative — please share it with your doctor."</td><td class="warn">Yes, with disclaimer</td></tr>
+        <tr><td><strong>Recent surgery / hospitalisation</strong></td><td>Within last 3 months</td><td>Proceed with caution flag. Restrict exercise targets. Note: "We've set conservative targets — clear with your doctor."</td><td class="warn">Yes, restricted plan</td></tr>
+        <tr><td><strong>BMI &lt; 18.5</strong></td><td>Calculated from height + weight at signup</td><td>No weight-loss plan allowed. Redirect to "Improve energy / Maintain" goals only.</td><td class="warn">Yes, goal-restricted</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <hr class="div" />
+
+
+  <!-- AI guardrails -->
+  <div class="section">
+    <div class="section-label">06 — AI Coaching Guardrails</div>
+    <div class="section-title">What the coaching AI can and cannot do</div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <div>
+        <div class="alert green" style="margin-bottom:0;">
+          <h5>Coaching AI can</h5>
+          <ul>
+            <li>Explain what a DMS score means and what drove it</li>
+            <li>Suggest meal alternatives based on plan goals</li>
+            <li>Explain why certain foods affect PCOS</li>
+            <li>Give general exercise guidance aligned with the plan</li>
+            <li>Motivate, encourage, and reframe setbacks</li>
+            <li>Clarify the "why" behind plan decisions</li>
+            <li>Refer to general nutrition principles and published guidelines</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="alert red" style="margin-bottom:0;">
+          <h5>Coaching AI cannot</h5>
+          <ul>
+            <li>Diagnose any medical condition</li>
+            <li>Recommend, adjust, or stop medication</li>
+            <li>Override the clinical plan targets</li>
+            <li>Claim to replace a doctor or dietitian</li>
+            <li>Interpret lab results</li>
+            <li>Advise on symptoms not in the user's logged data</li>
+            <li>Guarantee weight loss or health outcomes</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="alert amber" style="margin-top:16px;">
+      <h5>Crisis protocol</h5>
+      <p>If any message contains language suggesting self-harm, suicidal ideation, or severe distress, the coaching AI must immediately stop responding with health content and display: iCall (9152987821) and Vandrevala Foundation (1860-2662-345) helpline numbers with a short, warm message: "I hear you. Please reach out to someone who can help right now."</p>
+    </div>
+  </div>
+  <hr class="div" />
+
+
+  <!-- Sign-off -->
+  <div class="section">
+    <div class="section-label">07 — Sign-off</div>
+    <div class="section-title">Clinical approval required</div>
+
+    <div class="signoff">
+      <h4>The following items require Dr. D's explicit written approval before Phase 1 build begins</h4>
+      <div class="signoff-grid">
+        <div class="signoff-item">
+          <div class="signoff-label">Calorie ranges by profile</div>
+          <div class="signoff-val">Section 02 — full table of starting calorie targets</div>
+          <div class="signoff-status">Pending</div>
+        </div>
+        <div class="signoff-item">
+          <div class="signoff-label">PCOS protein delta</div>
+          <div class="signoff-val">Exact additional protein grams for PCOS users (PCOS-01)</div>
+          <div class="signoff-status">Pending</div>
+        </div>
+        <div class="signoff-item">
+          <div class="signoff-label">Cycle-aware adjustment decision</div>
+          <div class="signoff-val">Should Phase 2 track cycle phase and adjust targets? (PCOS-02)</div>
+          <div class="signoff-status">Pending</div>
+        </div>
+        <div class="signoff-item">
+          <div class="signoff-label">Assessment flag thresholds</div>
+          <div class="signoff-val">Section 05 — all seven safety flag conditions</div>
+          <div class="signoff-status">Pending</div>
+        </div>
+        <div class="signoff-item">
+          <div class="signoff-label">Plan generation rules (Sheet 4)</div>
+          <div class="signoff-val">Full rule engine: Luceva_Assessment_Logic.xlsx — Sheet 4</div>
+          <div class="signoff-status">Pending</div>
+        </div>
+        <div class="signoff-item">
+          <div class="signoff-label">DMS weight distribution</div>
+          <div class="signoff-val">8-signal weights (20/20/15/15/15/5/5/5) — confirm or adjust</div>
+          <div class="signoff-status">Pending</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="footer">
+    <div class="footer-brand">Luce<span>va</span> Health</div>
+    <div class="footer-right">Clinical Protocols v1.0 · July 2026<br/>Dr. Prashant Deshmukh sign-off required — do not build without it</div>
+  </div>
+
+</div>
+</body>
+</html>

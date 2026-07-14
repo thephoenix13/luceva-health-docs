@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luceva Health — Brand Kit</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --amber:      #D4892C;
+      --amber-light:#E8B060;
+      --amber-pale: #F5D9A8;
+      --coral:      #E8756A;
+      --coral-light:#F2A89F;
+      --coral-pale: #FADADD;
+      --espresso:   #2D1E14;
+      --taupe:      #7A6358;
+      --warm-grey:  #B0A099;
+      --cream:      #FDF8F1;
+      --surface:    #F7F0E6;
+      --white:      #FFFFFF;
+      --success:    #4CAF82;
+      --warning:    #F5C842;
+      --error:      #E85555;
+
+      --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-main:    'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-body:    'Inter', system-ui, sans-serif;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--cream);
+      color: var(--espresso);
+      line-height: 1.6;
+    }
+
+    /* ── Layout ── */
+    .page { max-width: 960px; margin: 0 auto; padding: 60px 32px 120px; }
+
+    section { margin-bottom: 80px; }
+
+    h1, h2, h3, h4 { font-family: var(--font-main); }
+
+    /* ── Section header ── */
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--espresso);
+      margin-bottom: 6px;
+    }
+    .section-desc {
+      font-size: 15px;
+      color: var(--taupe);
+      max-width: 600px;
+      margin-bottom: 40px;
+    }
+    .divider {
+      border: none;
+      border-top: 1px solid var(--surface);
+      margin-bottom: 80px;
+    }
+
+    /* ── Cover ── */
+    .cover {
+      background: var(--espresso);
+      border-radius: 20px;
+      padding: 72px 64px;
+      margin-bottom: 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .cover::before {
+      content: '';
+      position: absolute;
+      top: -80px; right: -80px;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212,137,44,0.25) 0%, transparent 70%);
+    }
+    .cover::after {
+      content: '';
+      position: absolute;
+      bottom: -100px; left: -60px;
+      width: 320px; height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(232,117,106,0.18) 0%, transparent 70%);
+    }
+    .cover-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 20px;
+    }
+    .cover-wordmark {
+      font-family: var(--font-main);
+      font-size: 64px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -1.5px;
+      line-height: 1;
+    }
+    .cover-wordmark span {
+      color: var(--amber);
+    }
+    .cover-sub {
+      font-family: var(--font-main);
+      font-size: 18px;
+      font-weight: 300;
+      color: rgba(255,255,255,0.55);
+      letter-spacing: 0.06em;
+      margin-top: 4px;
+    }
+    .cover-tagline {
+      margin-top: 32px;
+      font-size: 17px;
+      color: rgba(255,255,255,0.7);
+      font-style: italic;
+      font-weight: 300;
+      font-family: var(--font-main);
+      max-width: 420px;
+      line-height: 1.5;
+    }
+    .cover-meta {
+      margin-top: 48px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.3);
+      letter-spacing: 0.05em;
+    }
+
+    /* ── Logo section ── */
+    .logo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .logo-box {
+      border-radius: 16px;
+      padding: 48px 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .logo-box.light { background: var(--cream); border: 1.5px solid var(--surface); }
+    .logo-box.dark  { background: var(--espresso); }
+    .logo-box.amber { background: var(--amber); }
+    .logo-box.surface { background: var(--surface); border: 1.5px solid #e8ddd2; }
+
+    .logo-box-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-top: 24px;
+    }
+    .logo-box.light .logo-box-label,
+    .logo-box.surface .logo-box-label { color: var(--warm-grey); }
+    .logo-box.dark .logo-box-label,
+    .logo-box.amber .logo-box-label { color: rgba(255,255,255,0.5); }
+
+    /* Wordmark SVG styles */
+    .wordmark-lockup { display: flex; flex-direction: column; gap: 2px; }
+    .wordmark-name {
+      font-family: var(--font-main);
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      line-height: 1;
+    }
+    .wordmark-name.on-dark { color: #fff; }
+    .wordmark-name.on-light { color: var(--espresso); }
+    .wordmark-name .accent { color: var(--amber); }
+    .wordmark-name.on-dark .accent { color: var(--amber-light); }
+    .wordmark-name.on-amber { color: #fff; }
+    .wordmark-name.on-amber .accent { color: rgba(255,255,255,0.7); }
+
+    .wordmark-sub {
+      font-family: var(--font-main);
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+    .wordmark-sub.on-dark { color: rgba(255,255,255,0.45); }
+    .wordmark-sub.on-light { color: var(--taupe); }
+    .wordmark-sub.on-amber { color: rgba(255,255,255,0.6); }
+
+    /* icon mark */
+    .icon-mark {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .icon-mark.amber-bg { background: var(--amber); }
+    .icon-mark.white-bg { background: rgba(255,255,255,0.15); }
+    .icon-mark.cream-bg { background: var(--amber); }
+
+    /* ── Colour palette ── */
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 12px;
+    }
+    .swatch {
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+    .swatch-color {
+      height: 100px;
+    }
+    .swatch-info {
+      background: #fff;
+      padding: 14px 14px 16px;
+    }
+    .swatch-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--espresso);
+      margin-bottom: 2px;
+    }
+    .swatch-hex {
+      font-size: 11px;
+      color: var(--taupe);
+      font-family: 'SF Mono', 'Fira Code', monospace;
+    }
+    .swatch-use {
+      font-size: 10px;
+      color: var(--warm-grey);
+      margin-top: 4px;
+      line-height: 1.4;
+    }
+
+    .palette-section-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--taupe);
+      margin: 32px 0 16px;
+    }
+
+    /* ── Typography ── */
+    .type-specimen {
+      background: #fff;
+      border: 1.5px solid var(--surface);
+      border-radius: 16px;
+      padding: 40px;
+      margin-bottom: 16px;
+    }
+    .type-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 12px;
+    }
+    .type-meta {
+      font-size: 11px;
+      color: var(--warm-grey);
+      margin-top: 16px;
+      font-family: 'SF Mono', monospace;
+    }
+
+    /* ── Voice & Tone ── */
+    .voice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .voice-card {
+      background: #fff;
+      border: 1.5px solid var(--surface);
+      border-radius: 14px;
+      padding: 28px;
+    }
+    .voice-card h4 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--espresso);
+    }
+    .voice-card p, .voice-card li {
+      font-size: 14px;
+      color: var(--taupe);
+      line-height: 1.65;
+    }
+    .voice-card ul { padding-left: 18px; }
+    .voice-card ul li { margin-bottom: 6px; }
+
+    .comparison-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .comparison-box {
+      border-radius: 12px;
+      padding: 20px 24px;
+    }
+    .comparison-box.dont {
+      background: #fff0f0;
+      border: 1.5px solid #ffd0d0;
+    }
+    .comparison-box.do {
+      background: #f0faf5;
+      border: 1.5px solid #b8e8ce;
+    }
+    .comparison-box .tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .comparison-box.dont .tag { color: #e85555; }
+    .comparison-box.do .tag { color: #4caf82; }
+    .comparison-box p {
+      font-size: 14px;
+      line-height: 1.6;
+      font-style: italic;
+    }
+    .comparison-box.dont p { color: #8a4444; }
+    .comparison-box.do p { color: #2d6b4a; }
+
+    /* ── Imagery direction ── */
+    .imagery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .imagery-card {
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .imagery-preview {
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+    }
+    .imagery-body {
+      background: #fff;
+      border: 1.5px solid var(--surface);
+      border-top: none;
+      padding: 16px 18px;
+    }
+    .imagery-body h4 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--espresso);
+    }
+    .imagery-body p {
+      font-size: 13px;
+      color: var(--taupe);
+      line-height: 1.55;
+    }
+
+    /* ── UI Patterns ── */
+    .ui-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .ui-card {
+      background: #fff;
+      border: 1.5px solid var(--surface);
+      border-radius: 14px;
+      padding: 28px;
+    }
+    .ui-card h4 {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--taupe);
+      margin-bottom: 20px;
+    }
+
+    /* Button specimens */
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; align-items: center; }
+    .btn {
+      font-family: var(--font-main);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 12px 22px;
+      border-radius: 50px;
+      border: none;
+      cursor: default;
+      letter-spacing: 0.01em;
+    }
+    .btn-primary   { background: var(--amber); color: #fff; }
+    .btn-secondary { background: transparent; color: var(--amber); border: 2px solid var(--amber); }
+    .btn-ghost     { background: var(--surface); color: var(--espresso); }
+    .btn-danger    { background: var(--error); color: #fff; }
+    .btn-sm { font-size: 12px; padding: 8px 16px; }
+
+    /* Input specimen */
+    .input-demo {
+      border: 1.5px solid #ddd3c8;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      color: var(--espresso);
+      width: 100%;
+      background: var(--cream);
+      margin-bottom: 10px;
+    }
+    .input-demo:focus { outline: none; }
+    .input-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--espresso);
+      margin-bottom: 6px;
+    }
+    .input-group { margin-bottom: 16px; }
+
+    /* Card specimen */
+    .card-demo {
+      background: var(--cream);
+      border: 1.5px solid #ebe3d8;
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .card-demo-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 6px;
+    }
+    .card-demo-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--espresso);
+      margin-bottom: 4px;
+    }
+    .card-demo-val {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--espresso);
+      font-family: var(--font-main);
+      line-height: 1;
+      margin: 12px 0 4px;
+    }
+    .card-demo-sub {
+      font-size: 13px;
+      color: var(--taupe);
+    }
+
+    /* Badge specimen */
+    .badge-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 50px;
+      letter-spacing: 0.04em;
+    }
+    .badge-amber { background: var(--amber-pale); color: #8a5a10; }
+    .badge-coral { background: var(--coral-pale); color: #8a3830; }
+    .badge-green { background: #d6f5e6; color: #1f6640; }
+    .badge-grey  { background: var(--surface); color: var(--taupe); }
+
+    /* progress bar */
+    .progress-demo { margin-top: 16px; }
+    .progress-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--espresso);
+      margin-bottom: 6px;
+    }
+    .progress-track {
+      height: 8px;
+      background: var(--surface);
+      border-radius: 50px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+    .progress-fill { height: 100%; border-radius: 50px; }
+    .progress-fill.amber { background: var(--amber); width: 72%; }
+    .progress-fill.coral { background: var(--coral); width: 55%; }
+    .progress-fill.green { background: var(--success); width: 88%; }
+
+    /* ── Spacing ── */
+    .spacing-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .spacing-item { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .spacing-block { background: var(--amber-pale); border-radius: 4px; }
+    .spacing-val { font-size: 11px; color: var(--taupe); font-family: monospace; }
+
+    /* ── App Icon ── */
+    .icon-showcase {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      align-items: flex-end;
+    }
+    .app-icon {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .app-icon-shape {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #E8B060 0%, #D4892C 40%, #C86B55 100%);
+      overflow: hidden;
+      position: relative;
+    }
+    .app-icon-shape::before {
+      content: '';
+      position: absolute;
+      top: -30%;
+      right: -20%;
+      width: 80%;
+      height: 80%;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.12);
+    }
+    .app-icon-inner {
+      font-family: var(--font-main);
+      font-weight: 800;
+      color: #fff;
+      position: relative;
+      z-index: 1;
+      line-height: 1;
+    }
+    .app-icon-label {
+      font-size: 11px;
+      color: var(--taupe);
+      text-align: center;
+    }
+
+    /* ── Do/Don't ── */
+    .dd-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .dd-col h4 {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .dd-col.do h4 { color: #4caf82; }
+    .dd-col.dont h4 { color: #e85555; }
+    .dd-item {
+      background: #fff;
+      border: 1.5px solid var(--surface);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 10px;
+      font-size: 14px;
+      color: var(--taupe);
+      line-height: 1.5;
+    }
+    .dd-col.do .dd-item { border-color: #c2e8d4; }
+    .dd-col.dont .dd-item { border-color: #f5c0c0; }
+
+    /* ── Footer ── */
+    .brand-footer {
+      background: var(--espresso);
+      border-radius: 16px;
+      padding: 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand-footer .wordmark-name { font-size: 24px; }
+    .brand-footer-right {
+      text-align: right;
+      font-size: 12px;
+      color: rgba(255,255,255,0.3);
+      line-height: 1.8;
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ── Cover ── -->
+  <div class="cover">
+    <div class="cover-eyebrow">Brand Identity System · v1.0</div>
+    <div class="cover-wordmark">Luce<span>va</span></div>
+    <div class="cover-sub">H E A L T H</div>
+    <div class="cover-tagline">"Light on your journey to metabolic balance."</div>
+    <div class="cover-meta">Confidential · Internal Use Only · July 2026</div>
+  </div>
+
+
+  <!-- ── Brand Essence ── -->
+  <section>
+    <div class="section-label">01 — Brand Essence</div>
+    <div class="section-title">Who Luceva Health is</div>
+    <div class="section-desc">The foundation everything visual and verbal is built on.</div>
+
+    <div class="voice-grid">
+      <div class="voice-card">
+        <h4>Name meaning</h4>
+        <p><strong>Luce</strong> (Italian for <em>light</em>) + <strong>Eva</strong> (life, living). Luceva is the light that guides your living — a daily companion that illuminates what's happening inside your body and shows you a clear, warm path forward.</p>
+      </div>
+      <div class="voice-card">
+        <h4>Positioning</h4>
+        <p>India's first AI-powered metabolic health coach built specifically for women managing PCOS, weight, and hormonal health. Science-backed. Clinically designed. Warm enough to feel like a trusted friend.</p>
+      </div>
+      <div class="voice-card">
+        <h4>Promise</h4>
+        <p>Understand your body. Build habits that last. Feel better — not just look better. Luceva turns complex metabolic data into clear, daily guidance anyone can act on.</p>
+      </div>
+      <div class="voice-card">
+        <h4>Personality</h4>
+        <ul>
+          <li>Warm but precise</li>
+          <li>Knowledgeable without being clinical</li>
+          <li>Encouraging, never shaming</li>
+          <li>Grounded — no empty wellness fluff</li>
+          <li>Quietly confident</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <hr class="divider" />
+
+
+  <!-- ── Logo ── -->
+  <section>
+    <div class="section-label">02 — Logo & Wordmark</div>
+    <div class="section-title">Logo system</div>
+    <div class="section-desc">The Luceva wordmark uses Plus Jakarta Sans ExtraBold. The amber accent on "va" is the signature — it represents the glow, the light breaking through.</div>
+
+    <div class="logo-grid">
+
+      <!-- Light background -->
+      <div class="logo-box light">
+        <div class="wordmark-lockup">
+          <div class="wordmark-name on-light">Luce<span class="accent">va</span></div>
+          <div class="wordmark-sub on-light">Health</div>
+        </div>
+        <div class="logo-box-label">On light</div>
+      </div>
+
+      <!-- Dark background -->
+      <div class="logo-box dark">
+        <div class="wordmark-lockup">
+          <div class="wordmark-name on-dark">Luce<span class="accent">va</span></div>
+          <div class="wordmark-sub on-dark">Health</div>
+        </div>
+        <div class="logo-box-label">On dark (espresso)</div>
+      </div>
+
+      <!-- Amber background -->
+      <div class="logo-box amber">
+        <div class="wordmark-lockup">
+          <div class="wordmark-name on-amber">Luce<span class="accent">va</span></div>
+          <div class="wordmark-sub on-amber">Health</div>
+        </div>
+        <div class="logo-box-label">On brand amber</div>
+      </div>
+
+      <!-- Surface background (app nav use) -->
+      <div class="logo-box surface">
+        <div class="wordmark-lockup">
+          <div class="wordmark-name on-light">Luce<span class="accent">va</span></div>
+          <div class="wordmark-sub on-light">Health</div>
+        </div>
+        <div class="logo-box-label">On surface / cards</div>
+      </div>
+
+    </div>
+
+    <!-- App Icon -->
+    <div style="margin-top: 40px;">
+      <div class="section-label" style="margin-bottom: 20px;">App icon</div>
+      <div class="icon-showcase">
+        <div class="app-icon">
+          <div class="app-icon-shape" style="width:120px;height:120px;border-radius:28px;">
+            <div class="app-icon-inner" style="font-size:48px;">L</div>
+          </div>
+          <div class="app-icon-label">120px<br>App Store</div>
+        </div>
+        <div class="app-icon">
+          <div class="app-icon-shape" style="width:80px;height:80px;border-radius:20px;">
+            <div class="app-icon-inner" style="font-size:32px;">L</div>
+          </div>
+          <div class="app-icon-label">80px<br>Home screen</div>
+        </div>
+        <div class="app-icon">
+          <div class="app-icon-shape" style="width:48px;height:48px;border-radius:12px;">
+            <div class="app-icon-inner" style="font-size:20px;">L</div>
+          </div>
+          <div class="app-icon-label">48px<br>Notification</div>
+        </div>
+        <div class="app-icon">
+          <div class="app-icon-shape" style="width:32px;height:32px;border-radius:8px;">
+            <div class="app-icon-inner" style="font-size:14px;">L</div>
+          </div>
+          <div class="app-icon-label">32px<br>Favicon</div>
+        </div>
+      </div>
+      <p style="margin-top:20px;font-size:13px;color:var(--taupe);max-width:520px;">Icon gradient runs from Amber Light (#E8B060) at top-left to Brand Amber (#D4892C) at centre to Coral (#C86B55) at bottom-right — representing the warmth spectrum of the Luceva palette.</p>
+    </div>
+  </section>
+  <hr class="divider" />
+
+
+  <!-- ── Colour ── -->
+  <section>
+    <div class="section-label">03 — Colour Palette</div>
+    <div class="section-title">Brand colours</div>
+    <div class="section-desc">Warm amber as the primary signal of light and energy. Coral rose as the human, feminine accent. Deep espresso anchors the system with clinical authority.</div>
+
+    <div class="palette-section-label">Primary</div>
+    <div class="palette-grid">
+      <div class="swatch">
+        <div class="swatch-color" style="background:#D4892C;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Brand Amber</div>
+          <div class="swatch-hex">#D4892C</div>
+          <div class="swatch-use">Primary CTA, key accents, icon mark</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#E8B060;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Amber Light</div>
+          <div class="swatch-hex">#E8B060</div>
+          <div class="swatch-use">Hover states, gradients, highlights</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#F5D9A8;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Amber Pale</div>
+          <div class="swatch-hex">#F5D9A8</div>
+          <div class="swatch-use">Badges, tag backgrounds, tints</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#2D1E14;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Espresso</div>
+          <div class="swatch-hex">#2D1E14</div>
+          <div class="swatch-use">Primary text, dark backgrounds</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="palette-section-label">Secondary</div>
+    <div class="palette-grid">
+      <div class="swatch">
+        <div class="swatch-color" style="background:#E8756A;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Coral</div>
+          <div class="swatch-hex">#E8756A</div>
+          <div class="swatch-use">Alerts, secondary accent, warmth</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#F2A89F;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Coral Light</div>
+          <div class="swatch-hex">#F2A89F</div>
+          <div class="swatch-use">Subtle warnings, soft indicators</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#FADADD;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Coral Pale</div>
+          <div class="swatch-hex">#FADADD</div>
+          <div class="swatch-use">Warning backgrounds, error tints</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="palette-section-label">Neutrals</div>
+    <div class="palette-grid">
+      <div class="swatch">
+        <div class="swatch-color" style="background:#7A6358;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Taupe</div>
+          <div class="swatch-hex">#7A6358</div>
+          <div class="swatch-use">Secondary text, labels</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#B0A099;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Warm Grey</div>
+          <div class="swatch-hex">#B0A099</div>
+          <div class="swatch-use">Disabled states, placeholders</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#F7F0E6;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Surface</div>
+          <div class="swatch-hex">#F7F0E6</div>
+          <div class="swatch-use">Card backgrounds, dividers</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#FDF8F1;border:1px solid #ede6db;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Cream</div>
+          <div class="swatch-hex">#FDF8F1</div>
+          <div class="swatch-use">App background, page base</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="palette-section-label">System / Semantic</div>
+    <div class="palette-grid">
+      <div class="swatch">
+        <div class="swatch-color" style="background:#4CAF82;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Success Green</div>
+          <div class="swatch-hex">#4CAF82</div>
+          <div class="swatch-use">Goals met, streaks, positive DMS</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#F5C842;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Warning Yellow</div>
+          <div class="swatch-hex">#F5C842</div>
+          <div class="swatch-use">Moderate DMS, caution states</div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-color" style="background:#E85555;"></div>
+        <div class="swatch-info">
+          <div class="swatch-name">Error Red</div>
+          <div class="swatch-hex">#E85555</div>
+          <div class="swatch-use">Low DMS, missed targets, errors</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <hr class="divider" />
+
+
+  <!-- ── Typography ── -->
+  <section>
+    <div class="section-label">04 — Typography</div>
+    <div class="section-title">Type system</div>
+    <div class="section-desc">Three typefaces, each with a clear role. Never mix display and body in the same sentence.</div>
+
+    <!-- Display -->
+    <div class="type-specimen">
+      <div class="type-label">Display — Plus Jakarta Sans</div>
+      <div style="font-family:'Plus Jakarta Sans',sans-serif; font-size:52px; font-weight:800; color:var(--espresso); line-height:1.1; letter-spacing:-1.5px;">
+        Your body knows.<br/><span style="color:var(--amber); font-weight:300; font-style:italic; letter-spacing:-0.5px;">Listen to it.</span>
+      </div>
+      <div class="type-meta">Plus Jakarta Sans · 800 ExtraBold + 300 Light Italic · Used in hero screens, onboarding, marketing</div>
+    </div>
+
+    <!-- Heading -->
+    <div class="type-specimen">
+      <div class="type-label">Heading — Plus Jakarta Sans</div>
+      <div style="font-family:'Plus Jakarta Sans',sans-serif; color:var(--espresso);">
+        <div style="font-size:36px; font-weight:800; line-height:1.15; letter-spacing:-0.5px;">Metabolic Score</div>
+        <div style="font-size:28px; font-weight:700; margin-top:8px;">Today's Progress</div>
+        <div style="font-size:22px; font-weight:600; margin-top:8px; color:var(--taupe);">Morning Check-in</div>
+        <div style="font-size:17px; font-weight:600; margin-top:8px; color:var(--taupe);">Section Labels &amp; Navigation</div>
+      </div>
+      <div class="type-meta">Plus Jakarta Sans · 800 / 700 / 600 · Used in all UI headings, navigation, cards</div>
+    </div>
+
+    <!-- Body -->
+    <div class="type-specimen">
+      <div class="type-label">Body — Inter</div>
+      <div style="font-family:'Inter',sans-serif; color:var(--espresso);">
+        <div style="font-size:16px; font-weight:400; line-height:1.7; max-width:520px; margin-bottom:16px;">Your protein intake today was lower than your target. Try adding a small serving of dals or paneer to your next meal — it'll help maintain muscle while your body adjusts to the new routine.</div>
+        <div style="font-size:14px; font-weight:400; color:var(--taupe); line-height:1.65;">14px Regular · Secondary text, descriptions, helper copy, timestamps, labels below charts</div>
+        <div style="font-size:12px; font-weight:500; color:var(--warm-grey); letter-spacing:0.06em; text-transform:uppercase; margin-top:10px;">12px Medium Caps · Micro labels, metadata, chart axes</div>
+      </div>
+      <div class="type-meta">Inter · 400 / 500 / 600 · Used in all body text, descriptions, input fields, data</div>
+    </div>
+
+    <!-- Scale -->
+    <div class="type-specimen">
+      <div class="type-label">Type scale</div>
+      <table style="width:100%; border-collapse:collapse; font-family:var(--font-body); font-size:13px;">
+        <thead>
+          <tr style="border-bottom:1.5px solid var(--surface);">
+            <th style="text-align:left;padding:8px 0;color:var(--taupe);font-weight:600;">Name</th>
+            <th style="text-align:left;padding:8px 0;color:var(--taupe);font-weight:600;">Size</th>
+            <th style="text-align:left;padding:8px 0;color:var(--taupe);font-weight:600;">Weight</th>
+            <th style="text-align:left;padding:8px 0;color:var(--taupe);font-weight:600;">Font</th>
+            <th style="text-align:left;padding:8px 0;color:var(--taupe);font-weight:600;">Use</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-bottom:1px solid var(--surface);">
+            <td style="padding:10px 0;font-weight:600;">Hero</td>
+            <td style="padding:10px 0;">48–64px</td>
+            <td style="padding:10px 0;">800 / 300i</td>
+            <td style="padding:10px 0;">Plus Jakarta Sans</td>
+            <td style="padding:10px 0;color:var(--taupe);">Onboarding, marketing hero</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--surface);">
+            <td style="padding:10px 0;font-weight:600;">H1</td>
+            <td style="padding:10px 0;">32–36px</td>
+            <td style="padding:10px 0;">800</td>
+            <td style="padding:10px 0;">Plus Jakarta Sans</td>
+            <td style="padding:10px 0;color:var(--taupe);">Screen titles, DMS score display</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--surface);">
+            <td style="padding:10px 0;font-weight:600;">H2</td>
+            <td style="padding:10px 0;">24–28px</td>
+            <td style="padding:10px 0;">700</td>
+            <td style="padding:10px 0;">Plus Jakarta Sans</td>
+            <td style="padding:10px 0;color:var(--taupe);">Section headings, card titles</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--surface);">
+            <td style="padding:10px 0;font-weight:600;">H3</td>
+            <td style="padding:10px 0;">18–20px</td>
+            <td style="padding:10px 0;">600</td>
+            <td style="padding:10px 0;">Plus Jakarta Sans</td>
+            <td style="padding:10px 0;color:var(--taupe);">Sub-sections, modal titles</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--surface);">
+            <td style="padding:10px 0;font-weight:600;">Body</td>
+            <td style="padding:10px 0;">15–16px</td>
+            <td style="padding:10px 0;">400</td>
+            <td style="padding:10px 0;">Inter</td>
+            <td style="padding:10px 0;color:var(--taupe);">Insight messages, coach text</td>
+          </tr>
+          <tr style="border-bottom:1px solid var(--surface);">
+            <td style="padding:10px 0;font-weight:600;">Small</td>
+            <td style="padding:10px 0;">13–14px</td>
+            <td style="padding:10px 0;">400</td>
+            <td style="padding:10px 0;">Inter</td>
+            <td style="padding:10px 0;color:var(--taupe);">Secondary text, labels, hints</td>
+          </tr>
+          <tr>
+            <td style="padding:10px 0;font-weight:600;">Micro</td>
+            <td style="padding:10px 0;">10–12px</td>
+            <td style="padding:10px 0;">500–700</td>
+            <td style="padding:10px 0;">Inter / Plus Jakarta</td>
+            <td style="padding:10px 0;color:var(--taupe);">Caps labels, chart axes, badges</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <hr class="divider" />
+
+
+  <!-- ── Voice & Tone ── -->
+  <section>
+    <div class="section-label">05 — Voice &amp; Tone</div>
+    <div class="section-title">How Luceva speaks</div>
+    <div class="section-desc">The voice is consistent everywhere. The tone shifts depending on the moment — celebratory when you hit a goal, steady and calm when things are tough.</div>
+
+    <div class="voice-grid">
+      <div class="voice-card">
+        <h4>We are</h4>
+        <ul>
+          <li><strong>Warm</strong> — like a doctor who actually has time for you</li>
+          <li><strong>Precise</strong> — we say exactly what the data shows, no fluff</li>
+          <li><strong>Grounded</strong> — no "you've got this!" without context</li>
+          <li><strong>Empowering</strong> — we explain why, not just what</li>
+          <li><strong>Direct</strong> — short sentences, no jargon</li>
+        </ul>
+      </div>
+      <div class="voice-card">
+        <h4>We are not</h4>
+        <ul>
+          <li><strong>Preachy</strong> — no guilt, no shame</li>
+          <li><strong>Clinical</strong> — no cold doctor-speak</li>
+          <li><strong>Hyper-positive</strong> — no hollow cheerleading</li>
+          <li><strong>Vague</strong> — no "listen to your body" without data</li>
+          <li><strong>Alarming</strong> — we flag gently, not with red sirens</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="margin-top: 32px;">
+      <div class="section-label" style="margin-bottom: 12px;">Voice examples — Morning insight</div>
+      <div class="comparison-row">
+        <div class="comparison-box dont">
+          <div class="tag">Don't</div>
+          <p>"You didn't sleep well last night! Make sure you're getting enough rest for your health journey. Sleep is SO important!"</p>
+        </div>
+        <div class="comparison-box do">
+          <div class="tag">Do</div>
+          <p>"You got 5.5 hrs last night — your body recovers best above 7. Your energy may feel lower today. Keep meals lighter and skip the intense workout if you can."</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 16px;">
+      <div class="section-label" style="margin-bottom: 12px;">Voice examples — Goal missed</div>
+      <div class="comparison-row">
+        <div class="comparison-box dont">
+          <div class="tag">Don't</div>
+          <p>"You didn't hit your protein goal today 😞 Try harder tomorrow! Remember, consistency is key to reaching your goals!"</p>
+        </div>
+        <div class="comparison-box do">
+          <div class="tag">Do</div>
+          <p>"Protein was 38g short today. Your plan targets 65g to support muscle. Add a cup of curd or 2 eggs tomorrow morning and you'll get there."</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top: 16px;">
+      <div class="section-label" style="margin-bottom: 12px;">Voice examples — Streak celebration</div>
+      <div class="comparison-row">
+        <div class="comparison-box dont">
+          <div class="tag">Don't</div>
+          <p>"🎉🎊 AMAZING!!! You've completed 7 days!!! You're absolutely crushing it!! Keep going superstar!! 🌟🔥"</p>
+        </div>
+        <div class="comparison-box do">
+          <div class="tag">Do</div>
+          <p>"7 days logged. Your average DMS this week was 78 — that's 12 points above where you started. This is what consistency looks like."</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <hr class="divider" />
+
+
+  <!-- ── UI Patterns ── -->
+  <section>
+    <div class="section-label">06 — UI Patterns</div>
+    <div class="section-title">Components &amp; elements</div>
+    <div class="section-desc">Core building blocks of the Luceva app interface.</div>
+
+    <div class="ui-grid">
+
+      <!-- Buttons -->
+      <div class="ui-card">
+        <h4>Buttons</h4>
+        <div class="btn-row">
+          <button class="btn btn-primary">Log Today</button>
+          <button class="btn btn-secondary">View Plan</button>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-ghost">Skip</button>
+          <button class="btn btn-primary btn-sm">+ Add meal</button>
+          <button class="btn btn-secondary btn-sm">Edit</button>
+        </div>
+        <p style="font-size:12px;color:var(--taupe);margin-top:12px;">Primary: Amber fill · Secondary: Amber outline · Ghost: Surface fill · All corners 50px pill</p>
+      </div>
+
+      <!-- Cards -->
+      <div class="ui-card">
+        <h4>Stat card</h4>
+        <div class="card-demo">
+          <div class="card-demo-label">Daily Metabolic Score</div>
+          <div class="card-demo-val" style="color:var(--amber);">78</div>
+          <div class="card-demo-sub">Good · +6 from yesterday</div>
+          <div class="progress-demo" style="margin-top:14px;">
+            <div class="progress-track">
+              <div class="progress-fill amber"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inputs -->
+      <div class="ui-card">
+        <h4>Form inputs</h4>
+        <div class="input-group">
+          <div class="input-label">Weight today (kg)</div>
+          <input class="input-demo" type="text" value="58.4" readonly />
+        </div>
+        <div class="input-group">
+          <div class="input-label">How are you feeling?</div>
+          <input class="input-demo" type="text" placeholder="Describe in a few words…" readonly />
+        </div>
+        <p style="font-size:12px;color:var(--taupe);">Border: #ddd3c8 · Focus: amber border · Radius: 10px · Background: cream</p>
+      </div>
+
+      <!-- Progress bars -->
+      <div class="ui-card">
+        <h4>Progress bars</h4>
+        <div class="progress-demo">
+          <div class="progress-label-row"><span>Calories</span><span>1,420 / 1,800 kcal</span></div>
+          <div class="progress-track"><div class="progress-fill amber"></div></div>
+          <div class="progress-label-row"><span>Protein</span><span>42 / 65g</span></div>
+          <div class="progress-track"><div class="progress-fill coral"></div></div>
+          <div class="progress-label-row"><span>Steps</span><span>7,920 / 8,000</span></div>
+          <div class="progress-track"><div class="progress-fill green"></div></div>
+        </div>
+        <p style="font-size:12px;color:var(--taupe);margin-top:8px;">Track: Surface · Fill colours map to signal status · Height: 8px · Radius: 50px</p>
+      </div>
+
+      <!-- Badges -->
+      <div class="ui-card">
+        <h4>Badges &amp; tags</h4>
+        <div class="badge-row" style="margin-bottom:12px;">
+          <span class="badge badge-green">Goal met</span>
+          <span class="badge badge-amber">On track</span>
+          <span class="badge badge-coral">Needs attention</span>
+          <span class="badge badge-grey">Inactive</span>
+        </div>
+        <div class="badge-row">
+          <span class="badge badge-amber">Explore</span>
+          <span class="badge badge-amber" style="background:var(--amber);color:#fff;">Balance</span>
+          <span class="badge badge-amber" style="background:var(--espresso);color:#fff;">Thrive</span>
+        </div>
+        <p style="font-size:12px;color:var(--taupe);margin-top:12px;">Radius: 50px pill · 11px font · 600 weight · All caps labels use letter-spacing 0.06em</p>
+      </div>
+
+      <!-- Spacing -->
+      <div class="ui-card">
+        <h4>Spacing scale</h4>
+        <div class="spacing-row">
+          <div class="spacing-item">
+            <div class="spacing-block" style="width:4px;height:4px;"></div>
+            <div class="spacing-val">4</div>
+          </div>
+          <div class="spacing-item">
+            <div class="spacing-block" style="width:8px;height:8px;"></div>
+            <div class="spacing-val">8</div>
+          </div>
+          <div class="spacing-item">
+            <div class="spacing-block" style="width:12px;height:12px;"></div>
+            <div class="spacing-val">12</div>
+          </div>
+          <div class="spacing-item">
+            <div class="spacing-block" style="width:16px;height:16px;"></div>
+            <div class="spacing-val">16</div>
+          </div>
+          <div class="spacing-item">
+            <div class="spacing-block" style="width:24px;height:24px;"></div>
+            <div class="spacing-val">24</div>
+          </div>
+          <div class="spacing-item">
+            <div class="spacing-block" style="width:32px;height:32px;"></div>
+            <div class="spacing-val">32</div>
+          </div>
+          <div class="spacing-item">
+            <div class="spacing-block" style="width:48px;height:48px;"></div>
+            <div class="spacing-val">48</div>
+          </div>
+          <div class="spacing-item">
+            <div class="spacing-block" style="width:64px;height:64px;"></div>
+            <div class="spacing-val">64</div>
+          </div>
+        </div>
+        <p style="font-size:12px;color:var(--taupe);margin-top:20px;">Base unit: 4px. Card padding: 20–24px. Section gaps: 32–48px. Page margins: 16px (mobile) / 24px (tablet).</p>
+      </div>
+
+    </div>
+  </section>
+  <hr class="divider" />
+
+
+  <!-- ── Imagery ── -->
+  <section>
+    <div class="section-label">07 — Imagery Direction</div>
+    <div class="section-title">Visual style</div>
+    <div class="section-desc">Photography and illustration should feel warm, grounded, and real — not the polished, artificial wellness aesthetic.</div>
+
+    <div class="imagery-grid">
+      <div class="imagery-card">
+        <div class="imagery-preview" style="background:linear-gradient(135deg,#f5d9a8,#e8b060);">🥣</div>
+        <div class="imagery-body" style="border-radius:0 0 14px 14px;">
+          <h4>Real food, Indian context</h4>
+          <p>Dal, sabzi, roti, fruits — real meals, not stock-photo salads. Warm tones, natural light. Show what Indian women actually eat.</p>
+        </div>
+      </div>
+      <div class="imagery-card">
+        <div class="imagery-preview" style="background:linear-gradient(135deg,#fadadd,#f2a89f);">🧘‍♀️</div>
+        <div class="imagery-body" style="border-radius:0 0 14px 14px;">
+          <h4>Real bodies, real moments</h4>
+          <p>Women of diverse body types, skin tones, and ages — doing yoga, walking, cooking. No unrealistic fitness models.</p>
+        </div>
+      </div>
+      <div class="imagery-card">
+        <div class="imagery-preview" style="background:linear-gradient(135deg,#d6f5e6,#b8e8ce);">📊</div>
+        <div class="imagery-body" style="border-radius:0 0 14px 14px;">
+          <h4>Data made beautiful</h4>
+          <p>Charts in amber and coral on cream backgrounds. Progress rings. Clean, minimal. Science that feels approachable, not clinical.</p>
+        </div>
+      </div>
+      <div class="imagery-card">
+        <div class="imagery-preview" style="background:linear-gradient(135deg,#2d1e14,#4a3020);">🌅</div>
+        <div class="imagery-body" style="border-radius:0 0 14px 14px;">
+          <h4>Warmth &amp; light metaphors</h4>
+          <p>Golden hour light, sunrise, glowing amber tones — reinforcing the "luce" (light) brand meaning. No cold, blue-tinted aesthetics.</p>
+        </div>
+      </div>
+      <div class="imagery-card">
+        <div class="imagery-preview" style="background:linear-gradient(135deg,#f7f0e6,#fdf8f1);">✍️</div>
+        <div class="imagery-body" style="border-radius:0 0 14px 14px;">
+          <h4>What to avoid</h4>
+          <p>Stock-photo perfection. Bikini bodies. Blue-tinted gym aesthetics. White backgrounds with no warmth. Heavily filtered or AI-generated people.</p>
+        </div>
+      </div>
+      <div class="imagery-card">
+        <div class="imagery-preview" style="background:linear-gradient(135deg,#e8b060,#d4892c);">🩺</div>
+        <div class="imagery-body" style="border-radius:0 0 14px 14px;">
+          <h4>Clinical credibility cues</h4>
+          <p>Dr. D's presence — professional but warm. Stethoscopes, lab reports, and check-up moments shown with amber warmth, never cold clinical blue.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <hr class="divider" />
+
+
+  <!-- ── Do / Don't ── -->
+  <section>
+    <div class="section-label">08 — Do's &amp; Don'ts</div>
+    <div class="section-title">Brand usage rules</div>
+    <div class="section-desc">These keep the brand coherent as it grows across screens, decks, and materials.</div>
+
+    <div class="dd-grid">
+      <div class="dd-col do">
+        <h4>Do</h4>
+        <div class="dd-item">Use the amber "va" accent in the wordmark exactly as specified</div>
+        <div class="dd-item">Pair Playfair Display with Plus Jakarta Sans for hero moments</div>
+        <div class="dd-item">Keep backgrounds in the warm cream / surface / espresso family</div>
+        <div class="dd-item">Use warm grey or taupe for secondary text — never pure #888 or #999</div>
+        <div class="dd-item">Keep a minimum clear space of 24px around the wordmark</div>
+        <div class="dd-item">Use the amber gradient for the app icon only — not in UI</div>
+        <div class="dd-item">Let white space breathe — Luceva is premium and uncluttered</div>
+        <div class="dd-item">Use DMS score colours consistently: green (85+), amber (70–84), coral (55–69), red (&lt;55)</div>
+      </div>
+      <div class="dd-col dont">
+        <h4>Don't</h4>
+        <div class="dd-item">Don't stretch, rotate, or recolour the wordmark</div>
+        <div class="dd-item">Don't use pure black (#000) or pure white (#fff) as backgrounds</div>
+        <div class="dd-item">Don't use a sans-serif for "Health" — it always stays in Plus Jakarta Sans weight 300</div>
+        <div class="dd-item">Don't place the logo on busy photography without a scrim</div>
+        <div class="dd-item">Don't use more than 2 brand colours on the same card or component</div>
+        <div class="dd-item">Don't use Playfair Display for body text or small labels</div>
+        <div class="dd-item">Don't add drop shadows to the wordmark — use background contrast instead</div>
+        <div class="dd-item">Don't use generic wellness imagery (salads, measuring tapes, scales)</div>
+      </div>
+    </div>
+  </section>
+  <hr class="divider" />
+
+
+  <!-- ── Taglines ── -->
+  <section>
+    <div class="section-label">09 — Taglines &amp; Copy Hooks</div>
+    <div class="section-title">Words that open doors</div>
+    <div class="section-desc">Pick one primary tagline. The others work as secondary headlines for specific contexts.</div>
+
+    <div class="voice-grid">
+      <div class="voice-card" style="border:2px solid var(--amber);">
+        <h4 style="color:var(--amber);">Primary tagline</h4>
+        <p style="font-family:var(--font-main);font-size:20px;font-weight:300;font-style:italic;color:var(--espresso);line-height:1.5;">"Light on your journey to metabolic balance."</p>
+      </div>
+      <div class="voice-card">
+        <h4>Onboarding hook</h4>
+        <p style="font-family:var(--font-main);font-size:18px;font-weight:300;font-style:italic;color:var(--espresso);line-height:1.5;">"Your body has been sending signals. We help you read them."</p>
+      </div>
+      <div class="voice-card">
+        <h4>Feature — Daily Score</h4>
+        <p style="font-family:var(--font-main);font-size:18px;font-weight:300;font-style:italic;color:var(--espresso);line-height:1.5;">"One number. Everything your body did today."</p>
+      </div>
+      <div class="voice-card">
+        <h4>Feature — AI coaching</h4>
+        <p style="font-family:var(--font-main);font-size:18px;font-weight:300;font-style:italic;color:var(--espresso);line-height:1.5;">"Ask your coach anything. At 2am if you need to."</p>
+      </div>
+      <div class="voice-card">
+        <h4>For PCOS</h4>
+        <p style="font-family:var(--font-main);font-size:18px;font-weight:300;font-style:italic;color:var(--espresso);line-height:1.5;">"PCOS isn't a life sentence. It's a pattern you can change."</p>
+      </div>
+      <div class="voice-card">
+        <h4>Growth / referral</h4>
+        <p style="font-family:var(--font-main);font-size:18px;font-weight:300;font-style:italic;color:var(--espresso);line-height:1.5;">"The doctor in your pocket. Designed for Indian women."</p>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── Footer ── -->
+  <div class="brand-footer">
+    <div class="wordmark-lockup">
+      <div class="wordmark-name on-dark">Luce<span class="accent">va</span></div>
+      <div class="wordmark-sub on-dark">Health</div>
+    </div>
+    <div class="brand-footer-right">
+      Brand Kit v1.0 · July 2026<br/>
+      Confidential — Internal Use Only<br/>
+      PrakritAI × Dr. Prashant Deshmukh
+    </div>
+  </div>
+
+</div>
+</body>
+</html>

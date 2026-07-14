@@ -1,0 +1,994 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dr. D — Product Plan</title>
+<style>
+  :root {
+    --forest: #0d2b1a;
+    --green: #1b5e3b;
+    --mid: #2e7d52;
+    --accent: #4caf7d;
+    --light: #d6f5e3;
+    --gold: #c8952a;
+    --gold-light: #fdf3dc;
+    --gold-mid: #e8b84b;
+    --amber: #f59e0b;
+    --rose: #e11d48;
+    --purple: #6d28d9;
+    --blue: #0369a1;
+    --text: #1a1a2e;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --bg: #fafaf7;
+    --white: #fff;
+    --card-shadow: 0 2px 12px rgba(0,0,0,.06);
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Segoe UI',system-ui,sans-serif; background:var(--bg); color:var(--text); font-size:14px; line-height:1.75; }
+
+  /* ── COVER ── */
+  .cover {
+    background: linear-gradient(145deg, #0d2b1a 0%, #1b5e3b 45%, #0f3d24 100%);
+    color:white; padding:72px 60px 60px; position:relative; overflow:hidden; min-height:360px;
+  }
+  .cover::before { content:''; position:absolute; top:-120px; right:-80px; width:560px; height:560px; border-radius:50%; background:rgba(200,149,42,.08); }
+  .cover::after { content:''; position:absolute; bottom:-100px; left:25%; width:420px; height:420px; border-radius:50%; background:rgba(255,255,255,.03); }
+  .cover-eye { font-size:11px; letter-spacing:3px; text-transform:uppercase; opacity:.55; margin-bottom:12px; }
+  .cover-wordmark { display:flex; align-items:baseline; gap:12px; margin-bottom:8px; }
+  .cover-name { font-size:52px; font-weight:900; letter-spacing:-2px; color:white; line-height:1; }
+  .cover-name span { color:var(--gold-mid); }
+  .cover-tagline-big { font-size:17px; opacity:.65; font-style:italic; font-weight:400; padding-bottom:2px; border-bottom:1px solid rgba(200,149,42,.4); }
+  .cover-sub { font-size:15px; opacity:.72; max-width:560px; margin:18px 0 32px; }
+  .cover-chips { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:36px; }
+  .cover-chip { background:rgba(200,149,42,.18); border:1px solid rgba(200,149,42,.35); color:var(--gold-mid); padding:5px 14px; border-radius:20px; font-size:11px; font-weight:700; }
+  .cover-meta { display:flex; gap:40px; flex-wrap:wrap; padding-top:22px; border-top:1px solid rgba(255,255,255,.12); }
+  .cover-meta .lbl { font-size:10px; text-transform:uppercase; letter-spacing:1px; opacity:.5; margin-bottom:3px; }
+  .cover-meta .val { font-size:13px; font-weight:600; }
+
+  /* ── LAYOUT ── */
+  .page { max-width:1040px; margin:0 auto; padding:52px 28px 100px; }
+  .two-col { display:grid; grid-template-columns:216px 1fr; gap:44px; align-items:start; }
+
+  /* ── TOC ── */
+  .toc { position:sticky; top:24px; background:white; border-radius:14px; padding:22px 18px; border:1px solid var(--border); box-shadow:var(--card-shadow); }
+  .toc-head { font-size:9px; font-weight:800; text-transform:uppercase; letter-spacing:1.5px; color:var(--muted); margin-bottom:14px; }
+  .toc a { display:block; font-size:12px; color:var(--muted); text-decoration:none; padding:4px 8px; border-left:2px solid transparent; transition:all .15s; line-height:1.4; }
+  .toc a:hover { color:var(--gold); border-left-color:var(--gold); padding-left:13px; }
+  .toc .tg { font-size:9px; font-weight:800; text-transform:uppercase; letter-spacing:1px; color:#d1d5db; margin:14px 0 4px 8px; }
+
+  /* ── TYPE ── */
+  section { margin-bottom:60px; scroll-margin-top:24px; }
+  h2 { font-size:24px; font-weight:800; color:var(--forest); border-left:5px solid var(--gold); padding-left:16px; margin-bottom:24px; }
+  h3 { font-size:14px; font-weight:700; color:var(--forest); margin:26px 0 10px; padding-left:12px; border-left:3px solid var(--gold-light); }
+  h4 { font-size:13px; font-weight:700; color:#374151; margin:14px 0 6px; }
+  p { color:#374151; margin-bottom:10px; }
+  ul,ol { padding-left:20px; }
+  li { margin-bottom:6px; color:#374151; }
+  strong { color:var(--forest); }
+  code { background:#f3f4f6; padding:1px 6px; border-radius:4px; font-size:12px; font-family:monospace; }
+
+  /* ── CARDS ── */
+  .card { background:white; border-radius:14px; padding:22px 24px; border:1px solid var(--border); box-shadow:var(--card-shadow); margin-bottom:16px; }
+  .card-gold { border-left:4px solid var(--gold); }
+  .card-green { border-left:4px solid var(--accent); }
+  .card-rose { border-left:4px solid var(--rose); }
+  .card-blue { border-left:4px solid var(--blue); }
+  .card-purple { border-left:4px solid var(--purple); }
+
+  /* ── GRIDS ── */
+  .g2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px; }
+  .g3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; margin-bottom:16px; }
+  .g4 { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:16px; }
+  .g5 { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; margin-bottom:16px; }
+
+  /* ── STAT TILES ── */
+  .stat { background:white; border-radius:12px; padding:18px; border:1px solid var(--border); text-align:center; box-shadow:var(--card-shadow); }
+  .stat-num { font-size:30px; font-weight:900; line-height:1; }
+  .stat-sub { font-size:10px; font-weight:700; color:var(--muted); margin-top:5px; text-transform:uppercase; letter-spacing:.5px; }
+  .stat-detail { font-size:11px; color:#9ca3af; margin-top:2px; }
+
+  /* ── BADGES ── */
+  .badge { display:inline-block; padding:2px 10px; border-radius:20px; font-size:11px; font-weight:700; }
+  .b-gold { background:var(--gold-light); color:#78350f; }
+  .b-green { background:#d1fae5; color:#065f46; }
+  .b-red { background:#fee2e2; color:#991b1b; }
+  .b-blue { background:#dbeafe; color:#1e40af; }
+  .b-purple { background:#ede9fe; color:#5b21b6; }
+  .b-gray { background:#f3f4f6; color:#374151; }
+
+  /* ── TABLES ── */
+  table { width:100%; border-collapse:collapse; font-size:13px; margin-bottom:16px; border-radius:10px; overflow:hidden; }
+  th { background:var(--forest); color:white; text-align:left; padding:10px 14px; font-size:11px; font-weight:700; letter-spacing:.5px; text-transform:uppercase; }
+  td { padding:10px 14px; border-bottom:1px solid var(--border); vertical-align:top; }
+  tr:last-child td { border-bottom:none; }
+  tr:hover td { background:#fafafa; }
+
+  /* ── ALERTS ── */
+  .alert { border-radius:10px; padding:13px 16px; font-size:13px; margin-bottom:14px; line-height:1.5; }
+  .alert-gold { background:var(--gold-light); border:1px solid var(--gold-mid); color:#78350f; }
+  .alert-green { background:#f0fdf4; border:1px solid #86efac; color:#14532d; }
+  .alert-blue { background:#eff6ff; border:1px solid #93c5fd; color:#1e3a8a; }
+  .alert-rose { background:#fff1f2; border:1px solid #fda4af; color:#881337; }
+
+  /* ── PILLAR CARDS ── */
+  .pillar { background:white; border-radius:14px; padding:20px; border:1px solid var(--border); box-shadow:var(--card-shadow); text-align:center; }
+  .pillar-icon { font-size:32px; margin-bottom:10px; }
+  .pillar-name { font-size:14px; font-weight:800; color:var(--forest); margin-bottom:4px; }
+  .pillar-desc { font-size:12px; color:var(--muted); line-height:1.5; }
+  .pillar-tags { display:flex; flex-wrap:wrap; gap:4px; justify-content:center; margin-top:10px; }
+  .pillar-tag { background:var(--gold-light); color:var(--gold); font-size:10px; font-weight:700; padding:2px 8px; border-radius:10px; }
+
+  /* ── DAILY FLOW ── */
+  .day-row { display:flex; gap:16px; margin-bottom:16px; align-items:flex-start; }
+  .day-time { background:var(--forest); color:white; border-radius:8px; padding:6px 12px; font-size:11px; font-weight:800; min-width:80px; text-align:center; margin-top:4px; }
+  .day-card { flex:1; background:white; border-radius:12px; padding:14px 18px; border:1px solid var(--border); box-shadow:var(--card-shadow); }
+  .day-title { font-size:13px; font-weight:700; color:var(--forest); margin-bottom:4px; }
+  .day-desc { font-size:12px; color:var(--muted); }
+  .day-example { background:var(--gold-light); border-radius:6px; padding:8px 12px; font-size:12px; color:#78350f; margin-top:8px; font-style:italic; }
+
+  /* ── PHASE TIMELINE ── */
+  .phase { background:white; border-radius:14px; border:1px solid var(--border); box-shadow:var(--card-shadow); overflow:hidden; margin-bottom:14px; }
+  .phase-head { padding:16px 20px; display:flex; align-items:center; gap:14px; }
+  .phase-num { width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:900; color:white; flex-shrink:0; }
+  .phase-info { flex:1; }
+  .phase-title { font-size:15px; font-weight:800; color:var(--forest); }
+  .phase-dur { font-size:11px; color:var(--muted); margin-top:1px; }
+  .phase-body { padding:14px 20px; border-top:1px solid var(--border); background:#fafaf7; }
+  .phase-cols { display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; }
+  .phase-col-title { font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.8px; color:var(--muted); margin-bottom:8px; }
+  .phase-col ul { font-size:12px; padding-left:16px; }
+  .phase-col li { margin-bottom:4px; }
+
+  /* ── TECH ── */
+  .tech-row { display:flex; align-items:flex-start; gap:14px; padding:12px 0; border-bottom:1px solid var(--border); }
+  .tech-layer { font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.8px; color:var(--muted); min-width:110px; padding-top:2px; }
+  .tech-choice { font-size:13px; font-weight:700; color:var(--forest); min-width:200px; }
+  .tech-why { font-size:12px; color:var(--muted); flex:1; }
+
+  /* ── PRICING ── */
+  .price-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:16px; }
+  .price-card { background:white; border:2px solid var(--border); border-radius:16px; padding:22px 18px; }
+  .price-card.featured { border-color:var(--gold); box-shadow:0 4px 24px rgba(200,149,42,.18); }
+  .price-eye { font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:1px; color:var(--gold); margin-bottom:8px; }
+  .price-name { font-size:16px; font-weight:800; color:var(--forest); margin-bottom:4px; }
+  .price-desc { font-size:11px; color:var(--muted); margin-bottom:14px; line-height:1.4; }
+  .price-amt { font-size:30px; font-weight:900; color:var(--green); line-height:1; }
+  .price-cycle { font-size:11px; color:var(--muted); margin-bottom:16px; }
+  .price-feat { font-size:12px; color:#374151; list-style:none; padding:0; }
+  .price-feat li { margin-bottom:5px; }
+  .price-feat li::before { content:'✓ '; color:var(--green); font-weight:700; }
+  .price-feat li.no::before { content:'✗ '; color:#d1d5db; }
+
+  /* ── SCREEN MOCKUP ── */
+  .screen { background:var(--forest); border-radius:20px; padding:20px; color:white; font-size:12px; max-width:280px; box-shadow:0 8px 30px rgba(0,0,0,.2); }
+  .screen-bar { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; font-size:10px; opacity:.6; }
+  .screen-greeting { font-size:18px; font-weight:800; margin-bottom:4px; }
+  .screen-sub { font-size:11px; opacity:.6; margin-bottom:16px; }
+  .screen-card { background:rgba(255,255,255,.1); border-radius:10px; padding:12px; margin-bottom:8px; }
+  .screen-card-label { font-size:9px; font-weight:700; text-transform:uppercase; letter-spacing:1px; opacity:.6; margin-bottom:4px; }
+  .screen-card-val { font-size:16px; font-weight:800; }
+  .screen-cta { background:var(--gold-mid); color:var(--forest); border-radius:10px; padding:10px; text-align:center; font-weight:700; font-size:12px; margin-top:12px; }
+
+  /* ── DIVIDER ── */
+  .divider { height:3px; background:linear-gradient(90deg,var(--gold),transparent); border-radius:2px; margin:52px 0 44px; }
+
+  /* ── GTM CHANNEL ── */
+  .ch { background:white; border-radius:12px; padding:16px 18px; border:1px solid var(--border); box-shadow:var(--card-shadow); }
+  .ch-top { display:flex; align-items:center; gap:12px; margin-bottom:10px; }
+  .ch-name { font-size:13px; font-weight:800; color:var(--forest); }
+  .ch-sub { font-size:11px; color:var(--muted); }
+  .ch-row { font-size:12px; display:flex; justify-content:space-between; padding:4px 0; border-bottom:1px solid #f3f4f6; }
+  .ch-row:last-child { border-bottom:none; }
+  .ch-row .ck { color:var(--muted); }
+  .ch-row .cv { font-weight:700; color:var(--forest); }
+
+  /* ── MILESTONE ── */
+  .ms { display:flex; gap:14px; padding:14px 0; border-bottom:1px solid var(--border); }
+  .ms:last-child { border-bottom:none; }
+  .ms-dot { width:36px; height:36px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:15px; flex-shrink:0; }
+  .ms-date { font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:1px; color:var(--muted); margin-bottom:2px; }
+  .ms-title { font-size:14px; font-weight:700; color:var(--forest); margin-bottom:2px; }
+  .ms-desc { font-size:12px; color:var(--muted); }
+
+  @media print {
+    .toc { display:none; }
+    .two-col { display:block; }
+    h2 { page-break-before:always; }
+    .cover { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  }
+  @media (max-width:760px) {
+    .two-col,.g2,.g3,.g4,.g5,.price-grid { grid-template-columns:1fr; }
+    .phase-cols { grid-template-columns:1fr; }
+    .cover { padding:44px 24px 36px; }
+    .cover-name { font-size:38px; }
+    .day-row { flex-direction:column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ COVER ══ -->
+<div class="cover">
+  <div class="cover-eye">Product Plan · Confidential · July 2026</div>
+  <div class="cover-wordmark">
+    <div class="cover-name">Dr.<span> D</span></div>
+    <div class="cover-tagline-big">Your health. Your doctor. Your daily.</div>
+  </div>
+  <div class="cover-sub">A daily lifestyle health app built on Dr. Prashant Deshmukh's clinical protocols. Personal coaching, wellness plans, and a daily check-in habit that actually sticks. Web first, India first, direct to consumer.</div>
+  <div class="cover-chips">
+    <span class="cover-chip">🌿 Full Wellness OS</span>
+    <span class="cover-chip">🤖 AI Daily Coach</span>
+    <span class="cover-chip">📋 Clinical Assessment</span>
+    <span class="cover-chip">📱 Web-first → Mobile</span>
+    <span class="cover-chip">🇮🇳 India B2C</span>
+    <span class="cover-chip">👨‍⚕️ Dr. Deshmukh Protocols</span>
+  </div>
+  <div class="cover-meta">
+    <div><div class="lbl">Clinical Co-Founder</div><div class="val">Dr. Prashant Deshmukh</div></div>
+    <div><div class="lbl">Product Lead</div><div class="val">Pratik Gade / PrakritAI</div></div>
+    <div><div class="lbl">Version</div><div class="val">v1.0 — July 2026</div></div>
+    <div><div class="lbl">Phase 1 Target</div><div class="val">Q4 2026</div></div>
+  </div>
+</div>
+
+<div class="page">
+<div class="two-col">
+
+<!-- TOC -->
+<aside class="toc">
+  <div class="toc-head">Contents</div>
+  <div class="tg">Vision</div>
+  <a href="#vision">1. Product Vision</a>
+  <a href="#pillars">2. The 5 Wellness Pillars</a>
+  <a href="#daily-exp">3. Daily Experience</a>
+  <div class="tg">Product</div>
+  <a href="#features">4. Feature Plan</a>
+  <a href="#assessment">5. Assessment Framework</a>
+  <a href="#ai-coach">6. AI Coaching Layer</a>
+  <a href="#screens">7. Key Screens</a>
+  <div class="tg">Business</div>
+  <a href="#pricing">8. Pricing</a>
+  <a href="#tech">9. Tech Stack</a>
+  <a href="#phases">10. Build Phases</a>
+  <a href="#gtm">11. Go-to-Market</a>
+  <a href="#metrics">12. Metrics</a>
+  <a href="#milestones">13. Milestones</a>
+</aside>
+
+<!-- MAIN -->
+<main>
+
+<!-- ══ 1. Vision ══ -->
+<section id="vision">
+  <h2>1. Product Vision</h2>
+  <div class="card card-gold">
+    <p style="font-size:16px;font-weight:700;color:var(--forest);line-height:1.5;">"Most health apps collect data. Dr. D tells you what it means — and gives you something practical to do about it, today."</p>
+  </div>
+  <div class="g2">
+    <div class="card" style="margin-bottom:0">
+      <h4 style="margin-top:0">What Dr. D is</h4>
+      <p>A daily health companion built on clinical protocols. Users complete a deep assessment on Day 1, get a wellness plan built from it, then check in daily — weight, sleep, mood, food, movement — with an AI coach that responds to what they actually logged, not a generic script.</p>
+      <p>The clinical engine is Dr. Deshmukh's obesity assessment protocol, expanded across all 5 wellness pillars. The brand is Dr. D.</p>
+    </div>
+    <div class="card" style="margin-bottom:0">
+      <h4 style="margin-top:0">What Dr. D is not</h4>
+      <ul>
+        <li>A calorie counter (HealthifyMe handles that)</li>
+        <li>A meditation app (Calm handles that)</li>
+        <li>A clinical EMR or practice management tool</li>
+        <li>A generic wellness to-do list</li>
+        <li>A substitute for a doctor's clinical judgment</li>
+        <li>Another app users open twice and forget</li>
+      </ul>
+    </div>
+  </div>
+  <h3>The Core Insight</h3>
+  <div class="card card-gold">
+    <p>Most people trying to get healthy hit the same wall. They don't understand what's actually happening in their body — why the diet isn't working, why sleep is wrecked, why stress sends them to the fridge. Generic advice doesn't account for their history, their joints, their psychology. And there's nobody checking in on them the next day.</p>
+    <p style="margin-bottom:0">Dr. D addresses all three: a deep personalised assessment, a plan built from it, and a daily AI coaching loop that adapts as things change. It should feel less like an app and more like a knowledgeable friend you can actually reach in the morning.</p>
+  </div>
+  <h3>Competitive Position</h3>
+  <table>
+    <thead><tr><th>App</th><th>What they do well</th><th>Where Dr. D wins</th></tr></thead>
+    <tbody>
+      <tr><td>HealthifyMe</td><td>Calorie tracking, large food database</td><td>Clinical depth, personalised psychology, daily coaching not just logging</td></tr>
+      <tr><td>Noom</td><td>Behaviour change, psychology-first</td><td>India-native, clinical protocols, Dr. credibility, WhatsApp-native</td></tr>
+      <tr><td>Calm / Headspace</td><td>Meditation and sleep</td><td>Holistic — sleep is one of 5 pillars, not the whole product</td></tr>
+      <tr><td>Practo / Docprime</td><td>Doctor booking</td><td>Continuous care, not transactional appointments</td></tr>
+      <tr><td>Generic diet apps</td><td>Simple, accessible</td><td>Clinical intelligence, personalisation depth, Dr. Deshmukh backing</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ══ 2. The 5 Pillars ══ -->
+<section id="pillars">
+  <h2>2. The 5 Wellness Pillars</h2>
+  <p>Dr. D tracks and coaches across 5 pillars. They're not independent — poor sleep undermines weight loss; chronic stress drives emotional eating; low fitness worsens sleep. Most apps track one of these. Dr. D tracks all five and shows the user how they connect.</p>
+  <div class="g5">
+    <div class="pillar">
+      <div class="pillar-icon">⚖️</div>
+      <div class="pillar-name">Weight</div>
+      <div class="pillar-desc">BMI, body composition, visceral fat risk, goal tracking</div>
+      <div class="pillar-tags"><span class="pillar-tag">BMI</span><span class="pillar-tag">Waist</span><span class="pillar-tag">Goal</span></div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-icon">🍽️</div>
+      <div class="pillar-name">Nutrition</div>
+      <div class="pillar-desc">Caloric targets, macros, meal patterns, eating behaviour</div>
+      <div class="pillar-tags"><span class="pillar-tag">Macros</span><span class="pillar-tag">Timing</span><span class="pillar-tag">Habits</span></div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-icon">🏃</div>
+      <div class="pillar-name">Movement</div>
+      <div class="pillar-desc">Activity level, joint-safe exercise prescription, steps, strength</div>
+      <div class="pillar-tags"><span class="pillar-tag">Steps</span><span class="pillar-tag">Exercise</span><span class="pillar-tag">Joints</span></div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-icon">😴</div>
+      <div class="pillar-name">Sleep</div>
+      <div class="pillar-desc">Hours, quality, OSA risk, sleep hygiene coaching</div>
+      <div class="pillar-tags"><span class="pillar-tag">Quality</span><span class="pillar-tag">OSA</span><span class="pillar-tag">Hygiene</span></div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-icon">🧠</div>
+      <div class="pillar-name">Mind</div>
+      <div class="pillar-desc">Stress, mood, emotional eating, self-efficacy, mental wellness</div>
+      <div class="pillar-tags"><span class="pillar-tag">Stress</span><span class="pillar-tag">Mood</span><span class="pillar-tag">CBT</span></div>
+    </div>
+  </div>
+  <div class="card card-gold">
+    <h4 style="margin-top:0">Why 5 pillars and not just weight?</h4>
+    <p>Because weight is downstream of everything else. A user who is sleep-deprived gains weight regardless of diet. A user who is chronically stressed will emotionally eat through any meal plan. A user with knee pain can't follow a standard exercise program.</p>
+    <p style="margin-bottom:0">Dr. D's intelligence connects the dots between pillars. When a user logs poor sleep for 3 nights, Dr. D flags: <em>"Your cravings today may be driven by poor sleep — your ghrelin is elevated. Here's how to handle it."</em> No other consumer app in India does this.</p>
+  </div>
+</section>
+
+<!-- ══ 3. Daily Experience ══ -->
+<section id="daily-exp">
+  <h2>3. The Daily Experience</h2>
+  <p>The daily experience is the product. The assessment, plan, and reports all exist to make it more useful. Three lightweight interactions a day — morning, midday, evening — that build a complete health picture over time while delivering something useful right now.</p>
+
+  <div class="day-row">
+    <div class="day-time">☀️ Morning<br/>7–9 AM</div>
+    <div class="day-card">
+      <div class="day-title">Morning Check-in (2 min)</div>
+      <div class="day-desc">How did you sleep? (1–5 tap), Current weight (optional), Energy level (1–5 tap), Morning intention (select from 3 suggestions or skip).</div>
+      <div class="day-example">"Good morning Priya 🌿 You slept 5.5 hours — that's below your target. Your body may signal extra hunger today. Drink a full glass of water before breakfast and have a high-protein meal to counteract ghrelin."</div>
+    </div>
+  </div>
+
+  <div class="day-row">
+    <div class="day-time">🌞 Midday<br/>12–1 PM</div>
+    <div class="day-card">
+      <div class="day-title">Midday Nudge (30 seconds)</div>
+      <div class="day-desc">Single smart push (WhatsApp or web notification). Contextual to their plan and morning check-in data. Never generic.</div>
+      <div class="day-example">"You have a 3 PM meeting — consider a 10-minute walk before it. Walking after lunch reduces blood sugar spikes by up to 22%. Your knee is mild-pain today so flat surface only. 🚶"</div>
+    </div>
+  </div>
+
+  <div class="day-row">
+    <div class="day-time">🌙 Evening<br/>7–9 PM</div>
+    <div class="day-card">
+      <div class="day-title">Evening Log (3 min)</div>
+      <div class="day-desc">How did eating go? (select from 4 options), Movement today (steps or manual), Mood/stress (1–5 tap), One reflection prompt (optional, 2–3 taps).</div>
+      <div class="day-example">"Great — you walked 7,200 steps today. That's 72% of your daily target. You mentioned eating a large dinner — try having your main meal before 7 PM tomorrow. It's one of your top 3 priority actions."</div>
+    </div>
+  </div>
+
+  <div class="alert alert-gold">
+    <strong>Design principle — never ask the user to type.</strong> Every daily interaction should be completable with taps only. Free-text is optional and rewarded but never required. A user who hasn't logged in 3 days should be able to re-engage with a single tap reply to a WhatsApp message.
+  </div>
+
+  <h3>Weekly & Monthly Touchpoints</h3>
+  <div class="g2">
+    <div class="card" style="margin-bottom:0">
+      <h4 style="margin-top:0">📊 Weekly Summary (Sunday)</h4>
+      <ul style="font-size:12px;">
+        <li>5-pillar score card vs last week</li>
+        <li>Best day of the week (most balanced)</li>
+        <li>One insight connecting pillar patterns ("Your worst sleep nights aligned with your highest stress days")</li>
+        <li>Next week's focus nudge (auto-selected from their weakest pillar)</li>
+      </ul>
+    </div>
+    <div class="card" style="margin-bottom:0">
+      <h4 style="margin-top:0">🔄 Monthly Re-Assessment</h4>
+      <ul style="font-size:12px;">
+        <li>Shortened 20-question re-assessment (key metrics only)</li>
+        <li>Side-by-side comparison with Month 1 baseline</li>
+        <li>Updated wellness plan reflecting changes</li>
+        <li>Progress report PDF (shareable with their doctor)</li>
+        <li>Subscription renewal anchor — seeing progress = renewal</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 4. Features ══ -->
+<section id="features">
+  <h2>4. Feature Plan</h2>
+  <table>
+    <thead><tr><th>Feature</th><th>Description</th><th>Phase</th><th>Priority</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Onboarding Assessment</strong></td><td>Extended Dr. D protocol across all 5 pillars. 25–30 min, patient-language, progress-saved. Generates baseline wellness profile.</td><td><span class="badge b-green">P1</span></td><td><span class="badge b-red">Must</span></td></tr>
+      <tr><td><strong>Wellness Dashboard</strong></td><td>5-pillar score card with trend arrows. Today's check-in status. Quick-action buttons. Clean, gold/green visual language.</td><td><span class="badge b-green">P1</span></td><td><span class="badge b-red">Must</span></td></tr>
+      <tr><td><strong>Morning Check-in</strong></td><td>Sleep, weight, energy — 3 tap-inputs. Personalised insight delivered immediately after.</td><td><span class="badge b-green">P1</span></td><td><span class="badge b-red">Must</span></td></tr>
+      <tr><td><strong>Evening Log</strong></td><td>Eating quality, movement, mood, stress — tap-only. No food database or barcode scanning.</td><td><span class="badge b-green">P1</span></td><td><span class="badge b-red">Must</span></td></tr>
+      <tr><td><strong>Personalised Wellness Plan</strong></td><td>Generated from assessment. 5-section plan: diet targets, exercise protocol, sleep schedule, stress management, mindset practices. Refreshed monthly.</td><td><span class="badge b-green">P1</span></td><td><span class="badge b-red">Must</span></td></tr>
+      <tr><td><strong>WhatsApp Daily Nudge</strong></td><td>One contextual message per day via WhatsApp. Single-tap response to log. Highest-engagement channel in India.</td><td><span class="badge b-green">P1</span></td><td><span class="badge b-red">Must</span></td></tr>
+      <tr><td><strong>Progress Tracking</strong></td><td>Weight trend chart, pillar trend over 7/30/90 days, streak tracker, milestone badges.</td><td><span class="badge b-green">P1</span></td><td><span class="badge b-red">Must</span></td></tr>
+      <tr><td><strong>AI Coaching Chat</strong></td><td>Ask-anything health Q&A powered by Claude API, grounded in user's own profile. "Why am I craving sugar at 3 PM?" gets a personalised answer, not a generic one.</td><td><span class="badge b-green">P1</span></td><td><span class="badge b-red">Must</span></td></tr>
+      <tr><td><strong>Weekly Insight Report</strong></td><td>Auto-generated Sunday summary with cross-pillar pattern detection. Delivered via email + viewable in app.</td><td><span class="badge b-blue">P2</span></td><td><span class="badge b-gold">Should</span></td></tr>
+      <tr><td><strong>Monthly Re-Assessment</strong></td><td>Shortened follow-up + comparison with baseline. Shows change across all 5 pillars.</td><td><span class="badge b-blue">P2</span></td><td><span class="badge b-red">Must</span></td></tr>
+      <tr><td><strong>Content Library</strong></td><td>Dr. Deshmukh's short-form video tips (2–5 min), evidence-based articles, meal plan templates. Curated by pillar and user profile.</td><td><span class="badge b-blue">P2</span></td><td><span class="badge b-gold">Should</span></td></tr>
+      <tr><td><strong>Community Groups</strong></td><td>Segment-specific groups (PCOS, Metabolic health, Weight loss, Post-bariatric). Moderated. Weekly challenge.</td><td><span class="badge b-blue">P2</span></td><td><span class="badge b-gold">Should</span></td></tr>
+      <tr><td><strong>Doctor Consult Access</strong></td><td>Premium: async messaging with Dr. Deshmukh or network specialists. Profile + report auto-shared.</td><td><span class="badge b-purple">P3</span></td><td><span class="badge b-gold">Should</span></td></tr>
+      <tr><td><strong>Report PDF Export</strong></td><td>Monthly progress report downloadable as PDF. Shareable with any doctor, not just Dr. D specialists.</td><td><span class="badge b-blue">P2</span></td><td><span class="badge b-gold">Should</span></td></tr>
+      <tr><td><strong>GLP-1 Eligibility Check</strong></td><td>Fast-track module for users interested in semaglutide/tirzepatide. Outputs eligibility indicator + specialist match.</td><td><span class="badge b-blue">P2</span></td><td><span class="badge b-gold">Should</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ══ 5. Assessment Framework ══ -->
+<section id="assessment">
+  <h2>5. Assessment Framework</h2>
+  <p>The onboarding assessment is the most important moment in the product. Done right, it gives the user the "this app actually knows me" feeling before they've even seen the dashboard. It needs to feel like a conversation, not a form — and it needs to collect enough to power 90 days of personalised coaching.</p>
+
+  <div class="g2">
+    <div>
+      <h3>Assessment Structure</h3>
+      <table>
+        <thead><tr><th>Module</th><th>Domains Covered</th><th>Questions</th></tr></thead>
+        <tbody>
+          <tr><td><strong>About You</strong></td><td>Age, gender, height, weight, goals, lifestyle</td><td>8</td></tr>
+          <tr><td><strong>Weight History</strong></td><td>Pattern, triggers, past attempts, timeline</td><td>6</td></tr>
+          <tr><td><strong>Medical Background</strong></td><td>Comorbidities, medications, family history</td><td>10</td></tr>
+          <tr><td><strong>Nutrition & Eating</strong></td><td>Meal patterns, food quality, eating behaviours, triggers</td><td>14</td></tr>
+          <tr><td><strong>Movement & Body</strong></td><td>Activity level, joint pain, exercise history, fitness</td><td>10</td></tr>
+          <tr><td><strong>Sleep & Stress</strong></td><td>Sleep quality, OSA risk, stressors, coping</td><td>8</td></tr>
+          <tr><td><strong>Mind & Mood</strong></td><td>Mental wellness, self-efficacy, motivation, mindset</td><td>8</td></tr>
+          <tr><td><strong>Goals & Readiness</strong></td><td>Target weight, timeline, commitment, concerns</td><td>6</td></tr>
+        </tbody>
+      </table>
+      <div class="alert alert-gold" style="margin-top:0">
+        <strong>~70 questions</strong> total. Estimated completion time: 15–20 minutes. Shown as 8 short sections with a progress bar — never feels like 70 questions.
+      </div>
+    </div>
+    <div>
+      <h3>Assessment UX Rules</h3>
+      <div class="card" style="margin-bottom:10px;">
+        <h4 style="margin-top:0">Language is consumer-first, not clinical</h4>
+        <p style="font-size:12px;">Not: "Do you exhibit purging behaviour?" → "Have you ever made yourself sick after eating to manage your weight? (No judgment — this helps us understand your history.)"</p>
+      </div>
+      <div class="card" style="margin-bottom:10px;">
+        <h4 style="margin-top:0">Save progress automatically</h4>
+        <p style="font-size:12px;">Users can leave mid-assessment and return. Session saved by email from Section 1 onwards. Drop-off recovery email sent after 2 hours.</p>
+      </div>
+      <div class="card" style="margin-bottom:10px;">
+        <h4 style="margin-top:0">Sensitive sections get explicit reassurance</h4>
+        <p style="font-size:12px;">Before reproductive health and mental health sections: "This section is completely optional and private. Your answers help us personalise your plan — nothing is shared without your permission."</p>
+      </div>
+      <div class="card" style="margin-bottom:0;">
+        <h4 style="margin-top:0">Immediate micro-insights during the form</h4>
+        <p style="font-size:12px;">After height/weight: BMI shows instantly. After sleep questions: "You may be experiencing sleep-driven hunger — we'll address this in your plan." Keeps users engaged before the final report.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 6. AI Coach ══ -->
+<section id="ai-coach">
+  <h2>6. AI Coaching Layer</h2>
+  <p>The AI coach is the difference between a tracking app and something users actually talk to. It runs on Claude API (claude-sonnet-5), with two things loaded in as context: the user's complete assessment profile and Dr. Deshmukh's clinical protocols.</p>
+
+  <div class="g2">
+    <div class="card card-gold" style="margin-bottom:0">
+      <h4 style="margin-top:0">What the AI coach does</h4>
+      <ul style="font-size:12px;">
+        <li><strong>Daily insight generation</strong> — morning check-in response tailored to that day's data</li>
+        <li><strong>Cross-pillar pattern detection</strong> — "your 3 worst sleep nights correlate with your highest stress days"</li>
+        <li><strong>On-demand Q&A</strong> — user asks "why am I not losing weight?" → personalised answer using their profile</li>
+        <li><strong>Plan adaptation</strong> — if user reports knee pain worsening, exercise plan auto-adjusts</li>
+        <li><strong>Escalation flagging</strong> — if PHQ-2 indicators worsen over 2 weeks, flags for doctor review</li>
+        <li><strong>Accountability prompts</strong> — based on check-in gaps and logged patterns</li>
+      </ul>
+    </div>
+    <div class="card" style="margin-bottom:0">
+      <h4 style="margin-top:0">How it works technically</h4>
+      <ul style="font-size:12px;">
+        <li>User profile + assessment data stored in Supabase</li>
+        <li>Each AI interaction prepends a compressed user context (400–600 tokens) to the prompt</li>
+        <li>Clinical guardrails: Dr. Deshmukh's protocols loaded as system instructions</li>
+        <li>Disclaimer shown on all AI responses: "For guidance only — consult your doctor for medical decisions"</li>
+        <li>Response cached for identical questions (cost control)</li>
+        <li>Model: <code>claude-sonnet-5</code> for daily coach; <code>claude-haiku-4-5</code> for quick nudges</li>
+      </ul>
+      <div class="alert alert-gold" style="margin-top:12px;margin-bottom:0">
+        <strong>Cost estimate:</strong> ~₹2–4 per user per month in Claude API costs at typical daily usage. Fully covered within the ₹299 subscription margin.
+      </div>
+    </div>
+  </div>
+
+  <h3>Sample AI Coach Interactions</h3>
+  <table>
+    <thead><tr><th>User Situation</th><th>User Input</th><th>Dr. D AI Response Style</th></tr></thead>
+    <tbody>
+      <tr><td>Priya, PCOS, logged poor sleep 3 nights</td><td>Morning check-in: Sleep = 2/5</td><td>"Your PCOS makes you more sensitive to sleep-related hunger hormones. Today especially: eat a high-protein breakfast within 1 hour of waking. Avoid the 3 PM snack trap — plan a protein-rich lunch before 1 PM."</td></tr>
+      <tr><td>Rajesh, T2DM risk, logged stress = 5/5</td><td>"Why is my blood sugar high even when I didn't eat badly?"</td><td>"Stress hormones (cortisol) directly raise blood sugar — this is called stress hyperglycaemia. It's especially common with your pattern of late-night work. A 10-minute walk after dinner reduces this by ~22%. Want me to add a post-dinner walk reminder?"</td></tr>
+      <tr><td>Vikram, plateau for 3 weeks</td><td>"I've been stuck at 89kg for 3 weeks. What's happening?"</td><td>"Plateaus are normal at week 3–5 as your metabolism adapts. Looking at your logs: your average sleep this week was 5.8h — below your 7h target. Sleep deprivation reduces fat oxidation by up to 55%. Let's tackle sleep first before changing your diet."</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ══ 7. Key Screens ══ -->
+<section id="screens">
+  <h2>7. Key Screens</h2>
+  <div class="g3">
+    <div>
+      <h3 style="margin-top:0">Home Dashboard</h3>
+      <div class="screen">
+        <div class="screen-bar"><span>Dr. D</span><span>9:41 AM</span></div>
+        <div class="screen-greeting">Good morning, Priya 🌿</div>
+        <div class="screen-sub">Day 23 · Week 4 streak</div>
+        <div class="screen-card">
+          <div class="screen-card-label">Today's Wellness Score</div>
+          <div class="screen-card-val" style="color:var(--gold-mid)">72 / 100</div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;">
+          <div class="screen-card" style="padding:8px;"><div class="screen-card-label">Weight</div><div style="font-size:13px;font-weight:700;">83.2 kg ↓</div></div>
+          <div class="screen-card" style="padding:8px;"><div class="screen-card-label">Sleep</div><div style="font-size:13px;font-weight:700;">6.5 hrs</div></div>
+          <div class="screen-card" style="padding:8px;"><div class="screen-card-label">Stress</div><div style="font-size:13px;font-weight:700;">3/5 😐</div></div>
+          <div class="screen-card" style="padding:8px;"><div class="screen-card-label">Steps</div><div style="font-size:13px;font-weight:700;">4,820</div></div>
+        </div>
+        <div class="screen-cta">✏️ Morning Check-in</div>
+      </div>
+    </div>
+    <div>
+      <h3 style="margin-top:0">AI Coach Chat</h3>
+      <div class="screen">
+        <div class="screen-bar"><span>Dr. D Coach</span><span>Ask me anything</span></div>
+        <div style="background:rgba(255,255,255,.08);border-radius:10px;padding:10px;margin-bottom:8px;font-size:11px;">
+          <div style="opacity:.6;font-size:9px;margin-bottom:4px;">YOU</div>
+          Why am I so hungry at 3 PM every day?
+        </div>
+        <div style="background:rgba(200,149,42,.15);border-radius:10px;padding:10px;margin-bottom:8px;font-size:11px;border-left:2px solid var(--gold-mid);">
+          <div style="color:var(--gold-mid);font-size:9px;font-weight:700;margin-bottom:4px;">Dr. D</div>
+          Based on your logs: your lunch has been around 12:30 PM and averaging ~350 kcal — that's below your 550 kcal target. By 3 PM, your blood sugar dips sharply.<br/><br/>
+          Try adding 30g of protein to lunch (a boiled egg, paneer, or curd). Your PCOS means you're more insulin-sensitive — this will flatten the 3 PM crash.
+        </div>
+        <div style="background:rgba(255,255,255,.06);border-radius:8px;padding:8px;font-size:11px;color:rgba(255,255,255,.4);">Type a question or tap a suggestion below...</div>
+        <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">
+          <div style="background:rgba(255,255,255,.1);border-radius:20px;padding:4px 10px;font-size:10px;">Why is sleep important?</div>
+          <div style="background:rgba(255,255,255,.1);border-radius:20px;padding:4px 10px;font-size:10px;">My meal plan</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Weekly Report</h3>
+      <div class="screen">
+        <div class="screen-bar"><span>Week 4 Summary</span><span>📊</span></div>
+        <div class="screen-greeting" style="font-size:15px;margin-bottom:4px;">Your Week in Balance</div>
+        <div class="screen-sub">July 7 – July 13</div>
+        <div style="margin-bottom:10px;">
+          <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;"><span>⚖️ Weight</span><span style="color:#4caf7d;">↓ 0.4 kg ✓</span></div>
+          <div style="height:6px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden;"><div style="width:70%;height:100%;background:var(--gold-mid);border-radius:3px;"></div></div>
+        </div>
+        <div style="margin-bottom:10px;">
+          <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;"><span>😴 Sleep</span><span style="color:#f87171;">5.9 avg ✗</span></div>
+          <div style="height:6px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden;"><div style="width:40%;height:100%;background:#f87171;border-radius:3px;"></div></div>
+        </div>
+        <div style="margin-bottom:10px;">
+          <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;"><span>🏃 Movement</span><span style="color:#4caf7d;">5,200 avg ✓</span></div>
+          <div style="height:6px;background:rgba(255,255,255,.1);border-radius:3px;overflow:hidden;"><div style="width:65%;height:100%;background:var(--gold-mid);border-radius:3px;"></div></div>
+        </div>
+        <div class="screen-card" style="font-size:11px;">
+          <div class="screen-card-label">Dr. D Insight</div>
+          Your 3 worst sleep nights matched your highest stress days. Improving sleep is your #1 leverage point this week.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 8. Pricing ══ -->
+<section id="pricing">
+  <h2>8. Pricing Model</h2>
+  <div class="price-grid">
+    <div class="price-card">
+      <div class="price-eye">Free Forever</div>
+      <div class="price-name">Explore</div>
+      <div class="price-desc">Try the assessment, see your wellness baseline — no payment needed</div>
+      <div class="price-amt">₹0</div>
+      <div class="price-cycle">always free</div>
+      <ul class="price-feat">
+        <li>Full onboarding assessment</li>
+        <li>Wellness baseline summary</li>
+        <li>BMI + pillar snapshot</li>
+        <li class="no">Daily check-in</li>
+        <li class="no">AI coaching</li>
+        <li class="no">Progress tracking</li>
+        <li class="no">Wellness plan</li>
+      </ul>
+    </div>
+    <div class="price-card featured">
+      <div class="price-eye">Most Popular</div>
+      <div class="price-name">Balance</div>
+      <div class="price-desc">Daily coaching, tracking, and your personalised wellness plan</div>
+      <div class="price-amt">₹299</div>
+      <div class="price-cycle">per month · cancel anytime</div>
+      <ul class="price-feat">
+        <li>Everything in Explore</li>
+        <li>Daily morning + evening check-in</li>
+        <li>Personalised wellness plan</li>
+        <li>Progress tracking (all 5 pillars)</li>
+        <li>WhatsApp daily nudge</li>
+        <li>Weekly insight report</li>
+        <li>Monthly re-assessment</li>
+        <li class="no">AI coaching chat</li>
+        <li class="no">Community</li>
+      </ul>
+    </div>
+    <div class="price-card">
+      <div class="price-eye">Full Access</div>
+      <div class="price-name">Thrive</div>
+      <div class="price-desc">Add AI coaching, community, and content library</div>
+      <div class="price-amt">₹499</div>
+      <div class="price-cycle">per month</div>
+      <ul class="price-feat">
+        <li>Everything in Balance</li>
+        <li>AI coaching chat (unlimited)</li>
+        <li>Community groups</li>
+        <li>Dr. Deshmukh content library</li>
+        <li>PDF report export</li>
+        <li>GLP-1 eligibility check</li>
+        <li class="no">Doctor messaging</li>
+      </ul>
+    </div>
+    <div class="price-card">
+      <div class="price-eye">Premium</div>
+      <div class="price-name">Guided</div>
+      <div class="price-desc">Everything, plus direct access to a specialist</div>
+      <div class="price-amt">₹999</div>
+      <div class="price-cycle">per month</div>
+      <ul class="price-feat">
+        <li>Everything in Thrive</li>
+        <li>Async doctor messaging</li>
+        <li>Monthly doctor Q&A session</li>
+        <li>Priority appointment booking</li>
+        <li>Custom plan by specialist</li>
+      </ul>
+    </div>
+  </div>
+  <div class="g2">
+    <div class="alert alert-gold">
+      <strong>Annual plans:</strong> Offer 2 months free. Balance annual = ₹2,990 (save ₹598). Thrive annual = ₹4,990 (save ₹998). Annual LTV is 2.4× monthly — prioritise in upgrade flows.
+    </div>
+    <div class="alert alert-green">
+      <strong>7-day free trial on Balance:</strong> No credit card required. User completes assessment and experiences the daily check-in for 7 days before paying. Trial completion → payment conversion target: 35%.
+    </div>
+  </div>
+</section>
+
+<!-- ══ 9. Tech Stack ══ -->
+<section id="tech">
+  <h2>9. Tech Stack</h2>
+  <div class="card">
+    <div class="tech-row" style="border-top:none;padding-top:0">
+      <div class="tech-layer">Frontend</div>
+      <div class="tech-choice">Next.js 14 + TypeScript + Tailwind CSS + shadcn/ui</div>
+      <div class="tech-why">App Router for clean routing; SSG for landing/SEO pages; CSR for dashboard. Tailwind + shadcn for fast, accessible UI components.</div>
+    </div>
+    <div class="tech-row">
+      <div class="tech-layer">Auth & DB</div>
+      <div class="tech-choice">Supabase (PostgreSQL + RLS + Auth)</div>
+      <div class="tech-why">Row-level security per user. Auth handles email/OTP login (no password friction). India-region deployment for DPDP compliance. Realtime subscriptions for live dashboard updates.</div>
+    </div>
+    <div class="tech-row">
+      <div class="tech-layer">AI Coach</div>
+      <div class="tech-choice">Claude API — claude-sonnet-5 (coach) + claude-haiku-4-5 (nudges)</div>
+      <div class="tech-why">Sonnet-5 for deep contextual coaching responses. Haiku for cheap, fast daily nudge generation. System prompt embeds Dr. D's protocols + user profile context.</div>
+    </div>
+    <div class="tech-row">
+      <div class="tech-layer">Deployment</div>
+      <div class="tech-choice">Vercel (frontend + API routes)</div>
+      <div class="tech-why">Zero DevOps. Edge functions for AI calls. Preview URLs for every PR. Automatic SSL. Custom domain: Dr. D.health</div>
+    </div>
+    <div class="tech-row">
+      <div class="tech-layer">WhatsApp</div>
+      <div class="tech-choice">Meta WhatsApp Business API via Interakt</div>
+      <div class="tech-why">Managed WhatsApp API. Daily nudge templates pre-approved. Tap-to-log replies handled via webhook → Supabase. ₹0.5–1/message.</div>
+    </div>
+    <div class="tech-row">
+      <div class="tech-layer">Payments</div>
+      <div class="tech-choice">Razorpay Subscriptions</div>
+      <div class="tech-why">India-native. UPI + cards + net banking. Subscription webhooks → Supabase. Auto-invoicing. Handles GST.</div>
+    </div>
+    <div class="tech-row">
+      <div class="tech-layer">Email</div>
+      <div class="tech-choice">Resend + React Email</div>
+      <div class="tech-why">Beautiful, typed email templates. Transactional: OTP, welcome, weekly report, renewal nudge. React Email for template creation.</div>
+    </div>
+    <div class="tech-row" style="border-bottom:none">
+      <div class="tech-layer">PDF Reports</div>
+      <div class="tech-choice">Puppeteer on Vercel Serverless</div>
+      <div class="tech-why">Server-renders the report page as PDF. Dr. D-branded, patient-shareable. Generated on-demand, stored in Supabase Storage.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 10. Build Phases ══ -->
+<section id="phases">
+  <h2>10. Build Phases</h2>
+
+  <div class="phase">
+    <div class="phase-head">
+      <div class="phase-num" style="background:var(--green);">1</div>
+      <div class="phase-info">
+        <div class="phase-title">Foundation — Assessment + Daily Check-in + AI Coach</div>
+        <div class="phase-dur">Weeks 1–6 · Target: Working MVP live</div>
+      </div>
+      <span class="badge b-red">Build now</span>
+    </div>
+    <div class="phase-body">
+      <div class="phase-cols">
+        <div class="phase-col">
+          <div class="phase-col-title">🏗️ Build</div>
+          <ul>
+            <li>Next.js project + Supabase setup</li>
+            <li>Auth (email OTP login)</li>
+            <li>Onboarding assessment (all 8 modules)</li>
+            <li>Wellness plan generator</li>
+            <li>Home dashboard (5 pillars)</li>
+            <li>Morning + evening check-in flows</li>
+            <li>AI coaching chat (Claude API)</li>
+            <li>WhatsApp daily nudge (Interakt)</li>
+            <li>Razorpay subscription billing</li>
+          </ul>
+        </div>
+        <div class="phase-col">
+          <div class="phase-col-title">🎯 Goal</div>
+          <ul>
+            <li>10 beta users (Dr. D's patients)</li>
+            <li>Full assessment → plan → daily loop working</li>
+            <li>AI coach responses feel personal</li>
+            <li>WhatsApp nudge sent + replied to</li>
+            <li>Paid subscription processing</li>
+          </ul>
+        </div>
+        <div class="phase-col">
+          <div class="phase-col-title">✅ Launch Gate</div>
+          <ul>
+            <li>All 3 daily touchpoints work</li>
+            <li>AI coach uses user profile (not generic)</li>
+            <li>Assessment saves + resumes</li>
+            <li>Payment + access gate works</li>
+            <li>Mobile responsive (web)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="phase-head">
+      <div class="phase-num" style="background:var(--blue);">2</div>
+      <div class="phase-info">
+        <div class="phase-title">Growth — Progress, Reports, Community, Content</div>
+        <div class="phase-dur">Weeks 7–14 · Target: 500 paying users</div>
+      </div>
+      <span class="badge b-blue">After P1 launch</span>
+    </div>
+    <div class="phase-body">
+      <div class="phase-cols">
+        <div class="phase-col">
+          <div class="phase-col-title">🏗️ Build</div>
+          <ul>
+            <li>Weekly insight report (email + in-app)</li>
+            <li>Monthly re-assessment + comparison</li>
+            <li>Progress charts (30/90-day trends)</li>
+            <li>PDF report export</li>
+            <li>Content library (Dr. D videos + articles)</li>
+            <li>Community groups (segment-based)</li>
+            <li>GLP-1 eligibility fast-track module</li>
+          </ul>
+        </div>
+        <div class="phase-col">
+          <div class="phase-col-title">📣 Marketing</div>
+          <ul>
+            <li>Meta ads live (PCOS + Metabolic)</li>
+            <li>Dr. D Instagram content begins</li>
+            <li>SEO content publishing (2x/week)</li>
+            <li>Referral program (1 month free for both)</li>
+          </ul>
+        </div>
+        <div class="phase-col">
+          <div class="phase-col-title">✅ Phase Goal</div>
+          <ul>
+            <li>500 paying subscribers</li>
+            <li>Day-30 retention ≥ 55%</li>
+            <li>Monthly re-assessment completion ≥ 60%</li>
+            <li>NPS ≥ 40</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="phase-head">
+      <div class="phase-num" style="background:var(--purple);">3</div>
+      <div class="phase-info">
+        <div class="phase-title">Scale — Doctor Access + Mobile App</div>
+        <div class="phase-dur">Months 4–8 · Target: 2,000 paying users + mobile launch</div>
+      </div>
+      <span class="badge b-purple">Post-validation</span>
+    </div>
+    <div class="phase-body">
+      <div class="phase-cols">
+        <div class="phase-col">
+          <div class="phase-col-title">🏗️ Build</div>
+          <ul>
+            <li>Doctor messaging (Guided tier)</li>
+            <li>Specialist network onboarding</li>
+            <li>React Native mobile app (iOS + Android)</li>
+            <li>Push notifications (replaces some WhatsApp)</li>
+            <li>Wearable integration (Fitbit, Apple Health, Google Fit)</li>
+          </ul>
+        </div>
+        <div class="phase-col">
+          <div class="phase-col-title">📣 Marketing</div>
+          <ul>
+            <li>App Store launch (iOS + Android)</li>
+            <li>Pharma partnership conversations</li>
+            <li>Corporate wellness program pilots</li>
+            <li>YouTube channel (Dr. D long-form)</li>
+          </ul>
+        </div>
+        <div class="phase-col">
+          <div class="phase-col-title">✅ Phase Goal</div>
+          <ul>
+            <li>2,000 paying subscribers</li>
+            <li>₹6L+ MRR</li>
+            <li>App Store rating ≥ 4.5</li>
+            <li>Pharma co-marketing live</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 11. GTM ══ -->
+<section id="gtm">
+  <h2>11. Go-to-Market Strategy</h2>
+  <div class="alert alert-gold">
+    <strong>Phase 1 GTM is not ads.</strong> It's Dr. Deshmukh's 20 years of patients. The first 100 users come from his practice. Their results, their word-of-mouth, and their testimonials are what make every future ad believable. Build the credibility first, then spend on acquisition.
+  </div>
+
+  <div class="g2">
+    <div class="ch">
+      <div class="ch-top"><div style="font-size:26px;">👨‍⚕️</div><div><div class="ch-name">Dr. D Patient Base</div><div class="ch-sub">Channel 1 — Pre-launch → Month 1</div></div></div>
+      <div class="ch-row"><span class="ck">Mechanism</span><span class="cv">Dr. D invites existing patients to Dr. D beta</span></div>
+      <div class="ch-row"><span class="ck">Volume</span><span class="cv">50–100 beta users immediately</span></div>
+      <div class="ch-row"><span class="ck">Value</span><span class="cv">Real usage data, testimonials, NPS</span></div>
+      <div class="ch-row"><span class="ck">Cost</span><span class="cv">₹0</span></div>
+    </div>
+    <div class="ch">
+      <div class="ch-top"><div style="font-size:26px;">📘</div><div><div class="ch-name">Meta Ads (Instagram)</div><div class="ch-sub">Channel 2 — Month 2 onwards</div></div></div>
+      <div class="ch-row"><span class="ck">Primary segment</span><span class="cv">PCOS women, 22–40, urban India</span></div>
+      <div class="ch-row"><span class="ck">Secondary</span><span class="cv">Metabolic men 35–55, GLP-1 seekers</span></div>
+      <div class="ch-row"><span class="ck">Monthly budget</span><span class="cv">₹80,000 → ₹1,50,000</span></div>
+      <div class="ch-row"><span class="ck">Key hook</span><span class="cv">"Take the Dr. D wellness assessment — free"</span></div>
+    </div>
+    <div class="ch">
+      <div class="ch-top"><div style="font-size:26px;">💬</div><div><div class="ch-name">WhatsApp + Referral</div><div class="ch-sub">Channel 3 — Always on</div></div></div>
+      <div class="ch-row"><span class="ck">Referral offer</span><span class="cv">Share Dr. D → both get 1 month free</span></div>
+      <div class="ch-row"><span class="ck">Share trigger</span><span class="cv">After weekly report ("Share your progress")</span></div>
+      <div class="ch-row"><span class="ck">Target</span><span class="cv">35% of new users from referral by Month 6</span></div>
+      <div class="ch-row"><span class="ck">Cost</span><span class="cv">₹299 COGS per referred user acquired</span></div>
+    </div>
+    <div class="ch">
+      <div class="ch-top"><div style="font-size:26px;">✍️</div><div><div class="ch-name">Content + SEO</div><div class="ch-sub">Channel 4 — Long-term</div></div></div>
+      <div class="ch-row"><span class="ck">Dr. D Instagram</span><span class="cv">3 Reels/week on wellness topics</span></div>
+      <div class="ch-row"><span class="ck">Blog</span><span class="cv">2 clinical articles/week (Dr. D byline)</span></div>
+      <div class="ch-row"><span class="ck">Target keywords</span><span class="cv">"PCOS weight loss", "Ozempic India", "sleep and weight gain"</span></div>
+      <div class="ch-row"><span class="ck">Timeline</span><span class="cv">Organic traffic meaningful by Month 4–5</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ 12. Metrics ══ -->
+<section id="metrics">
+  <h2>12. Key Metrics</h2>
+  <div class="alert alert-gold">
+    <strong>North Star:</strong> "Weekly Active Trackers" — users who completed at least 4 check-ins in the past 7 days. This single number captures acquisition + conversion + retention simultaneously.
+  </div>
+  <table>
+    <thead><tr><th>Metric</th><th>Month 1</th><th>Month 3</th><th>Month 6</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Assessment completions</strong></td><td>200</td><td>1,500</td><td>5,000</td></tr>
+      <tr><td><strong>Free → Trial conversion</strong></td><td>25%</td><td>30%</td><td>35%</td></tr>
+      <tr><td><strong>Trial → Paid conversion</strong></td><td>30%</td><td>35%</td><td>40%</td></tr>
+      <tr><td><strong>Paying subscribers</strong></td><td>15</td><td>160</td><td>700</td></tr>
+      <tr><td><strong>Monthly check-in completion rate</strong></td><td>55%</td><td>65%</td><td>72%</td></tr>
+      <tr><td><strong>Day-30 retention</strong></td><td>45%</td><td>55%</td><td>60%</td></tr>
+      <tr><td><strong>MRR</strong></td><td>₹5,000</td><td>₹55,000</td><td>₹2,50,000</td></tr>
+      <tr><td><strong>NPS</strong></td><td>—</td><td>≥ 35</td><td>≥ 50</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ══ 13. Milestones ══ -->
+<section id="milestones">
+  <h2>13. Key Milestones</h2>
+  <div class="card">
+    <div class="ms"><div class="ms-dot" style="background:#d1fae5;">🤝</div><div>
+      <div class="ms-date">Week 1–2 · August 2026</div>
+      <div class="ms-title">Foundation set — brand, stack, Dr. D agreement</div>
+      <div class="ms-desc">Domain secured (Dr. D.health), Supabase project created, Dr. D advisory agreement signed, Claude API key live, design system defined (forest green + gold).</div>
+    </div></div>
+    <div class="ms"><div class="ms-dot" style="background:#fef3c7;">🏗️</div><div>
+      <div class="ms-date">Week 3–6 · August–September 2026</div>
+      <div class="ms-title">Phase 1 built — assessment, check-in, AI coach, billing</div>
+      <div class="ms-desc">All core loops working end-to-end. Beta tested internally. 10 Dr. D patients onboarded as first users. Feedback collected and critical fixes applied.</div>
+    </div></div>
+    <div class="ms"><div class="ms-dot" style="background:#f0fdf4;">🚀</div><div>
+      <div class="ms-date">Week 7 · October 2026</div>
+      <div class="ms-title">Public launch — Dr. D goes live</div>
+      <div class="ms-desc">Landing page live at Dr. D.health. Meta ads begin (PCOS segment first). Dr. D posts launch content on Instagram. Target: 500 assessment completions in first 2 weeks.</div>
+    </div></div>
+    <div class="ms"><div class="ms-dot" style="background:#ede9fe;">📈</div><div>
+      <div class="ms-date">Month 3 · December 2026</div>
+      <div class="ms-title">Phase 2 complete — 500 paying users</div>
+      <div class="ms-desc">Weekly reports, monthly re-assessment, content library, community groups all live. 500 paying users achieved. ₹1.5L+ MRR. NPS ≥ 35.</div>
+    </div></div>
+    <div class="ms"><div class="ms-dot" style="background:#dbeafe;">📱</div><div>
+      <div class="ms-date">Month 6–8 · March–May 2027</div>
+      <div class="ms-title">Mobile app launch — iOS + Android</div>
+      <div class="ms-desc">React Native app in App Store and Play Store. Push notifications replace some WhatsApp nudges. 2,000 total paying users. Pharma partnership conversations active.</div>
+    </div></div>
+    <div class="ms" style="border-bottom:none"><div class="ms-dot" style="background:var(--gold-light);">🌍</div><div>
+      <div class="ms-date">Month 12 · July 2027</div>
+      <div class="ms-title">Scale checkpoint — 5,000 users + Series A conversation</div>
+      <div class="ms-desc">₹6L+ MRR, 5,000 paying subscribers, NPS ≥ 50, doctor network active. Data from 50,000+ assessments creates proprietary health dataset. Fundraising or profitability decision point.</div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<div style="border-top:2px solid var(--border);padding-top:24px;margin-top:48px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+  <div>
+    <div style="font-size:22px;font-weight:900;color:var(--forest);">Sat<span style="color:var(--gold);">va</span> <span style="font-size:13px;font-weight:400;color:var(--muted);">· Your health. Your doctor. Your daily.</span></div>
+    <div style="font-size:12px;color:var(--muted);margin-top:2px;">Product Plan v1.0 · July 2026 · Pratik Gade / PrakritAI + Dr. Prashant Deshmukh</div>
+  </div>
+  <div style="font-size:11px;color:var(--muted);background:#f3f4f6;padding:7px 14px;border-radius:20px;">Confidential — Not for distribution</div>
+</div>
+
+</main>
+</div>
+</div>
+
+<script>
+  const links = document.querySelectorAll('.toc a');
+  const sections = document.querySelectorAll('section[id]');
+  new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      links.forEach(l => { l.style.color=''; l.style.borderLeftColor=''; l.style.paddingLeft='8px'; });
+      const a = document.querySelector(`.toc a[href="#${e.target.id}"]`);
+      if (a) { a.style.color='#c8952a'; a.style.borderLeftColor='#c8952a'; a.style.paddingLeft='13px'; }
+    });
+  }, { threshold: 0.2 }).observe ? sections.forEach(s => new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      links.forEach(l => { l.style.color=''; l.style.borderLeftColor=''; l.style.paddingLeft='8px'; });
+      const a = document.querySelector(`.toc a[href="#${e.target.id}"]`);
+      if (a) { a.style.color='#c8952a'; a.style.borderLeftColor='#c8952a'; a.style.paddingLeft='13px'; }
+    });
+  }, { threshold: 0.2 }).observe(s)) : null;
+</script>
+</body>
+</html>
+
+

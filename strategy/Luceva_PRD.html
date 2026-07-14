@@ -1,0 +1,641 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luceva Health â€” Product Requirements Document</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --amber: #D4892C; --amber-pale: #F5D9A8; --coral: #E8756A;
+      --espresso: #2D1E14; --taupe: #7A6358; --warm-grey: #B0A099;
+      --cream: #FDF8F1; --surface: #F7F0E6; --success: #4CAF82;
+      --warning: #F5C842; --error: #E85555;
+      --font: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --body: 'Inter', system-ui, sans-serif;
+    }
+    body { font-family: var(--body); background: var(--cream); color: var(--espresso); line-height: 1.6; }
+    .page { max-width: 900px; margin: 0 auto; padding: 60px 32px 120px; }
+
+    /* Cover */
+    .cover { background: var(--espresso); border-radius: 20px; padding: 60px; margin-bottom: 72px; position: relative; overflow: hidden; }
+    .cover::before { content:''; position:absolute; top:-60px; right:-60px; width:300px; height:300px; border-radius:50%; background:radial-gradient(circle,rgba(212,137,44,.2) 0%,transparent 70%); }
+    .cover-label { font-family:var(--font); font-size:11px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--amber); margin-bottom:16px; }
+    .cover-title { font-family:var(--font); font-size:48px; font-weight:800; color:#fff; letter-spacing:-1px; line-height:1.1; }
+    .cover-title span { color:var(--amber); }
+    .cover-sub { font-family:var(--font); font-size:16px; font-weight:300; color:rgba(255,255,255,.5); margin-top:8px; letter-spacing:.05em; }
+    .cover-meta { margin-top:40px; display:flex; gap:40px; }
+    .cover-meta-item { }
+    .cover-meta-label { font-size:10px; font-weight:700; letter-spacing:.15em; text-transform:uppercase; color:rgba(255,255,255,.3); margin-bottom:4px; }
+    .cover-meta-val { font-size:14px; color:rgba(255,255,255,.65); font-family:var(--font); font-weight:500; }
+
+    /* Nav */
+    .toc { background:#fff; border:1.5px solid var(--surface); border-radius:16px; padding:32px; margin-bottom:64px; }
+    .toc h3 { font-family:var(--font); font-size:13px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--amber); margin-bottom:20px; }
+    .toc-grid { display:grid; grid-template-columns:1fr 1fr; gap:6px 40px; }
+    .toc-item { font-size:14px; color:var(--taupe); padding:4px 0; border-bottom:1px solid var(--surface); }
+    .toc-item span { color:var(--amber); font-weight:600; margin-right:8px; font-family:var(--font); }
+
+    /* Sections */
+    .section { margin-bottom:72px; }
+    .section-label { font-family:var(--font); font-size:11px; font-weight:700; letter-spacing:.18em; text-transform:uppercase; color:var(--amber); margin-bottom:8px; }
+    .section-title { font-family:var(--font); font-size:28px; font-weight:800; color:var(--espresso); margin-bottom:6px; letter-spacing:-.3px; }
+    .section-desc { font-size:15px; color:var(--taupe); max-width:640px; margin-bottom:32px; line-height:1.7; }
+    hr.div { border:none; border-top:1.5px solid var(--surface); margin-bottom:72px; }
+
+    /* Feature cards */
+    .feature { background:#fff; border:1.5px solid var(--surface); border-radius:16px; padding:28px 32px; margin-bottom:16px; }
+    .feature-header { display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:16px; }
+    .feature-title { font-family:var(--font); font-size:17px; font-weight:700; color:var(--espresso); }
+    .feature-id { font-size:11px; font-weight:700; letter-spacing:.1em; color:var(--warm-grey); font-family:var(--font); }
+    .feature-story { font-size:14px; color:var(--taupe); background:var(--cream); border-left:3px solid var(--amber); padding:12px 16px; border-radius:0 8px 8px 0; margin-bottom:16px; line-height:1.6; font-style:italic; }
+    .feature-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .feature-block h5 { font-family:var(--font); font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--taupe); margin-bottom:10px; }
+    .feature-block ul { padding-left:16px; }
+    .feature-block li { font-size:13px; color:var(--espresso); margin-bottom:5px; line-height:1.5; }
+    .feature-block li.edge { color:var(--coral); }
+
+    /* Phase header */
+    .phase-header { display:flex; align-items:center; gap:16px; margin-bottom:32px; padding:20px 24px; background:var(--espresso); border-radius:12px; }
+    .phase-num { font-family:var(--font); font-size:32px; font-weight:800; color:var(--amber); line-height:1; }
+    .phase-info h3 { font-family:var(--font); font-size:18px; font-weight:700; color:#fff; }
+    .phase-info p { font-size:13px; color:rgba(255,255,255,.5); margin-top:2px; }
+
+    /* Badge */
+    .badge { display:inline-block; font-size:10px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; padding:3px 10px; border-radius:50px; }
+    .badge-must { background:#d6f5e6; color:#1f6640; }
+    .badge-should { background:var(--amber-pale); color:#7a4a0a; }
+    .badge-could { background:var(--surface); color:var(--taupe); }
+    .badge-wont { background:#fadadd; color:#8a3830; }
+
+    /* Table */
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th { text-align:left; padding:10px 12px; background:var(--surface); color:var(--taupe); font-family:var(--font); font-weight:600; font-size:11px; letter-spacing:.08em; text-transform:uppercase; }
+    td { padding:10px 12px; border-bottom:1px solid var(--surface); color:var(--espresso); vertical-align:top; line-height:1.5; }
+    tr:last-child td { border-bottom:none; }
+
+    /* Info box */
+    .info-box { border-radius:12px; padding:20px 24px; margin-bottom:16px; }
+    .info-box.amber { background:var(--amber-pale); border:1.5px solid #e8c070; }
+    .info-box.coral { background:#fadadd; border:1.5px solid #f2a89f; }
+    .info-box h5 { font-family:var(--font); font-size:13px; font-weight:700; margin-bottom:6px; color:var(--espresso); }
+    .info-box p, .info-box li { font-size:13px; color:var(--taupe); line-height:1.6; }
+    .info-box ul { padding-left:16px; }
+
+    /* Personas */
+    .persona-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; }
+    .persona { background:#fff; border:1.5px solid var(--surface); border-radius:14px; padding:24px; }
+    .persona-avatar { width:48px; height:48px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:20px; margin-bottom:12px; }
+    .persona h4 { font-family:var(--font); font-size:15px; font-weight:700; margin-bottom:4px; }
+    .persona-age { font-size:12px; color:var(--warm-grey); margin-bottom:12px; }
+    .persona p { font-size:13px; color:var(--taupe); line-height:1.55; }
+
+    /* Footer */
+    .footer { background:var(--espresso); border-radius:14px; padding:32px 40px; display:flex; justify-content:space-between; align-items:center; margin-top:80px; }
+    .footer-brand { font-family:var(--font); font-size:20px; font-weight:800; color:#fff; }
+    .footer-brand span { color:var(--amber); }
+    .footer-right { font-size:12px; color:rgba(255,255,255,.3); text-align:right; line-height:1.8; }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <div class="cover">
+    <div class="cover-label">Product Requirements Document</div>
+    <div class="cover-title">Luce<span>va</span> Health</div>
+    <div class="cover-sub">PRD v1.0 â€” All Phases</div>
+    <div class="cover-meta">
+      <div class="cover-meta-item"><div class="cover-meta-label">Status</div><div class="cover-meta-val">Draft â€” Pending Dr. D Sign-off</div></div>
+      <div class="cover-meta-item"><div class="cover-meta-label">Version</div><div class="cover-meta-val">1.0 Â· July 2026</div></div>
+      <div class="cover-meta-item"><div class="cover-meta-label">Phase 1 Target</div><div class="cover-meta-val">August 2026</div></div>
+    </div>
+  </div>
+
+  <div class="toc">
+    <h3>Contents</h3>
+    <div class="toc-grid">
+      <div class="toc-item"><span>01</span>Product Overview</div>
+      <div class="toc-item"><span>05</span>Phase 2 â€” Daily Engine</div>
+      <div class="toc-item"><span>02</span>User Personas</div>
+      <div class="toc-item"><span>06</span>Phase 3 â€” AI Coaching</div>
+      <div class="toc-item"><span>03</span>Scope & Constraints</div>
+      <div class="toc-item"><span>07</span>Phase 4 â€” Progress Intelligence</div>
+      <div class="toc-item"><span>04</span>Phase 1 â€” Assessment & Plan</div>
+      <div class="toc-item"><span>08</span>Out of Scope</div>
+    </div>
+  </div>
+
+
+  <!-- 01 Overview -->
+  <div class="section">
+    <div class="section-label">01 â€” Product Overview</div>
+    <div class="section-title">What Luceva Health is</div>
+    <div class="section-desc">Luceva Health is an AI-powered metabolic health coaching app built for Indian women managing PCOS, weight, and hormonal health. It combines clinical assessment, personalised daily plans, rule-based logging, and AI coaching into a single daily habit loop.</div>
+
+    <div class="info-box amber">
+      <h5>Core loop</h5>
+      <p>Assess â†’ Generate plan â†’ Log daily â†’ Adjust plan â†’ Surface insights â†’ Coaching chat â†’ Track progress. Repeats daily. The app gets smarter about each user as data accumulates.</p>
+    </div>
+
+    <table style="margin-top:24px;">
+      <thead><tr><th>Dimension</th><th>Detail</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Platform</strong></td><td>Mobile-first web app (Next.js PWA). Native app in Phase 4.</td></tr>
+        <tr><td><strong>Primary market</strong></td><td>India â€” Tier 1 & 2 cities. English + Hindi UI (Hindi in Phase 3).</td></tr>
+        <tr><td><strong>Clinical co-founder</strong></td><td>Dr. Prashant Deshmukh â€” all clinical rules require his explicit sign-off before shipping.</td></tr>
+        <tr><td><strong>Monetisation</strong></td><td>Freemium. Explore (free) Â· Balance â‚¹299/mo Â· Thrive â‚¹499/mo Â· Guided â‚¹999/mo (Phase 4).</td></tr>
+        <tr><td><strong>Stack</strong></td><td>Next.js 16 Â· TypeScript Â· Tailwind v4 Â· Supabase Â· Claude API Â· Razorpay Â· Interakt (WhatsApp)</td></tr>
+        <tr><td><strong>AI usage</strong></td><td>Claude Sonnet 5 for coaching chat. Claude Haiku 4.5 for weekly reports & WhatsApp nudges. Daily logging is 100% rule-based â€” no AI.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <hr class="div" />
+
+
+  <!-- 02 Personas -->
+  <div class="section">
+    <div class="section-label">02 â€” User Personas</div>
+    <div class="section-title">Who we're building for</div>
+    <div class="section-desc">Three primary personas. All features must be validated against at least one of these before shipping.</div>
+
+    <div class="persona-grid">
+      <div class="persona">
+        <div class="persona-avatar" style="background:#fadadd;">ðŸ§˜â€â™€ï¸</div>
+        <h4>Priya â€” The PCOS Warrior</h4>
+        <div class="persona-age">26 Â· Marketing Manager Â· Mumbai</div>
+        <p>Diagnosed with PCOS at 22. Has tried keto, intermittent fasting, gym phases â€” nothing stuck. Frustrated that standard advice ignores her hormone cycles. Wants something that actually understands PCOS.</p>
+      </div>
+      <div class="persona">
+        <div class="persona-avatar" style="background:var(--amber-pale);">ðŸ‘©â€ðŸ’¼</div>
+        <h4>Ananya â€” The Busy Professional</h4>
+        <div class="persona-age">34 Â· Product Manager Â· Bangalore</div>
+        <p>Gained 8kg post-pregnancy. No time for elaborate meal plans. Eats what's available, mostly home food. Needs a system that works around real Indian meals and a chaotic schedule.</p>
+      </div>
+      <div class="persona">
+        <div class="persona-avatar" style="background:#d6f5e6;">ðŸƒâ€â™€ï¸</div>
+        <h4>Meera â€” The Health-Curious</h4>
+        <div class="persona-age">29 Â· Teacher Â· Pune</div>
+        <p>No specific diagnosis. Wants to understand her metabolism better and build sustainable habits before problems start. Values education and wants to know the "why" behind every recommendation.</p>
+      </div>
+    </div>
+  </div>
+  <hr class="div" />
+
+
+  <!-- 03 Scope -->
+  <div class="section">
+    <div class="section-label">03 â€” Scope & Constraints</div>
+    <div class="section-title">Boundaries</div>
+
+    <div class="feature-grid" style="margin-bottom:24px;">
+      <div>
+        <div class="feature-block">
+          <h5>In scope â€” All phases</h5>
+          <ul>
+            <li>Clinical metabolic assessment (8 modules, 70 questions)</li>
+            <li>Personalised wellness plan generation</li>
+            <li>Daily metabolic logging (weight, sleep, meals, steps, mood)</li>
+            <li>Rule-based DMS scoring & insights</li>
+            <li>AI coaching chat (Claude)</li>
+            <li>WhatsApp nudges via Interakt</li>
+            <li>Weekly progress reports</li>
+            <li>Subscription management (Razorpay)</li>
+            <li>Dr. D profile & clinical credibility signals</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="feature-block">
+          <h5>Out of scope â€” All phases</h5>
+          <ul>
+            <li class="edge">Barcode scanning or food database lookup</li>
+            <li class="edge">Wearable device integration (Phase 4 consideration)</li>
+            <li class="edge">Video consultations with Dr. D</li>
+            <li class="edge">Prescription or diagnostic services</li>
+            <li class="edge">Native iOS/Android app (Phase 4)</li>
+            <li class="edge">Hindi language UI (Phase 3)</li>
+            <li class="edge">Community / social features</li>
+            <li class="edge">Lab report uploads or interpretation</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-box coral">
+      <h5>Hard constraint â€” Clinical safety</h5>
+      <p>The app must never replace a doctor. Every plan generation must include a disclaimer. Calorie floors: never below 1,200 kcal/day. Any flag for severe symptoms (chest pain, extreme fatigue, fainting) must display an emergency message and recommend immediate medical consultation. Dr. D must approve all clinical thresholds before Phase 1 ships.</p>
+    </div>
+  </div>
+  <hr class="div" />
+
+
+  <!-- 04 Phase 1 -->
+  <div class="section">
+    <div class="section-label">04 â€” Phase 1</div>
+    <div class="phase-header">
+      <div class="phase-num">1</div>
+      <div class="phase-info">
+        <h3>Assessment & Plan Generation</h3>
+        <p>Target: August 2026 Â· Blocker: Dr. D's plan-generation rules (Sheet 4)</p>
+      </div>
+    </div>
+
+    <!-- F1.1 -->
+    <div class="feature">
+      <div class="feature-header">
+        <div class="feature-title">F1.1 â€” User Registration & Profile</div>
+        <div><span class="badge badge-must">Must have</span></div>
+      </div>
+      <div class="feature-story">"As a new user, I want to create an account quickly so I can get to my personalised plan."</div>
+      <div class="feature-grid">
+        <div class="feature-block">
+          <h5>Acceptance criteria</h5>
+          <ul>
+            <li>Email + password signup (Supabase Auth)</li>
+            <li>Google OAuth as alternative</li>
+            <li>Name, age, height, current weight captured on first screen</li>
+            <li>Goal selection: Lose weight / Manage PCOS / Improve energy / Maintain</li>
+            <li>Profile stored in <code>profiles</code> table</li>
+            <li>OTP email verification before assessment starts</li>
+          </ul>
+        </div>
+        <div class="feature-block">
+          <h5>Edge cases</h5>
+          <ul>
+            <li class="edge">User under 18 â€” show age gate, do not proceed</li>
+            <li class="edge">Duplicate email â€” clear error, offer login</li>
+            <li class="edge">Incomplete profile â€” cannot proceed to assessment</li>
+            <li class="edge">Weight entered in lbs â€” convert and store in kg</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- F1.2 -->
+    <div class="feature">
+      <div class="feature-header">
+        <div class="feature-title">F1.2 â€” Clinical Assessment (8 Modules)</div>
+        <div><span class="badge badge-must">Must have</span></div>
+      </div>
+      <div class="feature-story">"As a user, I want to answer questions about my health so the app can build a plan that's actually relevant to me."</div>
+      <div class="feature-grid">
+        <div class="feature-block">
+          <h5>Acceptance criteria</h5>
+          <ul>
+            <li>8 modules, ~70 questions as per <code>Luceva_Assessment_Questions.xlsx</code></li>
+            <li>Progress bar visible at all times</li>
+            <li>Each module completable in one sitting; state saved on every answer</li>
+            <li>Mix of single-select, multi-select, scale (1â€“5), and free text</li>
+            <li>Conditional branching: PCOS questions shown only if applicable</li>
+            <li>Answers stored in <code>assessment_responses</code> table (JSONB per module)</li>
+            <li>User can go back and change answers before submitting</li>
+            <li>Estimated time shown: "About 8 minutes"</li>
+          </ul>
+        </div>
+        <div class="feature-block">
+          <h5>Edge cases</h5>
+          <ul>
+            <li class="edge">User exits mid-assessment â€” resume from last answered question</li>
+            <li class="edge">User reports severe symptoms (chest pain, fainting) â€” flag immediately, show safety message</li>
+            <li class="edge">Contradictory answers (e.g. no menstrual cycle but not menopausal, no PCOS) â€” flag for Dr. D review queue</li>
+            <li class="edge">Re-assessment: allow update after 90 days, not before</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- F1.3 -->
+    <div class="feature">
+      <div class="feature-header">
+        <div class="feature-title">F1.3 â€” Wellness Plan Generation</div>
+        <div><span class="badge badge-must">Must have</span></div>
+      </div>
+      <div class="feature-story">"As a user, I want to receive a personalised plan the moment I finish the assessment."</div>
+      <div class="feature-grid">
+        <div class="feature-block">
+          <h5>Acceptance criteria</h5>
+          <ul>
+            <li>Plan generated deterministically from assessment answers using <code>plan-rules.ts</code> (Dr. D's rules)</li>
+            <li>Plan includes: daily calorie target, protein target, meal suggestions with photos, exercise type + duration, sleep target, water target, step goal</li>
+            <li>Generation takes &lt;3 seconds (no AI call â€” pure rule engine)</li>
+            <li>Plan stored in <code>wellness_plans</code> table</li>
+            <li>Plan reveal screen: animated, celebrates the moment</li>
+            <li>Includes 3-line plain English explanation of why this plan was chosen</li>
+            <li>Disclaimer: "This plan was designed by Dr. Prashant Deshmukh and is for guidance only. Consult your doctor before starting."</li>
+          </ul>
+        </div>
+        <div class="feature-block">
+          <h5>Edge cases</h5>
+          <ul>
+            <li class="edge">Assessment flags extreme calorie restriction history â€” set floor at 1,400 kcal</li>
+            <li class="edge">User is pregnant or breastfeeding â€” do not generate plan, direct to doctor</li>
+            <li class="edge">Assessment incomplete â€” block plan generation, prompt to finish</li>
+            <li class="edge">Plan generation fails (rule engine error) â€” log error, show fallback message, alert team</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- F1.4 -->
+    <div class="feature">
+      <div class="feature-header">
+        <div class="feature-title">F1.4 â€” Subscription Selection</div>
+        <div><span class="badge badge-must">Must have</span></div>
+      </div>
+      <div class="feature-story">"As a user who has seen my plan, I want to choose a tier that gives me the level of support I need."</div>
+      <div class="feature-grid">
+        <div class="feature-block">
+          <h5>Acceptance criteria</h5>
+          <ul>
+            <li>Shown immediately after plan reveal</li>
+            <li>Three tiers displayed: Explore (free), Balance (â‚¹299/mo), Thrive (â‚¹499/mo)</li>
+            <li>Feature comparison table visible</li>
+            <li>Razorpay checkout for paid tiers</li>
+            <li>Explore tier requires no payment â€” lands directly on home</li>
+            <li>Subscription stored in <code>subscriptions</code> table</li>
+            <li>Tier gates enforced via Supabase RLS</li>
+            <li>7-day free trial on Balance and Thrive</li>
+          </ul>
+        </div>
+        <div class="feature-block">
+          <h5>Edge cases</h5>
+          <ul>
+            <li class="edge">Payment failure â€” retry flow, do not lose plan data</li>
+            <li class="edge">User skips subscription â€” lands on Explore, can upgrade anytime from settings</li>
+            <li class="edge">Razorpay webhook delayed â€” show "pending" state, resolve within 60 seconds</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <hr class="div" />
+
+
+  <!-- 05 Phase 2 -->
+  <div class="section">
+    <div class="section-label">05 â€” Phase 2</div>
+    <div class="phase-header">
+      <div class="phase-num">2</div>
+      <div class="phase-info">
+        <h3>Daily Logging Engine</h3>
+        <p>Target: September 2026 Â· Dependency: Phase 1 plan must output meal photos</p>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="feature-header">
+        <div class="feature-title">F2.1 â€” Morning Check-in</div>
+        <div><span class="badge badge-must">Must have</span></div>
+      </div>
+      <div class="feature-story">"As a user, I want to log how I slept and how I feel each morning so the app knows what kind of day to plan for me."</div>
+      <div class="feature-grid">
+        <div class="feature-block">
+          <h5>Acceptance criteria</h5>
+          <ul>
+            <li>Fields: weight (optional), sleep hours, sleep quality (1â€“5), energy level (1â€“5), pain reported (Y/N), pain location (if Y)</li>
+            <li>Completed in under 60 seconds</li>
+            <li>WhatsApp nudge sent at 7:30am if not logged by 8am (Thrive tier)</li>
+            <li>Morning insight message generated from templates after submission</li>
+            <li>Stored in <code>daily_logs</code> with <code>log_type: 'morning'</code></li>
+          </ul>
+        </div>
+        <div class="feature-block">
+          <h5>Edge cases</h5>
+          <ul>
+            <li class="edge">User logs at 11am â€” still counts as morning log for that date</li>
+            <li class="edge">Weight not entered for 3+ days â€” gentle prompt, not an error</li>
+            <li class="edge">Pain reported â€” flag in DMS, surface "take it easy" template</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="feature-header">
+        <div class="feature-title">F2.2 â€” Meal Logging (Photo Completion Taps)</div>
+        <div><span class="badge badge-must">Must have</span></div>
+      </div>
+      <div class="feature-story">"As a user, I want to log my meals by tapping how much of my planned meal I ate â€” no weighing, no manual entry."</div>
+      <div class="feature-grid">
+        <div class="feature-block">
+          <h5>Acceptance criteria</h5>
+          <ul>
+            <li>Planned meal photo shown for each meal slot (from wellness plan)</li>
+            <li>5 completion options: Ate all (Ã—1.0) / ~75% (Ã—0.75) / ~50% (Ã—0.50) / Skipped (Ã—0.0) / Ate extra (Ã—1.25)</li>
+            <li>App calculates estimated kcal + protein from plan targets Ã— multiplier</li>
+            <li>Stored in <code>meal_logs</code> table</li>
+            <li>Daily totals rolled up to <code>daily_logs.calories_estimated</code> and <code>protein_g_estimated</code></li>
+            <li>Meals: Breakfast, Mid-morning, Lunch, Evening snack, Dinner</li>
+          </ul>
+        </div>
+        <div class="feature-block">
+          <h5>Edge cases</h5>
+          <ul>
+            <li class="edge">User ate something completely different â€” "Had something else" option, log as 1.0Ã— estimated</li>
+            <li class="edge">Meal slot missed entirely â€” counts as Skipped if not logged by end of day</li>
+            <li class="edge">No plan exists yet â€” show generic placeholder meals until plan is generated</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="feature-header">
+        <div class="feature-title">F2.3 â€” Evening Check-in & DMS Calculation</div>
+        <div><span class="badge badge-must">Must have</span></div>
+      </div>
+      <div class="feature-story">"As a user, I want to see my Daily Metabolic Score each evening so I understand how the day went."</div>
+      <div class="feature-grid">
+        <div class="feature-block">
+          <h5>Acceptance criteria</h5>
+          <ul>
+            <li>Evening fields: steps, water (ml), exercise completed (Y/N), mood (1â€“5), stress (1â€“5)</li>
+            <li>DMS calculated from 8 signals via <code>computeMetabolicScore()</code> â€” result 0â€“100</li>
+            <li>Score bands: Excellent (85â€“100) / Good (70â€“84) / Moderate (55â€“69) / Needs attention (&lt;55)</li>
+            <li>Evening insight message generated from priority-ordered templates</li>
+            <li>Plan adjustments computed: <code>applyPlanAdjustments()</code> updates tomorrow's targets</li>
+            <li>DMS score displayed with animation, colour coded by band</li>
+          </ul>
+        </div>
+        <div class="feature-block">
+          <h5>Edge cases</h5>
+          <ul>
+            <li class="edge">Evening not logged â€” DMS computed from morning data only with penalty flags</li>
+            <li class="edge">DMS below 40 for 3 consecutive days â€” trigger "check-in" message from Dr. D persona</li>
+            <li class="edge">Steps data entry â€” manual only (no wearable integration in Phase 2)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="feature-header">
+        <div class="feature-title">F2.4 â€” Plan Adjustment Engine</div>
+        <div><span class="badge badge-must">Must have</span></div>
+      </div>
+      <div class="feature-story">"As a user, I want my plan to adapt day-to-day based on how I'm actually doing â€” not stay static for 30 days."</div>
+      <div class="feature-grid">
+        <div class="feature-block">
+          <h5>Acceptance criteria</h5>
+          <ul>
+            <li>Adjustments computed nightly via <code>applyPlanAdjustments()</code></li>
+            <li>Six signals drive adjustments: calories, protein, steps, sleep, hunger, pain</li>
+            <li>Hard constraints enforced: max âˆ’150 kcal/day cut, never cut protein, never restrict when hunger â‰¥ 4</li>
+            <li>Adjustments stored as JSONB in <code>daily_logs.plan_adjustments</code></li>
+            <li>Tomorrow's home screen reflects updated targets</li>
+          </ul>
+        </div>
+        <div class="feature-block">
+          <h5>Edge cases</h5>
+          <ul>
+            <li class="edge">Multiple consecutive high-calorie days â€” cap cumulative reduction at âˆ’300 kcal from baseline</li>
+            <li class="edge">User loses more than 1kg/week â€” flag for review, reduce deficit</li>
+            <li class="edge">Pain reported + exercise skipped â€” do not penalise DMS for missed exercise</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <hr class="div" />
+
+
+  <!-- 06 Phase 3 -->
+  <div class="section">
+    <div class="section-label">06 â€” Phase 3</div>
+    <div class="phase-header">
+      <div class="phase-num">3</div>
+      <div class="phase-info">
+        <h3>AI Coaching & Reports</h3>
+        <p>Target: October 2026 Â· Dependency: 4+ weeks of daily log data per user</p>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="feature-header">
+        <div class="feature-title">F3.1 â€” AI Coaching Chat</div>
+        <div><span class="badge badge-must">Must have</span></div>
+      </div>
+      <div class="feature-story">"As a user on Thrive, I want to ask my coach anything about my health and get a response that actually knows my data."</div>
+      <div class="feature-grid">
+        <div class="feature-block">
+          <h5>Acceptance criteria</h5>
+          <ul>
+            <li>Available on Thrive tier only (Balance gets 5 questions/month)</li>
+            <li>Powered by Claude Sonnet 5</li>
+            <li>System prompt includes: user profile, current plan, last 7 days of daily_logs, active adjustments</li>
+            <li>Chat history stored in <code>coaching_messages</code> table</li>
+            <li>Response time &lt;8 seconds</li>
+            <li>Persona: warm, knowledgeable, Dr. D's voice â€” never cold or robotic</li>
+            <li>Hard refusals: prescribing medication, diagnosing conditions, advising to stop existing medication</li>
+          </ul>
+        </div>
+        <div class="feature-block">
+          <h5>Edge cases</h5>
+          <ul>
+            <li class="edge">User asks about medication â€” respond with "discuss with your doctor" and flag topic</li>
+            <li class="edge">User expresses distress (mental health crisis language) â€” show helpline numbers immediately</li>
+            <li class="edge">Claude API timeout â€” show retry option, do not lose message</li>
+            <li class="edge">Balance tier exhausted monthly quota â€” upsell Thrive gently</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="feature">
+      <div class="feature-header">
+        <div class="feature-title">F3.2 â€” Weekly Progress Report</div>
+        <div><span class="badge badge-should">Should have</span></div>
+      </div>
+      <div class="feature-story">"As a user, I want a weekly summary that shows me what's working and what to focus on next week."</div>
+      <div class="feature-grid">
+        <div class="feature-block">
+          <h5>Acceptance criteria</h5>
+          <ul>
+            <li>Generated every Sunday night via scheduled function</li>
+            <li>Powered by Claude Haiku 4.5 (cost efficiency)</li>
+            <li>Includes: avg DMS, best day, worst day, top habit streak, one clinical insight, next week focus area</li>
+            <li>Delivered via WhatsApp (Interakt) on Thrive tier</li>
+            <li>Stored in <code>weekly_reports</code> table</li>
+            <li>Available in-app under Progress tab</li>
+          </ul>
+        </div>
+        <div class="feature-block">
+          <h5>Edge cases</h5>
+          <ul>
+            <li class="edge">Less than 3 days logged â€” generate partial report with note</li>
+            <li class="edge">WhatsApp opt-out â€” deliver in-app only</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <hr class="div" />
+
+
+  <!-- 07 Phase 4 -->
+  <div class="section">
+    <div class="section-label">07 â€” Phase 4</div>
+    <div class="phase-header">
+      <div class="phase-num">4</div>
+      <div class="phase-info">
+        <h3>Progress Intelligence & Growth</h3>
+        <p>Target: Q1 2027 Â· Dependency: 3+ months of user data</p>
+      </div>
+    </div>
+
+    <table>
+      <thead><tr><th>Feature</th><th>Priority</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td>Trend charts & body composition tracking</td><td><span class="badge badge-must">Must</span></td><td>Weight, DMS, protein, sleep trends over 30/90 days. Visual, amber-themed charts.</td></tr>
+        <tr><td>Habit streaks & achievements</td><td><span class="badge badge-should">Should</span></td><td>7-day, 30-day streak tracking. Milestone badges. Motivational â€” not gamified.</td></tr>
+        <tr><td>Re-assessment & plan refresh</td><td><span class="badge badge-must">Must</span></td><td>Triggered at 90 days or significant weight change (>5kg). Full reassessment flow.</td></tr>
+        <tr><td>Guided tier â€” Dr. D sessions</td><td><span class="badge badge-could">Could</span></td><td>â‚¹999/mo. Monthly 15-min video call slot with Dr. D's team. Scheduling via Calendly.</td></tr>
+        <tr><td>Hindi language UI</td><td><span class="badge badge-should">Should</span></td><td>Full app translation. i18n setup in Phase 2 to make this easier.</td></tr>
+        <tr><td>Native app (iOS/Android)</td><td><span class="badge badge-could">Could</span></td><td>React Native or Expo. Push notifications replace WhatsApp nudges.</td></tr>
+        <tr><td>Wearable integration</td><td><span class="badge badge-wont">Won't</span></td><td>Deferred. Steps remain manual. Revisit after native app.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <hr class="div" />
+
+
+  <!-- 08 Out of Scope -->
+  <div class="section">
+    <div class="section-label">08 â€” Out of Scope</div>
+    <div class="section-title">What Luceva Health is not</div>
+
+    <div class="info-box coral">
+      <h5>Never in scope â€” by clinical and legal decision</h5>
+      <ul style="margin-top:8px;">
+        <li>Diagnosing any medical condition</li>
+        <li>Prescribing or recommending medications</li>
+        <li>Advising users to stop or change existing medications</li>
+        <li>Providing emergency medical advice</li>
+        <li>Processing or storing lab reports (DPDP Act compliance)</li>
+        <li>Guaranteeing specific weight loss outcomes</li>
+      </ul>
+    </div>
+
+    <div class="info-box amber" style="margin-top:16px;">
+      <h5>Deferred â€” consider after Phase 4</h5>
+      <ul style="margin-top:8px;">
+        <li>Community features / peer groups</li>
+        <li>Barcode scanning / food database</li>
+        <li>Wearable integration (Fitbit, Apple Watch, Garmin)</li>
+        <li>B2B / corporate wellness offering</li>
+        <li>Condition expansion beyond metabolic health (diabetes management, thyroid)</li>
+      </ul>
+    </div>
+  </div>
+
+
+  <div class="footer">
+    <div class="footer-brand">Luce<span>va</span> Health</div>
+    <div class="footer-right">PRD v1.0 Â· July 2026<br/>Confidential â€” Dr. D sign-off required before Phase 1 build</div>
+  </div>
+
+</div>
+</body>
+</html>
+
